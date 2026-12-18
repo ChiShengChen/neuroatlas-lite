@@ -1,6 +1,6 @@
 # NeuroAtlas Lite
 
-[開啟公開版](https://neuroatlas-lite.deftshrew3.chatgpt.site/) · [圖表導覽](https://neuroatlas-lite.deftshrew3.chatgpt.site/#guide) · [版本比較](https://neuroatlas-lite.deftshrew3.chatgpt.site/#versions) · [資料隱私](PRIVACY.md)
+[開啟 NeuroAtlas Lite](https://chishengchen.github.io/neuroatlas-lite/) · [圖表導覽](https://chishengchen.github.io/neuroatlas-lite/#guide) · [版本比較](https://chishengchen.github.io/neuroatlas-lite/#versions) · [資料隱私](PRIVACY.md) · [備用網站](https://neuroatlas-lite.deftshrew3.chatgpt.site/)
 
 用瀏覽器檢視腦波。開啟頁面就能旋轉 3D 頻譜瀑布圖、回放多通道波形，或在頭皮圖上點選電極。預設資料由程式合成，共 19 通道、256 Hz、120 秒。無需登入或安裝套件。
 
@@ -29,9 +29,9 @@ Lite 提供頻譜、波形、五頻段頭皮圖和基礎匯出。獨立的私人
 
 僅供研究與教學。請勿用來診斷疾病或作治療決定。請勿把真實受試者資料、匯出檔或含識別資訊的畫面貼到公開討論。
 
-## 驗證
+## 驗證與發布
 
-網站使用相對路徑，靜態目錄為 `docs/`。使用 GitHub Pages 時，選擇從 `main` 分支的 `/docs` 發布。用 Node.js 22 或更新版本執行下列命令，無需安裝相依套件。
+`main` 分支的 `docs/` 存放網站檔案。用 Node.js 22 或更新版本執行下列命令，無需安裝相依套件。
 
 ```sh
 node tools/offline.mjs
@@ -39,3 +39,5 @@ node --test tests/*.test.js
 ```
 
 測試包含格式讀取、取樣間隔、頻譜、濾波、示範主峰、離線檔一致性與發布檔案清單。錯誤回報請參考 [SECURITY.md](SECURITY.md)。
+
+[GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 7 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
