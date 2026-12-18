@@ -207,7 +207,7 @@ const Charts=(()=>{
 
   const scalpCache=new Map();
   function scalp(el,points,unit,selected,small=false){
-    if(points.length<4)return empty(el,'可定位的電極不足 4 個\n請使用標準 10–20 通道名稱');
+    if(points.length<4)return empty(el,I18n.t('notEnough'));
     const {c,w,h}=init(el);
     const r=Math.min((w-(small?10:98))/2.32,(h-(small?33:17))/2.2);
     if(r<=2)return;
@@ -312,7 +312,7 @@ const Charts=(()=>{
     el.hit=(x,y)=>{
       const j=Math.floor(y/row);if(j<0||j>=indices.length)return;
       const i=indices[j],k=clamp(Math.round((x-L)/W*len),0,len-1);
-      return {index:i,text:names[i]+(x>=L?'   ·   '+(start+k/fs).toFixed(3)+' s   ·   '+rows[i][k].toFixed(2)+' µV':'')+'\n顯示中心 '+fmt(info[j].mean)+' µV   ·   ±'+fmt(info[j].amp)+' µV'};
+      return {index:i,text:names[i]+(x>=L?'   ·   '+(start+k/fs).toFixed(3)+' s   ·   '+rows[i][k].toFixed(2)+' µV':'')+'\n'+I18n.t('center')+' '+fmt(info[j].mean)+' µV   ·   ±'+fmt(info[j].amp)+' µV'};
     };
   }
   function rail(el,rec,profile,start,span){

@@ -55,7 +55,7 @@ function createSignal(){
     const {fs,count}=rec;
     const a=Math.max(0,Math.round(start*fs)),b=Math.min(count,a+Math.round(length*fs));
     const pad=Math.round(fs*(opts.notch?3:2)),left=Math.max(0,a-pad),right=Math.min(count,b+pad);
-    if((right-left)*rec.names.length>19000000)throw Error('所選時間窗過大，請縮短至 10 秒。');
+    if((right-left)*rec.names.length>19000000)throw (typeof module==='undefined'?I18n:require('./i18n.js')).problem('signalLimit');
     return filterRows(rec.slice(left,right),fs,opts).map(x=>x.subarray(a-left,b-left));
   }
   function filterRows(rows,fs,opts){

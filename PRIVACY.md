@@ -5,3 +5,13 @@ NeuroAtlas Lite 在瀏覽器記憶體內處理你選取的檔案。檢視器不�
 開啟網站或下載離線檔時，主機可能收到 IP 位址等一般連線資訊。需要離線操作時，先下載單檔版，確認已斷網，再以瀏覽器開啟本機 HTML。僅使用你有權處理的去識別化記錄，並遵守所屬機構的資料規定。
 
 重新整理會回到合成範例。你自行匯出的 PNG、CSV、截圖與備份仍留在儲存位置，可能含波形或通道標籤。分享前請自行檢查內容和檔名，也要留意裝置的雲端同步設定。
+
+切換語言只會變更介面文字與網址中的語言參數。網站不會把個人資料、檔名、通道或標註加入網址。離線檔不需網路就能切換語言。
+
+## Privacy
+
+NeuroAtlas Lite processes the selected recording in browser memory. The viewer does not upload the file, its name, channels, annotations or results. It does not save recordings in site storage. It uses no third-party fonts, analytics, ads or remote models. Language switching changes the interface and the website’s language parameter. A shared link contains no recording data.
+
+When you open the website or download a copy, the host may receive connection details such as your IP address. For offline work, save the standalone file and open it locally after disconnecting. Use only authorized, de-identified data and follow your institution’s policies.
+
+Reloading restores the demo. Exports, screenshots and backups remain wherever you saved them. Check names, waveforms, annotations and cloud sync settings before sharing.

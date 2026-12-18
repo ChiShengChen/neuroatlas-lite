@@ -8,10 +8,9 @@ const read=name=>readFileSync(resolve(dist,name),'utf8').replace(/\r\n/g,'\n');
 export function assemble(){
   const hashes=[];
   let html=read('index.html')
-    .replace(/<a id="offline"[^>]*>[\s\S]*?<\/a>/,'<span class="offlineInfo">本機離線版</span>')
-    .replace('開啟網站','離線使用')
+    .replace(/<a id="offline"[^>]*>[\s\S]*?<\/a>/,'<span class="offlineInfo" data-msg="offlineInfo">本機離線版</span>')
     .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>');
-  for(const name of ['reader.js','signal.js','charts.js','app.js']){
+  for(const name of ['i18n.js','reader.js','signal.js','charts.js','app.js']){
     const script=read(name);
     if(/<\/script/i.test(script))throw Error('Unexpected HTML in '+name);
     hashes.push("'sha256-"+createHash('sha256').update(script).digest('base64')+"'");

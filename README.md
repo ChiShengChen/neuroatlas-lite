@@ -1,6 +1,12 @@
 # NeuroAtlas Lite
 
-[開啟 NeuroAtlas Lite](https://chishengchen.github.io/neuroatlas-lite/) · [圖表導覽](https://chishengchen.github.io/neuroatlas-lite/#guide) · [版本比較](https://chishengchen.github.io/neuroatlas-lite/#versions) · [資料隱私](PRIVACY.md) · [備用網站](https://neuroatlas-lite.deftshrew3.chatgpt.site/)
+**[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
+
+## 繁體中文說明
+
+[直接試用](https://chishengchen.github.io/neuroatlas-lite/) · [圖表導覽](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#guide) · [版本比較](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#versions) · [備用網站](https://neuroatlas-lite.deftshrew3.chatgpt.site/?lang=zh-Hant)
+
+初次開啟時，中文瀏覽器會顯示繁體中文，其他語言預設英文。點選頁首或對話框的 **EN / 繁中** 可即時切換，保留已載入的記錄、時間窗、選取通道與濾波。分享網址可以指定語言，原始資料和標註不會放入網址。
 
 用瀏覽器檢視腦波。開啟頁面就能旋轉 3D 頻譜瀑布圖、回放多通道波形，或在頭皮圖上點選電極。預設資料由程式合成，共 19 通道、256 Hz、120 秒。無需登入或安裝套件。
 
@@ -40,4 +46,40 @@ node --test tests/*.test.js
 
 測試包含格式讀取、取樣間隔、頻譜、濾波、示範主峰、離線檔一致性與發布檔案清單。錯誤回報請參考 [SECURITY.md](SECURITY.md)。
 
-[GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 7 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
+[GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 8 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
+
+## English guide
+
+[Open the viewer](https://chishengchen.github.io/neuroatlas-lite/?lang=en) · [Take the tour](https://chishengchen.github.io/neuroatlas-lite/?lang=en#guide) · [Compare editions](https://chishengchen.github.io/neuroatlas-lite/?lang=en#versions) · [Mirror](https://neuroatlas-lite.deftshrew3.chatgpt.site/?lang=en)
+
+Explore EEG recordings in your browser without an account or an installation. The viewer starts with two minutes of synthetic data from 19 channels sampled at 256 Hz. Drag the 3D waterfall to rotate it, play the recording, or select an electrode to inspect its spectrum.
+
+The viewer defaults to Traditional Chinese for Chinese browser locales and English otherwise. Use **繁中** or **EN** in the header or a dialog to switch in place. Your recording, time window, channel selection and filters stay intact. The website updates the language in the URL. Sharing that URL opens the demo. The recording stays on your device.
+
+### Try three segments
+
+| Example | Time window | What to look for |
+| --- | --- | --- |
+| Alpha · O1 | 20–25 s | Rotate the waterfall to find the ridge near 10 Hz. |
+| Theta · Fz | 7–12 s | Look for power near 6 Hz in the heatmap. |
+| Delta · Fz | 15–20 s | Inspect the 1.5 Hz peak in the power spectral density plot. |
+
+### Open your own recording
+
+Select **Open file** or drop a recording onto the viewer. Use only de-identified data that you have permission to process.
+
+- Continuous EDF, EDF+, BDF and BDF+ files can be up to 256 MiB. CSV and TSV files can be up to 48 MiB.
+- Start a text file with channel names. Include an optional `time` column in seconds or `time_ms` in milliseconds. Otherwise enter the sampling rate. All voltage columns should use the same unit.
+- Use at least 2 seconds of evenly sampled data with 1–128 usable channels at 16–4096 Hz. On memory-constrained devices, try a shorter segment.
+- Select a channel and time window, adjust the reference and filters, and inspect the waveforms, spectrum and maps. Scalp maps interpolate between approximate electrode positions. The sampling rate limits the available frequency range.
+- Export charts as PNG, or save band powers and the selected channel’s spectrum as CSV. CSV headers remain stable across languages. Original channel names and annotations retain their spelling.
+
+### Offline use and scope
+
+Use **Offline copy** in the footer to save [NeuroAtlas-Lite.html](docs/NeuroAtlas-Lite.html). Open it in a browser to use both languages offline. The private full edition adds a 3D brain, channel connectivity, cross-frequency coupling, component classification and whole-recording cleanup. Lite includes no corresponding modules or model weights.
+
+For research and teaching only. Do not use the viewer to diagnose conditions or make treatment decisions. Keep participant records, exported files and identifying screenshots out of public reports. See [SECURITY.md](SECURITY.md).
+
+### Build and verify
+
+From `main`, run `node tools/offline.mjs` and `node --test tests/*.test.js` with Node.js 22 or newer. No packages are required. The tests cover file formats, spectral calculations, filters, language selection, translated errors, offline reproducibility and the release file list. Publish only the verified contents of `docs/` to the root of the `gh-pages` branch, retaining `.nojekyll`.
