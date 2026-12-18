@@ -1,0 +1,20 @@
+# Include only reviewed source and release files.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/PRIVACY.md
+!/SECURITY.md
+!/docs/
+!/docs/index.html
+!/docs/style.css
+!/docs/app.js
+!/docs/reader.js
+!/docs/signal.js
+!/docs/charts.js
+!/docs/NeuroAtlas-Lite.html
+!/tools/
+!/tools/offline.mjs
+!/tests/
+!/tests/core.test.js
+!/tests/release.test.js

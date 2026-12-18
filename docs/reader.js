@@ -1,0 +1,193 @@
+/* Local recordings. One unit (µV), one sample clock. No persistence or network calls. */
+const Records = (() => {
+  const positions = {
+    FP1:[-.31,-.855], FPZ:[0,-.92], FP2:[.31,-.855],
+    AF7:[-.52,-.745],AF3:[-.25,-.68],AFZ:[0,-.7],AF4:[.25,-.68],AF8:[.52,-.745],
+    F7:[-.75,-.52], F5:[-.56,-.47], F3:[-.38,-.445], F1:[-.19,-.465], FZ:[0,-.465],
+    F2:[.19,-.465],F4:[.38,-.445],F6:[.56,-.47], F8:[.75,-.52],
+    FT7:[-.86,-.27],FC5:[-.64,-.24],FC3:[-.425,-.22],FC1:[-.21,-.225],FCZ:[0,-.23],
+    FC2:[.21,-.225],FC4:[.425,-.22],FC6:[.64,-.24],FT8:[.86,-.27],
+    T7:[-.9,0],C5:[-.67,0], C3:[-.445,0],C1:[-.22,0], CZ:[0,0], C2:[.22,0],C4:[.445,0],C6:[.67,0],T8:[.9,0],
+    TP7:[-.86,.27],CP5:[-.64,.24],CP3:[-.425,.22],CP1:[-.21,.225],CPZ:[0,.23],
+    CP2:[.21,.225],CP4:[.425,.22],CP6:[.64,.24],TP8:[.86,.27],
+    P7:[-.75,.52],P5:[-.56,.47], P3:[-.38,.445],P1:[-.19,.465], PZ:[0,.465], P2:[.19,.465],P4:[.38,.445],P6:[.56,.47], P8:[.75,.52],
+    PO7:[-.52,.745],PO3:[-.25,.68],POZ:[0,.7],PO4:[.25,.68],PO8:[.52,.745],
+    O1:[-.31,.855],OZ:[0,.92], O2:[.31,.855]
+  };
+  function key(label) {
+    let s = label.toUpperCase().replace(/^EEG[\s:_-]*/,'').replace(/\s+/g,'').replace(/[-_](REF|AVG|LE|A1|A2|M1|M2|AR|CAR|RE)$/,'').replace(/\.+$/,'');
+    return ({T3:'T7',T4:'T8',T5:'P7',T6:'P8'})[s] || s;
+  }
+  const xy = name => Object.hasOwn(positions,key(name)) ? positions[key(name)] : undefined;
+  const aux = name => /^(?:I{1,3}|MK|EKG.*|ECG.*|[LRHV]?EOG.*|EMG.*|RESP.*|PULSE.*|SPO2.*|STATUS.*|EVENT.*|TRIG.*|MARK.*|PHOTIC.*|DC\d+|IBI|HR|TEMP.*|EXG.*|GSR.*|ANNOTATIONS?|STIM.*|SYNC.*|A[12]|M[12])$/.test(key(name));
+  const check = (ok,msg) => { if(!ok) throw Error(msg); };
+  function meta(names,fs,count) {
+    check(names.length>0 && names.length<=128,'需有 1 至 128 個可用通道。');
+    check(Number.isFinite(fs) && fs>=16 && fs<=4096,'請提供 16 至 4096 Hz 的取樣率。');
+    check(count>=Math.ceil(fs*2),'請使用至少 2 秒的連續訊號。');
+    check(names.every(n=>n.length>0&&n.length<=96&&!/[\x00-\x1f\x7f]/.test(n)),'通道名稱需要 1 至 96 個可顯示字元。');
+    check(new Set(names.map(x=>x.toUpperCase())).size===names.length,'通道名稱重複，請先改成不同的名稱。');
+    return {names,fs,count,duration:count/fs,excluded:[],events:[]};
+  }
+  function memory(names,fs,data,format){
+    return {...meta(names,fs,data[0].length),format,data,
+      slice(a,b){return data.map(x=>x.slice(a,b))}};
+  }
+  function demo(){
+    const names='Fp1 Fp2 F7 F3 Fz F4 F8 T7 C3 Cz C4 T8 P7 P3 Pz P4 P8 O1 O2'.split(' ');
+    const fs=256, N=120*fs, tau=Math.PI*2;
+    let seed=912031;
+    const noise=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)-.5;
+    const env=(x,w)=>Math.exp(-.5*(x/w)**2);
+    const data=names.map((name,c)=>{
+      const [x,y]=xy(name);
+      const post=env(y-.68,.52)*(.8+.2*Math.cos((x+.28)*4));
+      const ant=env(y+.64,.48);
+      const channel=new Float32Array(N);
+      let brown=0,pink=0;
+      const phase=noise()*5;
+      for(let i=0;i<N;i++){
+        const t=i/fs, s=Math.sin;
+        const burst=(p,w)=>env((t%30)-p,w);
+        brown=.953*brown+4.6*noise();
+        pink=.58*pink+5.6*noise();
+        const a=4+post*(5+14*burst(5,1.8)+8*burst(15,1.9)+19*burst(22,2.5))+2.4*s(2.3*t+x);
+        const alpha=a*s(tau*10.1*t+2*s(t*1.19)+.65*x+1.2*y+.85*s(.7*t+c))
+          +(2+4*post)*s(tau*11.8*t+2.3*s(1.8*t)+phase+t*.16*c);
+        const theta=(3.3+ant*4+7*burst(9,2)+4*burst(27,1.5))*s(tau*5.65*t+3.9*s(t*1.2)+phase+2.1*s(t+x+c));
+        const delta=(4+ant*6+6*burst(17,2))*s(tau*1.78*t+1.9*s(1.8*t+x)+phase*.4);
+        const beta=(1.7+8*burst(12,1.7)+5*burst(26,2.3))*s(tau*18*t+12*s(1.58*t+y)+phase)+
+          (1+4*burst(3,1.25)+2*burst(19,2))*s(tau*23.5*t+5*s(t*2.5)+c+t*phase);
+        const g=(.7+2.2*burst(18,1.7))*s(tau*33*t+6*s(t*2.7)+c*1.4+t*phase);
+        channel[i]=brown+pink+alpha+theta+delta+beta+g+ant*36*burst(11.5,.13);
+      }
+      return channel;
+    });
+    return {...memory(names,fs,data,'DEMO'),name:'靜息態腦波',sample:true};
+  }
+
+  const units = u => ({'uv':1,'mv':1e3,'v':1e6,'nv':.001})[u.toLowerCase().replace(/[µμ]/g,'u').trim()];
+  function edf(buffer) {
+    const v = new DataView(buffer);
+    const ascii=(i,n)=>new TextDecoder('latin1').decode(new Uint8Array(buffer,i,n)).replace(/\0/g,'').trim();
+    check(v.byteLength>=256,'EDF 標頭不完整。');
+    const bdf=v.getUint8(0)===255 && ascii(1,7)==='BIOSEMI';
+    check(bdf || ascii(0,8)==='0','無法辨識 EDF 或 BDF 標頭。');
+    const width=bdf?3:2;
+    const number=(i,n)=>{const s=ascii(i,n); return s===''?NaN:Number(s)};
+    const ns=number(252,4), first=number(184,8), seconds=number(244,8), code=ascii(192,44);
+    check(!/^(EDF|BDF)\+D/i.test(code),'偵測到不連續的 EDF+D 或 BDF+D。請分段匯出連續檔，避免把時間缺口接在一起。');
+    check(Number.isInteger(ns)&&ns>0&&ns<=1024&&Number.isInteger(first)&&first>=256*(ns+1)&&first<=v.byteLength&&Number.isFinite(seconds)&&seconds>0,'標頭的通道數、長度或記錄時間無效。');
+    let offset=256;
+    const column=(n,num=false)=>{let x=Array.from({length:ns},(_,i)=>(num?number:ascii)(offset+i*n,n));offset+=n*ns;return x};
+    const names=column(16);column(80);
+    const dim=column(8),p0=column(8,true),p1=column(8,true),d0=column(8,true),d1=column(8,true);
+    column(80);
+    const samples=column(8,true);
+    let bytes=0;
+    const all=names.map((label,i)=>{
+      const n=samples[i], byte=bytes;
+      check(Number.isInteger(n)&&n>0,'記錄中的樣本數無效。');
+      bytes+=n*width;
+      return {label:label||('Ch '+(i+1)),n,byte,i,annotation:/^(EDF|BDF) Annotations/i.test(label)};
+    });
+    let nr=number(236,8);
+    if(nr===-1)nr=(v.byteLength-first)/bytes;
+    check(Number.isInteger(nr)&&nr>0&&first+nr*bytes===v.byteLength,'記錄數與檔案長度不符，檔案可能已截斷。');
+    const candidates=all.filter(x=>!x.annotation&&!aux(x.label));
+    const voltage=candidates.filter(({i})=>units(dim[i]));
+    check(voltage.length,'找不到電壓通道，請先轉成含單位的 EDF 或 CSV。');
+    const priority=voltage.filter(x=>xy(x.label)||/^EEG/i.test(x.label));
+    const groups=new Map();
+    for (const {n} of priority.length?priority:voltage) groups.set(n,(groups.get(n)||0)+1);
+    const m=[...groups].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0];
+    const channels=voltage.filter(x=>x.n===m);
+    for(const ch of channels){
+      const i=ch.i;
+      check([p0[i],p1[i],d0[i],d1[i]].every(Number.isFinite)&&p0[i]!==p1[i]&&d1[i]>d0[i],
+        '無法校正 '+ch.label+' 的物理量。');
+      ch.scale=(p1[i]-p0[i])*units(dim[i])/(d1[i]-d0[i]);
+      ch.bias=p0[i]*units(dim[i])-d0[i]*ch.scale;
+    }
+    const result=meta(channels.map(x=>x.label),m/seconds,nr*m);
+    result.format=(bdf?'BDF':'EDF')+(/\+[CD]/.test(code)?'+':'');
+    result.excluded=all.filter(x=>!x.annotation&&!channels.includes(x)).map(x=>x.label);
+    // Read only the requested interval, retaining the EDF buffer without expanding it.
+    result.slice=(a,b,only)=>channels.map(({byte,scale,bias},channelIndex)=>{
+      if(only!==undefined&&only!==channelIndex)return null;
+      const col=new Float32Array(b-a);
+      let z=0;
+      for(let k=a;k<b;){
+        const rec=Math.floor(k/m), j=k%m, end=Math.min(b-k,m-j);
+        let o=first+rec*bytes+byte+j*width;
+        for(let i=0;i<end;i++,o+=width){
+          const value=bdf?v.getUint16(o,true)+65536*v.getInt8(o+2):v.getInt16(o,true);
+          col[z++]=value*scale+bias;
+        }
+        k+=end;
+      }
+      return col;
+    });
+    const tal=all.filter(x=>x.annotation);
+    if(tal.length){
+      const utf8=new TextDecoder();
+      let origin=0;
+      for(let rec=0;rec<nr&&result.events.length<5000;rec++){
+        for(const {byte,n} of tal){
+          const str=utf8.decode(new Uint8Array(buffer,first+rec*bytes+byte,n*width));
+          if(!rec && byte===tal[0].byte) origin=parseFloat(str)||0;
+          for(const entry of str.split('\0')){
+            const [when,...notes]=entry.split('\x14');
+            const time=parseFloat(when)-origin;
+            for(const label of notes) if(label&&Number.isFinite(time)&&time>=0&&time<result.duration)result.events.push({time,label:label.slice(0,120)});
+          }
+        }
+      }
+    }
+    return result;
+  }
+
+  function rows(text){
+    check(!text.includes('\0'),'請使用 UTF-8 純文字資料。');
+    const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(x=>x.trim()&&!/^\s*#/.test(x));
+    check(lines.length>=3,'CSV 需要標題列與數值資料。');
+    const sep=lines[0].includes('\t')?'\t':lines[0].includes(';')?';':',';
+    const split=s=>s.split(sep).map(x=>x.trim().replace(/^"(.*)"$/,'$1').trim());
+    const header=split(lines.shift());
+    check(header.length<=256&&header.every(x=>x&&!Number.isFinite(Number(x))),'第一列須為通道名稱，例如 time,Fp1,Fp2,O1,O2。');
+    const time=header.findIndex(x=>/^(?:time|timestamp|seconds?|sec|t|時間)(?:[\s_[\](]*m?s[\])]?)?$/i.test(x));
+    const factor=time>=0&&/ms/i.test(header[time])?.001:1;
+    const t=i=>{const s=split(lines[i])[time];return s?Number(s)*factor:NaN};
+    const fs=time<0?null:(lines.length-1)/(t(lines.length-1)-t(0));
+    if(time>=0)check(Number.isFinite(fs)&&fs>=15.999&&fs<=4096.1,'時間欄需以遞增的秒或毫秒（time_ms）記錄。');
+    return {lines,split,header,time,factor,fs:fs&&Math.round(fs*1000)/1000};
+  }
+  function csv(table,fs,unit='uV'){
+    const {lines,split,header,time,factor}=table;
+    fs=table.fs||Number(fs);
+    const scale=units(unit);
+    check(scale,'請選擇電壓單位。');
+    const used=header.map((s,i)=>({name:s.replace(/\s*[(\[](?:[umµμn]?V)[)\]]$/i,''),i})).filter(x=>x.i!==time&&!aux(x.name)&&!/^sample(_?index)?$|^index$/i.test(x.name));
+    const names=used.map(x=>x.name);
+    meta(names,fs,lines.length);
+    const data=names.map(()=>new Float32Array(lines.length));
+    let last;
+    for(let i=0;i<lines.length;i++){
+      const fields=split(lines[i]), num=j=>fields[j]?Number(fields[j]):NaN;
+      check(fields.length===header.length,'第 '+(i+2)+' 列欄位數不同。');
+      if(time>=0){
+        const t=num(time)*factor;
+        check(Number.isFinite(t)&&(!i || (t>last&&Math.abs((t-last)*fs-1)<.35)),'第 '+(i+2)+' 列時間有缺口或非等距，請先重新取樣。');
+        last=t;
+      }
+      for(let j=0;j<used.length;j++){
+        const value=num(used[j].i)*scale;
+        check(Number.isFinite(value)&&Math.abs(value)<1e15,'第 '+(i+2)+' 列的 '+names[j]+' 缺值或非有效數字。');
+        data[j][i]=value;
+      }
+    }
+    return {...memory(names,fs,data,'CSV'),excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
+  }
+  return {demo,edf,rows,csv,key,xy};
+})();
+if(typeof module!=='undefined')module.exports=Records;

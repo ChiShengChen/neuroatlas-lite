@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e15">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="在裝置上開啟 EDF、BDF 或 CSV 腦波資料，旋轉 3D 頻譜、瀏覽多通道波形與五頻段頭皮圖。內建 19 通道合成示範。">
+<meta name="referrer" content="no-referrer">
+<title>NeuroAtlas Lite · 腦波圖譜</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230c1721'/%3E%3Cpath d='M4 21h6l4-9 5 20L25 6l4 15h7' fill='none' stroke='%235cedcb' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap header">
+ <div class="wordmark"><button class="brand" data-tab="overview" aria-label="NeuroAtlas Lite 首頁"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 18v5m6-11v16m6-22v28m6-22v16m6-20v24m6-18v12m5-8v4"/></svg>NeuroAtlas</button>
+ <button class="edition" id="edition" title="比較 Lite 和完整版" aria-label="Lite 版本說明" aria-haspopup="dialog">Lite</button></div>
+ <nav aria-label="分析視圖">
+ <button data-tab="overview" class="sel"><i data-i="grid"></i>頻譜總覽</button>
+ <button data-tab="raw"><i data-i="wave"></i>波形檢視</button>
+ <button data-tab="topo"><i data-i="head"></i>頭皮圖譜</button>
+ </nav>
+ <div class="actions">
+ <button id="guide" class="btn" aria-haspopup="dialog" aria-label="圖表導覽與名詞" title="圖表導覽與名詞"><i data-i="info"></i><span>導覽</span></button>
+ <button id="export" class="btn" aria-label="匯出" title="匯出數據或圖片"><i data-i="save"></i><span>匯出</span></button>
+ <button id="open" class="btn primary" aria-label="開啟檔案"><i data-i="folder"></i><span class="openCaption">開啟檔案</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <section class="session">
+  <button id="recInfo" title="檢視記錄資訊"><i data-i="file"></i><b id="fname">靜息態腦波</b><em id="badge">合成範例</em></button>
+  <div class="meta"><span id="count"></span><span id="fs"></span><span id="duration"></span></div>
+  <div class="filters">
+   <label>通道<select id="channel" aria-label="分析通道"></select></label>
+   <label>時間窗<select id="window" aria-label="時間窗"></select></label>
+   <button id="filter" class="btn" aria-label="訊號設定"><i data-i="sliders"></i><span>訊號設定</span></button>
+  </div>
+ </section>
+ <div id="notice" hidden></div>
+ <section id="overview" class="page">
+  <div class="split hero">
+   <article id="spectrumCard" class="card">
+    <div class="cardhead"><h2><i data-i="layers"></i>頻譜分析</h2>
+     <div class="flex gap tight">
+      <div class="switch" id="plotSwitch"><button class="sel" data-mode="water">3D 瀑布圖</button><button data-mode="heat">時頻熱圖</button><button data-mode="psd">功率譜</button></div>
+      <button class="icon" id="signed" title="以 0 Hz 為中心的雙側頻譜" aria-label="雙側頻譜" aria-pressed="false">±Hz</button>
+      <button class="icon" id="reset" title="重設視角" aria-label="重設視角"><i data-i="reset"></i></button>
+      <button class="icon" data-expand="spectrumCard" aria-label="放大頻譜" title="放大頻譜"><i data-i="expand"></i></button>
+     </div>
+    </div>
+    <div class="plotbox"><canvas id="spectrum" tabindex="0" aria-label="頻譜，拖曳或使用方向鍵調整視角"></canvas></div>
+    <div class="chartfoot"><div id="scale" class="flex"></div><span id="hint"></span></div>
+   </article>
+   <article class="card" id="mapCard">
+    <div class="cardhead"><h2><i data-i="head"></i>頭皮功率分布</h2>
+     <div class="flex"><select id="mapUnit" aria-label="頭皮分布單位" class="flat"><option value="abs">絕對功率</option><option value="rel">相對功率</option></select>
+     <button class="icon" title="放大頭皮圖" aria-label="放大頭皮圖" data-expand="mapCard"><i data-i="expand"></i></button></div>
+    </div>
+    <div class="bands" id="mapBands"></div>
+    <div class="plotbox"><canvas id="scalp" aria-label="頭皮功率分布，點選電極切換通道"></canvas></div>
+    <div class="mapfoot" id="mapCaption"></div>
+   </article>
+  </div>
+ </section>
+ <section class="card player" aria-label="時間軸">
+  <div class="playerbuttons flex">
+   <button class="icon" id="prev" title="前一時間窗" aria-label="前一時間窗"><i data-i="prev"></i></button>
+   <button id="play" title="播放或暫停（空白鍵）" aria-label="播放"><i data-i="play"></i></button>
+   <button class="icon" id="next" title="下一時間窗" aria-label="下一時間窗"><i data-i="next"></i></button>
+  </div>
+  <span class="clock"><strong id="now">00:00</strong> <span>/</span> <span id="total">02:00</span></span>
+  <div class="scrubber"><canvas id="rail"></canvas><input type="range" id="seek" min="0" step="0.01" max="100" value="0" aria-label="移動分析時間窗"></div>
+  <select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <button class="icon" id="loop" title="循環播放" aria-label="循環播放" aria-pressed="false"><i data-i="loop"></i></button>
+ </section>
+ <section id="under" class="split">
+  <article class="card" id="wavesCard">
+   <div class="cardhead"><h2><i data-i="wave"></i>多通道波形</h2>
+    <div class="flex gap">
+     <select id="gain" aria-label="波形刻度" class="flat"><option value="0">自動增益</option><option value="25">±25 µV</option><option value="50">±50 µV</option><option value="100">±100 µV</option><option value="250">±250 µV</option></select>
+     <button class="smallaction" id="allChannels" aria-label="全部通道">全部通道<i data-i="expand"></i></button>
+    </div>
+   </div>
+   <div class="wavebox"><canvas id="waves" aria-label="依通道排列的腦波，點選切換分析通道"></canvas></div>
+   <div id="wavefoot" class="muted"></div>
+  </article>
+  <article class="card" id="powerCard">
+   <div class="cardhead"><h2><i data-i="bars"></i>頻段功率</h2><select id="powerRef" class="flat" aria-label="頻段功率來源"><option value="one">選取通道</option><option value="avg">全通道平均</option></select></div>
+   <div id="powerRows"></div><div id="stats"></div>
+  </article>
+ </section>
+ <section id="raw" class="page" hidden><article class="card">
+  <div class="cardhead"><h2><i data-i="layers"></i>頻段功率趨勢</h2><span class="subtitle">各頻段占比 · %</span></div>
+  <div class="trendbox"><canvas id="trend" aria-label="選取通道的五頻段功率趨勢"></canvas></div>
+  <div class="legend"></div>
+ </article></section>
+ <section id="topo" class="page" hidden>
+  <article class="card">
+   <div class="cardhead"><h2><i data-i="head"></i>五頻段頭皮分布</h2><select id="topUnit" aria-label="五頻段單位"><option value="abs">絕對功率 µV²</option><option value="rel">相對功率 %</option></select></div>
+   <div id="strip"></div>
+   <p class="note" id="topnote"></p>
+  </article>
+  <article class="card"><div class="cardhead"><h2><i data-i="grid"></i>逐通道數據</h2><span class="subtitle">點欄名排序</span></div><div class="overflow"><table id="values"></table></div></article>
+ </section>
+ <footer>
+  <span><i data-i="lock"></i>檔案留在裝置上 · 僅供研究與教學</span>
+  <div class="footlinks">
+   <button id="privacy">資料隱私</button><button id="help">分析方法</button><button id="versions">版本比較</button>
+   <a id="offline" href="NeuroAtlas-Lite.html" download="NeuroAtlas-Lite.html"><i data-i="save"></i>離線版</a>
+  </div>
+ </footer>
+</main>
+<dialog id="dialog" aria-labelledby="dTitle"><div class="cardhead"><h2 id="dTitle"></h2><button class="icon" id="close" aria-label="關閉"><i data-i="close"></i></button></div><div id="dBody"></div></dialog>
+<input type="file" id="file" accept=".edf,.bdf,.csv,.tsv,.txt" hidden>
+<div id="drop" hidden>放開以載入本機腦波檔案</div>
+<div id="tooltip" role="tooltip" hidden></div><div id="toast" role="status" hidden></div>
+<script src="reader.js"></script><script src="signal.js"></script><script src="charts.js"></script><script src="app.js"></script>
+</body></html>

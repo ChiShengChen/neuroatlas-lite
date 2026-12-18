@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e15">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RwFOM0sLq+9jKRb4Pi/uXurbU5+kbYFn1SGcKuMoJo8=' 'sha256-i8wJoO2hBRQsZV9Hs97WLJ790091xzjDt2keJmMg5YI=' 'sha256-RKbqSL8H/PLbKBgO5/MsK3Kq0aZMzCvbiUQ2ot3WIBU=' 'sha256-vgpU0qLKoJAD7SFd5gwzQEhuKo/eTL3/Xd4vZEcnZ1U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="在裝置上開啟 EDF、BDF 或 CSV 腦波資料，旋轉 3D 頻譜、瀏覽多通道波形與五頻段頭皮圖。內建 19 通道合成示範。">
+<meta name="referrer" content="no-referrer">
+<title>NeuroAtlas Lite · 腦波圖譜</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230c1721'/%3E%3Cpath d='M4 21h6l4-9 5 20L25 6l4 15h7' fill='none' stroke='%235cedcb' stroke-width='3'/%3E%3C/svg%3E">
+<style>:root{color-scheme:dark;--bg:#090e15;--panel:#101720;--raised:#192430;--line:#26313e;--line2:#202b37;--text:#ebf1f8;--soft:#a1b0c2;--dim:#8191a6;--a:#59e4ca;--tint:#17332f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{color:inherit;font:inherit;outline-offset:4px;accent-color:var(--a)}
+button,select,input[type=range]{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;white-space:nowrap;transition:color .15s,background .15s,border-color .15s}
+button:hover:not(:disabled),.flat:hover{color:var(--a)}
+button:disabled,select:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:2px solid var(--a)}
+i{display:inline-grid;place-items:center;flex:none;font-style:normal}
+i svg{width:19px;height:19px;display:block;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}
+.wrap{width:min(100% - clamp(38px,5.5vw,110px),1780px);margin:auto}
+header{background:#0d131c;border-bottom:1px solid var(--line2)}
+.header,.session,.filters,.actions,.flex,.cardhead,.chartfoot,.player,.clock,.mapfoot,.meta,footer,.legend,.metric,.notehead{display:flex;align-items:center}
+.header{height:72px;justify-content:space-between;gap:24px}
+.brand{gap:11px;font-weight:650;letter-spacing:-.85px;font-size:23px;line-height:1;flex:none}
+.brand svg{color:var(--a);width:35px;height:35px;transform:skew(-8deg)}
+nav{align-self:stretch;display:flex;gap:clamp(18px,2.5vw,46px)}
+nav button{height:100%;color:var(--soft);font-size:.94rem;letter-spacing:.3px;position:relative;gap:9px}
+nav button.sel{color:var(--a);font-weight:600}
+nav button.sel:after{content:"";position:absolute;bottom:-1px;height:2px;background:currentColor;width:100%}
+.actions{gap:12px}
+.btn,select,input[type=number]{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#141d28;border:1px solid #2c3948;border-radius:8px;font-size:.91rem;color:#d6e0ec;padding:0 14px;height:37px}
+.btn:hover:not(:disabled),select:hover{border-color:#427a7c;background-color:var(--raised)}
+.btn.primary,#play{background:var(--a);border-color:transparent;color:#061e1c;font-weight:650}
+.btn.primary:hover:not(:disabled),#play:hover:not(:disabled){color:#071c19;background:#87f4db}
+.actions .btn{height:39px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239cadbf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding:0 32px 0 12px}
+option{background:#17212d;color:#e0e7ee}
+.flat{border:0;background-color:transparent;font-size:.875rem;padding-left:5px;padding-right:23px;background-position:right 3px center;color:var(--soft);height:31px}
+.session{gap:19px;min-height:82px;padding:18px 0}
+#recInfo{gap:11px;min-width:0;max-width:40%;font-size:1.1rem}
+#recInfo i{color:var(--a)}#recInfo svg{width:22px;height:22px}
+#fname{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:610}
+em{display:inline-block;font-size:.78rem;line-height:1.7;font-style:normal;padding:0 8px;color:#8ae1ca;background:#12302c;border:1px solid #214740;border-radius:5px;letter-spacing:.35px}
+.meta{gap:14px;font-size:.88rem;color:var(--soft);white-space:nowrap}
+.meta:before{content:"";height:18px;width:1px;background:#35414e}
+.meta span+span:before{content:"";display:inline-block;vertical-align:middle;width:3px;height:3px;border-radius:50%;background:#637080;margin-right:14px}
+.filters{margin-left:auto;gap:20px}
+label,.subtitle,.muted,.smallaction{color:var(--soft);font-size:.88rem}
+label{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#channel{max-width:145px;min-width:79px}
+#filter.enabled,.icon[aria-pressed=true]{color:var(--a);background:#163032}
+.split{display:grid;grid-template-columns:minmax(0,2.14fr) minmax(325px,1fr);gap:18px}
+.card,dialog{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+article.card{display:flex;flex-direction:column}
+.cardhead{justify-content:space-between;min-height:64px;padding:16px 21px 9px;gap:12px}
+h2{font-size:1.065rem;font-weight:600;letter-spacing:.25px;margin:0;display:flex;align-items:center;gap:10px;white-space:nowrap}
+h2 i{color:var(--a)}h2 svg{height:21px;width:21px}
+.icon{height:32px;width:32px;border-radius:6px;color:var(--soft);flex:none}
+.icon:hover{background:#21303c}.icon svg{width:18px;height:18px}
+.gap{gap:12px}.tight{gap:6px}.cardhead .flex:not(.gap){gap:10px}
+.switch{display:inline-flex;background:#0a1018;border:1px solid var(--line2);padding:3px;border-radius:9px;gap:2px;margin-right:6px}
+.switch button{padding:5px 13px;font-size:.875rem;line-height:1.5;letter-spacing:.15px;color:var(--soft);border-radius:6px}
+.switch button.sel{background:#203b3c;color:#70ebd1;box-shadow:0 0 0 1px #2a504d inset;font-weight:550}
+.hero .card{height:clamp(405px,32.25vw,590px)}
+.plotbox{flex:1;position:relative;min-height:0;margin:0 13px}
+canvas{display:block;width:100%;height:100%}
+.plotbox canvas,.wavebox canvas,.scrubber canvas{position:absolute;inset:0}
+#spectrum.drag{touch-action:none;cursor:grab}
+#spectrum.drag:active{cursor:grabbing}
+#spectrumCard{background:radial-gradient(ellipse 75% 60% at 47% 53%,#101d2c60,transparent),#0e1621}
+.chartfoot,.mapfoot{font-size:.81rem;color:#90a2b7;min-height:42px;padding:5px 22px 15px;gap:10px;justify-content:space-between}
+#scale{gap:9px;font-family:var(--mono);font-size:.8rem;white-space:nowrap}
+.ramp{display:inline-block;width:105px;height:6px;border-radius:5px;background:linear-gradient(90deg,#382679,#5860ea,#299efa,#1ae2db,#68fbb5,#ffeb80);vertical-align:middle}
+#hint{display:flex;align-items:center;gap:6px}
+#hint i svg{height:16px;width:16px}
+.mapfoot{justify-content:center;gap:8px;min-height:44px;font-size:.87rem}
+.mapfoot strong,.subtitle strong{font-weight:500;color:#d0deed}
+.bands{display:flex;gap:6px;align-items:center}
+#mapBands{margin:6px 22px 4px}
+.bands button{flex:1;border-radius:7px;line-height:1.2;font-size:.96rem;color:#adc0d2;min-height:32px;border:1px solid var(--line);background:#141f2c;font-weight:500}
+.bands button.sel,.bands button:hover:not(:disabled){background:color-mix(in srgb,var(--band) 12%,var(--panel));border-color:color-mix(in srgb,var(--band) 65%,var(--panel));color:var(--band)}
+.player{margin:16px 0;gap:20px;height:76px;padding:0 21px 0 16px}
+.playerbuttons{gap:9px}.playerbuttons .icon svg{color:#d7e2ed;width:20px;height:20px}
+#play{width:40px;height:40px;border-radius:50%}#play svg{width:20px;height:20px}
+.clock{gap:9px;white-space:nowrap;font: .94rem var(--mono);color:#91a1b5}
+.clock strong{color:var(--a);font-weight:500}
+.scrubber{flex:1;position:relative;height:48px;min-width:50px}
+#seek{width:100%;height:100%;margin:0;opacity:0;position:absolute;inset:0}
+.scrubber:focus-within{outline:1px solid var(--a);border-radius:5px}
+#speed{font-family:var(--mono);font-size:.89rem;height:32px}
+#loop{margin-left:-10px}
+#under .card{min-height:310px}.wavebox{position:relative;flex:1;min-height:235px;margin:0 15px 13px}
+.smallaction{padding:0 0 0 13px;border-left:1px solid var(--line);color:#bbccdc;gap:6px}
+.smallaction svg{width:16px;height:16px}
+#wavefoot{padding:0 24px 15px;font-size:.81rem}
+#wavefoot:empty{display:none}
+#powerRows{padding:3px 22px 10px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.powerline{font-size:.9rem;gap:12px;display:grid;grid-template-columns:16px 48px 73px 1fr 52px;min-height:35px;text-align:left;align-items:center}
+.powerline i{font-size:1.08rem;color:var(--band)}.powerline small{font-size:.78rem;color:var(--soft)}.powerline b{font: .91rem var(--mono);text-align:right;color:#dbe6ef}
+.meter{background:#24303f;height:6px;border-radius:5px;display:block;overflow:hidden}.meter span{display:block;background:var(--band);height:100%;border-radius:5px}
+#stats{border-top:1px solid var(--line2);display:flex;justify-content:space-around;padding:14px 8px;gap:8px;color:var(--soft);font-size:.85rem}
+#stats b{color:var(--text);font: .9rem var(--mono);margin-left:7px}
+footer{justify-content:space-between;padding:20px 2px 26px;color:#8699ae;font-size:.82rem}
+footer span{display:flex;align-items:center;gap:8px}
+footer svg{width:16px;height:16px}
+.detail #under{display:block}.detail #wavesCard{margin-bottom:16px}
+.detail #powerCard{display:none}
+.trendbox{height:246px;margin:10px 16px}
+.legend{gap:22px;justify-content:center;flex-wrap:wrap;padding:0 8px 17px;font-size:.85rem}
+#strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:10px 16px}
+#strip section{min-width:0;text-align:center;font-size:.92rem}#strip canvas{height:clamp(215px,17vw,330px)}
+#topo .card+.card{margin-top:17px}
+.note{font-size:.9rem;color:var(--soft);margin:0;padding:14px 22px 20px;line-height:1.8}
+.overflow{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{text-align:right;padding:10px 22px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{font-family:var(--mono)}th{color:var(--soft);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+tbody tr:hover,tbody tr.sel{background:#162730;color:var(--a);cursor:pointer}
+.expanded{position:fixed;z-index:20;inset:12px;height:auto!important;box-shadow:0 0 0 100vw #03080ef2}
+body:has(.expanded),body:has(dialog[open]){overflow:hidden}
+.expanded #mapBands{max-width:420px;width:85%;margin:auto}
+#tooltip,#toast,#notice{padding:9px 14px;background:#1a2938f8;border:1px solid #3b5167;border-radius:8px;color:#dce7f4;font-size:.88rem;white-space:pre-line}
+#tooltip,#toast{position:fixed;z-index:40;pointer-events:none;max-width:min(360px,94vw);box-shadow:0 8px 32px #02050c88}
+#toast{bottom:20px;left:50%;transform:translateX(-50%)}#notice{margin-bottom:16px}
+dialog{padding:0;width:min(500px,94vw);color:var(--text);max-height:90dvh;overflow:auto;box-shadow:0 25px 100px #0008}
+dialog::backdrop{background:#020812bf;backdrop-filter:blur(4px)}
+#dBody{padding:13px 22px 24px;overflow-wrap:anywhere}#dBody p{margin:0 0 15px;line-height:1.75;font-size:.94rem;color:var(--soft)}
+#dBody strong{color:var(--text);font-weight:550}
+#dBody .btn{width:100%;height:44px;margin:4px 0}
+#dBody label{justify-content:space-between;margin:0 0 15px;color:var(--text);font-size:.97rem}
+#dBody select,#dBody input[type=number]{width:53%}
+#drop{position:fixed;inset:12px;display:grid;place-items:center;background:#0d242cfa;color:var(--a);border:2px dashed var(--a);font-size:1.25rem;z-index:100;border-radius:15px;pointer-events:none}
+.pick{display:flex;flex-direction:column;gap:12px;border:1px dashed #457976;border-radius:10px;width:100%;height:152px;color:var(--a);background:#11272c;margin-bottom:15px}
+.pick svg{width:32px;height:32px}.pick span{color:var(--soft);font-size:.88rem}
+@media(max-width:1190px){
+ .wrap{width:calc(100% - 44px)}nav{gap:20px}nav button{gap:6px;font-size:.9rem}
+ .filters{gap:12px}.session{gap:12px}.meta{gap:10px}.meta span+span:before{margin-right:10px}
+ .cardhead{padding-inline:16px}.powerline{gap:8px;grid-template-columns:14px 45px 63px 1fr 50px}#powerRows{padding-inline:17px}
+ .split{gap:14px}.player{margin:14px 0}.switch button{padding-inline:9px}
+ #strip{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:1020px){
+ nav button i,#export span,#filter span{display:none}.header{gap:15px}.filters label{gap:6px}.meta{font-size:.8rem}
+ #recInfo{font-size:1rem}.session{min-height:72px}.tight{gap:0}
+ .hero .card{height:390px}#hint{font-size:0;gap:0}#hint svg{display:none}.ramp{width:88px}
+ .player{gap:14px}.clock{font-size:.87rem}.powerline{min-height:33px}
+ .subtitle{font-size:.8rem}
+}
+@media(max-width:875px){
+ .header{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:13px}
+ .actions{justify-self:end}nav{grid-row:2;grid-column:span 2;justify-content:space-between;height:48px;gap:0;margin-top:4px}nav button i,#export span{display:grid}
+ .session{display:grid;grid-template-columns:1fr auto;gap:12px}.filters{grid-column:span 2;width:100%;justify-content:flex-start}
+ #filter{margin-left:auto}#filter span{display:inline}#recInfo{max-width:100%;justify-self:start}.meta:before{display:none}
+ .split{grid-template-columns:minmax(0,1fr) minmax(285px,.78fr)}
+ .hero .card{height:362px}.hero h2{font-size:1rem}.hero .cardhead{flex-wrap:wrap;padding:14px 14px 4px;gap:8px;min-height:50px}
+ .hero .cardhead .flex:not(.gap){gap:2px}#mapBands{margin-inline:15px}.mapfoot,.chartfoot{font-size:.8rem;padding:2px 14px 10px;min-height:34px}
+ #spectrumCard .cardhead{display:grid;grid-template-columns:1fr auto}.tight{display:contents}.switch{grid-row:2;grid-column:span 2;justify-self:start}
+ #reset{position:absolute;right:52px;top:12px}#spectrumCard:not(.expanded){position:relative}
+ .player{padding-inline:12px;gap:12px;height:68px}.playerbuttons{gap:4px}#play{height:36px;width:36px}
+ .powerline{grid-template-columns:14px 44px 1fr 48px}.powerline small{display:none}#stats{font-size:.8rem}
+ .smallaction{font-size:0;gap:0}
+}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 28px)}.split{grid-template-columns:1fr}
+ .brand{font-size:20px;gap:8px}.brand svg{width:29px;height:29px}.actions{gap:8px}.actions .btn{height:36px;font-size:.88rem;padding-inline:11px}
+ nav{height:47px}nav button i{display:none}nav button{font-size:.88rem}
+ .hero .card{height:clamp(330px,68vw,390px)}.hero #mapCard{height:395px}
+ #mapBands{max-width:400px;width:88%;margin:7px auto}
+ .plotbox{margin:0 8px}.chartfoot{justify-content:center}
+ .powerline{grid-template-columns:15px 52px 70px 1fr 50px;gap:11px}.powerline small{display:block}
+ .session{padding:15px 0;gap:12px 8px}.meta{font-size:.77rem;gap:7px}.meta span+span:before{margin-right:7px}
+ .filters{gap:13px}.filters label{font-size:.84rem}#channel{max-width:104px}
+ #filter{padding-inline:12px}.player{display:grid;grid-template-columns:auto 1fr auto auto;height:103px;gap:4px 12px;padding:7px 13px}
+ .scrubber{grid-row:1;grid-column:1/-1;width:100%;height:36px}.clock{justify-self:center;gap:5px;font-size:.85rem}#speed{font-size:.82rem;height:30px}
+ #strip{grid-template-columns:repeat(2,1fr);padding-inline:12px}#strip canvas{height:clamp(150px,40vw,260px)}
+ .smallaction{font-size:.85rem;gap:6px}.cardhead{min-height:56px;padding:12px 14px 6px}
+ footer{font-size:.76rem}.note{font-size:.87rem;padding:12px 15px 16px}.flat{font-size:.84rem}
+ .legend{gap:10px}
+ .expanded .plotbox{margin-inline:2px}.hero .expanded{height:auto!important}
+}
+@media(max-width:520px){
+ #filter span,#export span{display:none}#recInfo{font-size:.94rem;gap:7px}#recInfo i{display:none}
+ em{font-size:.73rem;padding-inline:6px}.filters{gap:10px;justify-content:space-between}
+ #filter{margin-left:0}.filters select{font-size:.86rem;padding-left:9px}
+ .btn,.filters select{height:34px}nav button{font-size:.83rem}
+ h2{font-size:1rem;gap:7px}.smallaction{font-size:0;gap:0}
+ .player{gap:3px 7px;padding-inline:9px}.playerbuttons{gap:0}.playerbuttons .icon{width:27px}#loop{margin-left:0}
+ .powerline{gap:7px}#stats b{margin-left:4px}#stats{font-size:.78rem}.clock{font-size:.79rem}
+ #speed{padding-left:8px;padding-right:24px;background-position:right 6px center}
+ .subtitle .ramp{width:60px}
+ .wavebox{margin-inline:6px}.chartfoot .ramp{width:65px}.split{gap:12px}
+ .card{border-radius:11px}.player{margin:12px 0}
+}
+@media(max-width:380px){
+ .brand{font-size:18px;gap:4px}.actions{gap:4px}.actions .btn{padding:0 8px}
+ #recInfo em{display:none}nav button{font-size:.77rem}.filters label{font-size:.78rem}.filters{gap:4px}
+ .player{gap:3px}.powerline{grid-template-columns:14px 45px 64px 1fr 49px}
+ .clock{font-size:.75rem}#stats{flex-wrap:wrap}.chartfoot #scale{font-size:.73rem}
+ footer{flex-wrap:wrap;gap:10px}.flat{font-size:.8rem}
+}
+
+#signed{font:500 .84rem var(--mono);width:38px}
+#signed[aria-pressed=true]{color:var(--a);background:var(--tint)}
+
+@media(max-width:875px){#signed{position:absolute;top:12px;right:87px}}
+@media(max-width:720px){.hero .player{margin:0;height:103px}.hero #spectrumCard:not(.expanded){height:clamp(353px,72vw,422px)}}
+@media(min-width:876px) and (max-width:935px){#spectrumCard h2 i{display:none}.tight .switch button{padding-inline:6px}.tight .switch{margin-right:1px}#spectrumCard .cardhead{padding-inline:11px}}
+@media(max-width:720px){
+ .hero .player{min-width:0}
+ #recInfo{min-width:0;max-width:100%;overflow:hidden}
+ .session{grid-template-columns:minmax(0,1fr) auto}
+ #fname{min-width:0}
+ #channel{max-width:92px}
+ .hero .card .cardhead{min-width:0}
+}
+@media(max-width:380px){#channel{max-width:80px}}
+
+/* Viewer, edition selector and local guide */
+.wordmark,.footlinks,.footlinks a{display:flex;align-items:center}
+.wordmark{gap:10px}
+.edition{border:1px solid #2b655b;border-radius:5px;background:#13352f;color:#84f3dd;font-size:.83rem;font-weight:650;padding:2px 7px;line-height:1.45}
+.edition:hover{background:#225047;border-color:var(--a)}
+.footlinks{gap:20px;flex-wrap:wrap}
+.footlinks a{color:var(--a);text-decoration:none;gap:7px}
+.footlinks a:hover{text-decoration:underline}
+footer{gap:12px;flex-wrap:wrap;font-size:.875rem;color:var(--soft)}
+#guide{border-color:transparent;background:transparent;color:var(--soft);padding-inline:7px}
+#guide:hover{color:var(--a)}
+#open .openCaption{display:inline}
+.actions{gap:10px}
+#dBody .editions{margin:0 0 15px}
+.editions :is(td,th){font:inherit;font-size:.9rem;text-align:center;white-space:normal;padding:9px 5px;color:var(--soft)}
+.editions :is(td,th):first-child{text-align:left;color:var(--text);width:59%}
+.editions th:nth-child(2),.editions td.yes{color:var(--a);font-weight:600}
+#dBody .tour{display:grid;grid-template-columns:20px 1fr auto minmax(94px,auto);gap:9px;text-align:left;min-height:51px;padding-inline:13px}
+.tour b{font-size:1.2rem}
+.tour small,.tour span{color:var(--soft);font-size:.875rem;text-align:right}
+#dBody .word{margin-top:17px}
+.word small{display:block;color:#70ddca;margin:2px 0 6px;font-size:.87rem}
+#dBody .word p{font-size:.93rem}
+#dBody label{white-space:normal}
+dialog .cardhead{background:var(--panel);position:sticky;top:0;z-index:2}
+dialog .cardhead h2{white-space:normal}
+#mapBands button{min-height:34px}
+#powerRows .powerline small{font-size:.82rem}
+#stats{font-size:.875rem}
+body{font-variant-numeric:tabular-nums}
+#notice{color:#b9d3e6}
+#toast{max-width:min(400px,90vw);width:max-content}
+#tooltip{overflow-wrap:anywhere}
+table td:first-child{max-width:220px;text-overflow:ellipsis;overflow:hidden}
+.overflow table th{background:#121d29}
+#strip canvas,.wavebox canvas,#scalp{touch-action:pan-y}
+@media(max-width:1080px){
+ .header{gap:13px}
+ .actions{gap:7px}
+ #guide span{display:none}
+ #guide{width:33px;padding:0}
+ nav{gap:17px}
+ .brand{gap:8px;font-size:21px}
+ .meta{gap:9px}
+}
+@media(max-width:875px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr)}
+ nav button.sel:after{width:86%}
+ nav button i{display:inline-flex}
+ #guide span{display:inline}
+ #guide{width:auto;padding-inline:7px}
+ #recInfo{min-width:0;overflow:hidden}
+ .session{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:720px){
+ .brand{font-size:20px;gap:7px}
+ .footlinks{width:100%;justify-content:space-between;gap:12px}
+ footer{padding:20px 2px 25px;flex-direction:column;align-items:start}
+ nav{gap:4px}
+ nav button{font-size:.88rem}
+ #guide span{display:none}
+ #guide{padding:0;width:30px}
+ .actions .btn{min-height:38px}
+ .wordmark{gap:7px}
+ .edition{font-size:.81rem}
+ .smallaction:focus{color:var(--a)}
+}
+@media(max-width:520px){
+ #dBody{padding-inline:15px}
+ nav button{font-size:.88rem;letter-spacing:0;gap:6px}
+ nav button i svg{width:16px;height:16px}
+ #recInfo{flex:1}
+ #badge{display:inline-block}
+ .meta{display:flex;font-size:.8125rem}
+ .session{display:flex;flex-wrap:wrap;gap:11px 8px}
+ .filters label,.filters select{font-size:.875rem}
+ .chartfoot,.mapfoot{font-size:.84rem}
+ .actions .btn{padding-inline:9px}
+ #guide{padding:0}
+ .brand svg{width:26px;height:26px}
+ .brand{font-size:19px;gap:5px}
+ .actions{gap:5px}
+ #dBody .tour{gap:5px;padding-inline:8px;grid-template-columns:17px 1fr auto auto}
+ .tour small{margin-left:4px}
+ .flat{font-size:.875rem}
+ .title{font-size:1rem}
+ .legend{gap:12px}
+ .editions :is(th,td){font-size:.87rem;padding:9px 3px}
+ #open{padding-inline:10px;gap:6px}
+ .footlinks{gap:10px;font-size:.86rem}
+}
+@media(max-width:395px){
+ .header{column-gap:4px}
+ .brand{font-size:18px}
+ #open i,nav button i{display:none}
+ #open{padding-inline:9px}
+ #recInfo{gap:5px}
+ .wordmark{gap:5px}
+ .edition{font-size:.78rem;padding-inline:5px}
+ .meta{font-size:.76rem}
+ #dBody .tour{font-size:.875rem}
+ .tour small,.tour span{font-size:.78rem}
+ .clock{font-size:.76rem}
+ .filters label{gap:5px}
+}
+@media(max-width:359px){
+ .meta{width:100%}
+ .edition{padding-inline:4px}
+ .actions .btn{padding-inline:6px;font-size:.8rem}
+ #filter{padding-inline:6px}
+ #guide{width:22px}
+ .brand svg{width:22px}
+ .filters{flex-wrap:wrap}
+ .tour span{display:none}
+ #dBody .tour{grid-template-columns:16px 1fr auto}
+ .clock{font-size:.68rem}
+ #speed{padding-left:6px}
+ .footlinks{font-size:.79rem}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap header">
+ <div class="wordmark"><button class="brand" data-tab="overview" aria-label="NeuroAtlas Lite 首頁"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 18v5m6-11v16m6-22v28m6-22v16m6-20v24m6-18v12m5-8v4"/></svg>NeuroAtlas</button>
+ <button class="edition" id="edition" title="比較 Lite 和完整版" aria-label="Lite 版本說明" aria-haspopup="dialog">Lite</button></div>
+ <nav aria-label="分析視圖">
+ <button data-tab="overview" class="sel"><i data-i="grid"></i>頻譜總覽</button>
+ <button data-tab="raw"><i data-i="wave"></i>波形檢視</button>
+ <button data-tab="topo"><i data-i="head"></i>頭皮圖譜</button>
+ </nav>
+ <div class="actions">
+ <button id="guide" class="btn" aria-haspopup="dialog" aria-label="圖表導覽與名詞" title="圖表導覽與名詞"><i data-i="info"></i><span>導覽</span></button>
+ <button id="export" class="btn" aria-label="匯出" title="匯出數據或圖片"><i data-i="save"></i><span>匯出</span></button>
+ <button id="open" class="btn primary" aria-label="開啟檔案"><i data-i="folder"></i><span class="openCaption">開啟檔案</span></button>
+ </div>
+</div></header>
+<main class="wrap">
+ <section class="session">
+  <button id="recInfo" title="檢視記錄資訊"><i data-i="file"></i><b id="fname">靜息態腦波</b><em id="badge">合成範例</em></button>
+  <div class="meta"><span id="count"></span><span id="fs"></span><span id="duration"></span></div>
+  <div class="filters">
+   <label>通道<select id="channel" aria-label="分析通道"></select></label>
+   <label>時間窗<select id="window" aria-label="時間窗"></select></label>
+   <button id="filter" class="btn" aria-label="訊號設定"><i data-i="sliders"></i><span>訊號設定</span></button>
+  </div>
+ </section>
+ <div id="notice" hidden></div>
+ <section id="overview" class="page">
+  <div class="split hero">
+   <article id="spectrumCard" class="card">
+    <div class="cardhead"><h2><i data-i="layers"></i>頻譜分析</h2>
+     <div class="flex gap tight">
+      <div class="switch" id="plotSwitch"><button class="sel" data-mode="water">3D 瀑布圖</button><button data-mode="heat">時頻熱圖</button><button data-mode="psd">功率譜</button></div>
+      <button class="icon" id="signed" title="以 0 Hz 為中心的雙側頻譜" aria-label="雙側頻譜" aria-pressed="false">±Hz</button>
+      <button class="icon" id="reset" title="重設視角" aria-label="重設視角"><i data-i="reset"></i></button>
+      <button class="icon" data-expand="spectrumCard" aria-label="放大頻譜" title="放大頻譜"><i data-i="expand"></i></button>
+     </div>
+    </div>
+    <div class="plotbox"><canvas id="spectrum" tabindex="0" aria-label="頻譜，拖曳或使用方向鍵調整視角"></canvas></div>
+    <div class="chartfoot"><div id="scale" class="flex"></div><span id="hint"></span></div>
+   </article>
+   <article class="card" id="mapCard">
+    <div class="cardhead"><h2><i data-i="head"></i>頭皮功率分布</h2>
+     <div class="flex"><select id="mapUnit" aria-label="頭皮分布單位" class="flat"><option value="abs">絕對功率</option><option value="rel">相對功率</option></select>
+     <button class="icon" title="放大頭皮圖" aria-label="放大頭皮圖" data-expand="mapCard"><i data-i="expand"></i></button></div>
+    </div>
+    <div class="bands" id="mapBands"></div>
+    <div class="plotbox"><canvas id="scalp" aria-label="頭皮功率分布，點選電極切換通道"></canvas></div>
+    <div class="mapfoot" id="mapCaption"></div>
+   </article>
+  </div>
+ </section>
+ <section class="card player" aria-label="時間軸">
+  <div class="playerbuttons flex">
+   <button class="icon" id="prev" title="前一時間窗" aria-label="前一時間窗"><i data-i="prev"></i></button>
+   <button id="play" title="播放或暫停（空白鍵）" aria-label="播放"><i data-i="play"></i></button>
+   <button class="icon" id="next" title="下一時間窗" aria-label="下一時間窗"><i data-i="next"></i></button>
+  </div>
+  <span class="clock"><strong id="now">00:00</strong> <span>/</span> <span id="total">02:00</span></span>
+  <div class="scrubber"><canvas id="rail"></canvas><input type="range" id="seek" min="0" step="0.01" max="100" value="0" aria-label="移動分析時間窗"></div>
+  <select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <button class="icon" id="loop" title="循環播放" aria-label="循環播放" aria-pressed="false"><i data-i="loop"></i></button>
+ </section>
+ <section id="under" class="split">
+  <article class="card" id="wavesCard">
+   <div class="cardhead"><h2><i data-i="wave"></i>多通道波形</h2>
+    <div class="flex gap">
+     <select id="gain" aria-label="波形刻度" class="flat"><option value="0">自動增益</option><option value="25">±25 µV</option><option value="50">±50 µV</option><option value="100">±100 µV</option><option value="250">±250 µV</option></select>
+     <button class="smallaction" id="allChannels" aria-label="全部通道">全部通道<i data-i="expand"></i></button>
+    </div>
+   </div>
+   <div class="wavebox"><canvas id="waves" aria-label="依通道排列的腦波，點選切換分析通道"></canvas></div>
+   <div id="wavefoot" class="muted"></div>
+  </article>
+  <article class="card" id="powerCard">
+   <div class="cardhead"><h2><i data-i="bars"></i>頻段功率</h2><select id="powerRef" class="flat" aria-label="頻段功率來源"><option value="one">選取通道</option><option value="avg">全通道平均</option></select></div>
+   <div id="powerRows"></div><div id="stats"></div>
+  </article>
+ </section>
+ <section id="raw" class="page" hidden><article class="card">
+  <div class="cardhead"><h2><i data-i="layers"></i>頻段功率趨勢</h2><span class="subtitle">各頻段占比 · %</span></div>
+  <div class="trendbox"><canvas id="trend" aria-label="選取通道的五頻段功率趨勢"></canvas></div>
+  <div class="legend"></div>
+ </article></section>
+ <section id="topo" class="page" hidden>
+  <article class="card">
+   <div class="cardhead"><h2><i data-i="head"></i>五頻段頭皮分布</h2><select id="topUnit" aria-label="五頻段單位"><option value="abs">絕對功率 µV²</option><option value="rel">相對功率 %</option></select></div>
+   <div id="strip"></div>
+   <p class="note" id="topnote"></p>
+  </article>
+  <article class="card"><div class="cardhead"><h2><i data-i="grid"></i>逐通道數據</h2><span class="subtitle">點欄名排序</span></div><div class="overflow"><table id="values"></table></div></article>
+ </section>
+ <footer>
+  <span><i data-i="lock"></i>檔案留在裝置上 · 僅供研究與教學</span>
+  <div class="footlinks">
+   <button id="privacy">資料隱私</button><button id="help">分析方法</button><button id="versions">版本比較</button>
+   <span class="offlineInfo">本機離線版</span>
+  </div>
+ </footer>
+</main>
+<dialog id="dialog" aria-labelledby="dTitle"><div class="cardhead"><h2 id="dTitle"></h2><button class="icon" id="close" aria-label="關閉"><i data-i="close"></i></button></div><div id="dBody"></div></dialog>
+<input type="file" id="file" accept=".edf,.bdf,.csv,.tsv,.txt" hidden>
+<div id="drop" hidden>放開以載入本機腦波檔案</div>
+<div id="tooltip" role="tooltip" hidden></div><div id="toast" role="status" hidden></div>
+<script>/* Local recordings. One unit (µV), one sample clock. No persistence or network calls. */
+const Records = (() => {
+  const positions = {
+    FP1:[-.31,-.855], FPZ:[0,-.92], FP2:[.31,-.855],
+    AF7:[-.52,-.745],AF3:[-.25,-.68],AFZ:[0,-.7],AF4:[.25,-.68],AF8:[.52,-.745],
+    F7:[-.75,-.52], F5:[-.56,-.47], F3:[-.38,-.445], F1:[-.19,-.465], FZ:[0,-.465],
+    F2:[.19,-.465],F4:[.38,-.445],F6:[.56,-.47], F8:[.75,-.52],
+    FT7:[-.86,-.27],FC5:[-.64,-.24],FC3:[-.425,-.22],FC1:[-.21,-.225],FCZ:[0,-.23],
+    FC2:[.21,-.225],FC4:[.425,-.22],FC6:[.64,-.24],FT8:[.86,-.27],
+    T7:[-.9,0],C5:[-.67,0], C3:[-.445,0],C1:[-.22,0], CZ:[0,0], C2:[.22,0],C4:[.445,0],C6:[.67,0],T8:[.9,0],
+    TP7:[-.86,.27],CP5:[-.64,.24],CP3:[-.425,.22],CP1:[-.21,.225],CPZ:[0,.23],
+    CP2:[.21,.225],CP4:[.425,.22],CP6:[.64,.24],TP8:[.86,.27],
+    P7:[-.75,.52],P5:[-.56,.47], P3:[-.38,.445],P1:[-.19,.465], PZ:[0,.465], P2:[.19,.465],P4:[.38,.445],P6:[.56,.47], P8:[.75,.52],
+    PO7:[-.52,.745],PO3:[-.25,.68],POZ:[0,.7],PO4:[.25,.68],PO8:[.52,.745],
+    O1:[-.31,.855],OZ:[0,.92], O2:[.31,.855]
+  };
+  function key(label) {
+    let s = label.toUpperCase().replace(/^EEG[\s:_-]*/,'').replace(/\s+/g,'').replace(/[-_](REF|AVG|LE|A1|A2|M1|M2|AR|CAR|RE)$/,'').replace(/\.+$/,'');
+    return ({T3:'T7',T4:'T8',T5:'P7',T6:'P8'})[s] || s;
+  }
+  const xy = name => Object.hasOwn(positions,key(name)) ? positions[key(name)] : undefined;
+  const aux = name => /^(?:I{1,3}|MK|EKG.*|ECG.*|[LRHV]?EOG.*|EMG.*|RESP.*|PULSE.*|SPO2.*|STATUS.*|EVENT.*|TRIG.*|MARK.*|PHOTIC.*|DC\d+|IBI|HR|TEMP.*|EXG.*|GSR.*|ANNOTATIONS?|STIM.*|SYNC.*|A[12]|M[12])$/.test(key(name));
+  const check = (ok,msg) => { if(!ok) throw Error(msg); };
+  function meta(names,fs,count) {
+    check(names.length>0 && names.length<=128,'需有 1 至 128 個可用通道。');
+    check(Number.isFinite(fs) && fs>=16 && fs<=4096,'請提供 16 至 4096 Hz 的取樣率。');
+    check(count>=Math.ceil(fs*2),'請使用至少 2 秒的連續訊號。');
+    check(names.every(n=>n.length>0&&n.length<=96&&!/[\x00-\x1f\x7f]/.test(n)),'通道名稱需要 1 至 96 個可顯示字元。');
+    check(new Set(names.map(x=>x.toUpperCase())).size===names.length,'通道名稱重複，請先改成不同的名稱。');
+    return {names,fs,count,duration:count/fs,excluded:[],events:[]};
+  }
+  function memory(names,fs,data,format){
+    return {...meta(names,fs,data[0].length),format,data,
+      slice(a,b){return data.map(x=>x.slice(a,b))}};
+  }
+  function demo(){
+    const names='Fp1 Fp2 F7 F3 Fz F4 F8 T7 C3 Cz C4 T8 P7 P3 Pz P4 P8 O1 O2'.split(' ');
+    const fs=256, N=120*fs, tau=Math.PI*2;
+    let seed=912031;
+    const noise=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)-.5;
+    const env=(x,w)=>Math.exp(-.5*(x/w)**2);
+    const data=names.map((name,c)=>{
+      const [x,y]=xy(name);
+      const post=env(y-.68,.52)*(.8+.2*Math.cos((x+.28)*4));
+      const ant=env(y+.64,.48);
+      const channel=new Float32Array(N);
+      let brown=0,pink=0;
+      const phase=noise()*5;
+      for(let i=0;i<N;i++){
+        const t=i/fs, s=Math.sin;
+        const burst=(p,w)=>env((t%30)-p,w);
+        brown=.953*brown+4.6*noise();
+        pink=.58*pink+5.6*noise();
+        const a=4+post*(5+14*burst(5,1.8)+8*burst(15,1.9)+19*burst(22,2.5))+2.4*s(2.3*t+x);
+        const alpha=a*s(tau*10.1*t+2*s(t*1.19)+.65*x+1.2*y+.85*s(.7*t+c))
+          +(2+4*post)*s(tau*11.8*t+2.3*s(1.8*t)+phase+t*.16*c);
+        const theta=(3.3+ant*4+7*burst(9,2)+4*burst(27,1.5))*s(tau*5.65*t+3.9*s(t*1.2)+phase+2.1*s(t+x+c));
+        const delta=(4+ant*6+6*burst(17,2))*s(tau*1.78*t+1.9*s(1.8*t+x)+phase*.4);
+        const beta=(1.7+8*burst(12,1.7)+5*burst(26,2.3))*s(tau*18*t+12*s(1.58*t+y)+phase)+
+          (1+4*burst(3,1.25)+2*burst(19,2))*s(tau*23.5*t+5*s(t*2.5)+c+t*phase);
+        const g=(.7+2.2*burst(18,1.7))*s(tau*33*t+6*s(t*2.7)+c*1.4+t*phase);
+        channel[i]=brown+pink+alpha+theta+delta+beta+g+ant*36*burst(11.5,.13);
+      }
+      return channel;
+    });
+    return {...memory(names,fs,data,'DEMO'),name:'靜息態腦波',sample:true};
+  }
+
+  const units = u => ({'uv':1,'mv':1e3,'v':1e6,'nv':.001})[u.toLowerCase().replace(/[µμ]/g,'u').trim()];
+  function edf(buffer) {
+    const v = new DataView(buffer);
+    const ascii=(i,n)=>new TextDecoder('latin1').decode(new Uint8Array(buffer,i,n)).replace(/\0/g,'').trim();
+    check(v.byteLength>=256,'EDF 標頭不完整。');
+    const bdf=v.getUint8(0)===255 && ascii(1,7)==='BIOSEMI';
+    check(bdf || ascii(0,8)==='0','無法辨識 EDF 或 BDF 標頭。');
+    const width=bdf?3:2;
+    const number=(i,n)=>{const s=ascii(i,n); return s===''?NaN:Number(s)};
+    const ns=number(252,4), first=number(184,8), seconds=number(244,8), code=ascii(192,44);
+    check(!/^(EDF|BDF)\+D/i.test(code),'偵測到不連續的 EDF+D 或 BDF+D。請分段匯出連續檔，避免把時間缺口接在一起。');
+    check(Number.isInteger(ns)&&ns>0&&ns<=1024&&Number.isInteger(first)&&first>=256*(ns+1)&&first<=v.byteLength&&Number.isFinite(seconds)&&seconds>0,'標頭的通道數、長度或記錄時間無效。');
+    let offset=256;
+    const column=(n,num=false)=>{let x=Array.from({length:ns},(_,i)=>(num?number:ascii)(offset+i*n,n));offset+=n*ns;return x};
+    const names=column(16);column(80);
+    const dim=column(8),p0=column(8,true),p1=column(8,true),d0=column(8,true),d1=column(8,true);
+    column(80);
+    const samples=column(8,true);
+    let bytes=0;
+    const all=names.map((label,i)=>{
+      const n=samples[i], byte=bytes;
+      check(Number.isInteger(n)&&n>0,'記錄中的樣本數無效。');
+      bytes+=n*width;
+      return {label:label||('Ch '+(i+1)),n,byte,i,annotation:/^(EDF|BDF) Annotations/i.test(label)};
+    });
+    let nr=number(236,8);
+    if(nr===-1)nr=(v.byteLength-first)/bytes;
+    check(Number.isInteger(nr)&&nr>0&&first+nr*bytes===v.byteLength,'記錄數與檔案長度不符，檔案可能已截斷。');
+    const candidates=all.filter(x=>!x.annotation&&!aux(x.label));
+    const voltage=candidates.filter(({i})=>units(dim[i]));
+    check(voltage.length,'找不到電壓通道，請先轉成含單位的 EDF 或 CSV。');
+    const priority=voltage.filter(x=>xy(x.label)||/^EEG/i.test(x.label));
+    const groups=new Map();
+    for (const {n} of priority.length?priority:voltage) groups.set(n,(groups.get(n)||0)+1);
+    const m=[...groups].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0];
+    const channels=voltage.filter(x=>x.n===m);
+    for(const ch of channels){
+      const i=ch.i;
+      check([p0[i],p1[i],d0[i],d1[i]].every(Number.isFinite)&&p0[i]!==p1[i]&&d1[i]>d0[i],
+        '無法校正 '+ch.label+' 的物理量。');
+      ch.scale=(p1[i]-p0[i])*units(dim[i])/(d1[i]-d0[i]);
+      ch.bias=p0[i]*units(dim[i])-d0[i]*ch.scale;
+    }
+    const result=meta(channels.map(x=>x.label),m/seconds,nr*m);
+    result.format=(bdf?'BDF':'EDF')+(/\+[CD]/.test(code)?'+':'');
+    result.excluded=all.filter(x=>!x.annotation&&!channels.includes(x)).map(x=>x.label);
+    // Read only the requested interval, retaining the EDF buffer without expanding it.
+    result.slice=(a,b,only)=>channels.map(({byte,scale,bias},channelIndex)=>{
+      if(only!==undefined&&only!==channelIndex)return null;
+      const col=new Float32Array(b-a);
+      let z=0;
+      for(let k=a;k<b;){
+        const rec=Math.floor(k/m), j=k%m, end=Math.min(b-k,m-j);
+        let o=first+rec*bytes+byte+j*width;
+        for(let i=0;i<end;i++,o+=width){
+          const value=bdf?v.getUint16(o,true)+65536*v.getInt8(o+2):v.getInt16(o,true);
+          col[z++]=value*scale+bias;
+        }
+        k+=end;
+      }
+      return col;
+    });
+    const tal=all.filter(x=>x.annotation);
+    if(tal.length){
+      const utf8=new TextDecoder();
+      let origin=0;
+      for(let rec=0;rec<nr&&result.events.length<5000;rec++){
+        for(const {byte,n} of tal){
+          const str=utf8.decode(new Uint8Array(buffer,first+rec*bytes+byte,n*width));
+          if(!rec && byte===tal[0].byte) origin=parseFloat(str)||0;
+          for(const entry of str.split('\0')){
+            const [when,...notes]=entry.split('\x14');
+            const time=parseFloat(when)-origin;
+            for(const label of notes) if(label&&Number.isFinite(time)&&time>=0&&time<result.duration)result.events.push({time,label:label.slice(0,120)});
+          }
+        }
+      }
+    }
+    return result;
+  }
+
+  function rows(text){
+    check(!text.includes('\0'),'請使用 UTF-8 純文字資料。');
+    const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(x=>x.trim()&&!/^\s*#/.test(x));
+    check(lines.length>=3,'CSV 需要標題列與數值資料。');
+    const sep=lines[0].includes('\t')?'\t':lines[0].includes(';')?';':',';
+    const split=s=>s.split(sep).map(x=>x.trim().replace(/^"(.*)"$/,'$1').trim());
+    const header=split(lines.shift());
+    check(header.length<=256&&header.every(x=>x&&!Number.isFinite(Number(x))),'第一列須為通道名稱，例如 time,Fp1,Fp2,O1,O2。');
+    const time=header.findIndex(x=>/^(?:time|timestamp|seconds?|sec|t|時間)(?:[\s_[\](]*m?s[\])]?)?$/i.test(x));
+    const factor=time>=0&&/ms/i.test(header[time])?.001:1;
+    const t=i=>{const s=split(lines[i])[time];return s?Number(s)*factor:NaN};
+    const fs=time<0?null:(lines.length-1)/(t(lines.length-1)-t(0));
+    if(time>=0)check(Number.isFinite(fs)&&fs>=15.999&&fs<=4096.1,'時間欄需以遞增的秒或毫秒（time_ms）記錄。');
+    return {lines,split,header,time,factor,fs:fs&&Math.round(fs*1000)/1000};
+  }
+  function csv(table,fs,unit='uV'){
+    const {lines,split,header,time,factor}=table;
+    fs=table.fs||Number(fs);
+    const scale=units(unit);
+    check(scale,'請選擇電壓單位。');
+    const used=header.map((s,i)=>({name:s.replace(/\s*[(\[](?:[umµμn]?V)[)\]]$/i,''),i})).filter(x=>x.i!==time&&!aux(x.name)&&!/^sample(_?index)?$|^index$/i.test(x.name));
+    const names=used.map(x=>x.name);
+    meta(names,fs,lines.length);
+    const data=names.map(()=>new Float32Array(lines.length));
+    let last;
+    for(let i=0;i<lines.length;i++){
+      const fields=split(lines[i]), num=j=>fields[j]?Number(fields[j]):NaN;
+      check(fields.length===header.length,'第 '+(i+2)+' 列欄位數不同。');
+      if(time>=0){
+        const t=num(time)*factor;
+        check(Number.isFinite(t)&&(!i || (t>last&&Math.abs((t-last)*fs-1)<.35)),'第 '+(i+2)+' 列時間有缺口或非等距，請先重新取樣。');
+        last=t;
+      }
+      for(let j=0;j<used.length;j++){
+        const value=num(used[j].i)*scale;
+        check(Number.isFinite(value)&&Math.abs(value)<1e15,'第 '+(i+2)+' 列的 '+names[j]+' 缺值或非有效數字。');
+        data[j][i]=value;
+      }
+    }
+    return {...memory(names,fs,data,'CSV'),excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
+  }
+  return {demo,edf,rows,csv,key,xy};
+})();
+if(typeof module!=='undefined')module.exports=Records;
+</script><script>/* All spectra use calibrated microvolts, Hz and a common sample clock. */
+function createSignal(){
+  const bands=[
+    ['δ','Delta',.5,4,'#a18bff'],['θ','Theta',4,8,'#649dff'],['α','Alpha',8,13,'#45e3c3'],
+    ['β','Beta',13,30,'#ffbd72'],['γ','Gamma',30,45,'#fa84aa']
+  ];
+  const tau=Math.PI*2, pow2=n=>2**Math.ceil(Math.log2(n)), db=x=>10*Math.log10(Math.max(x,1e-12));
+  const plans=new Map();
+  function fft(re,im,inverse=false){
+    const n=re.length;
+    if(!plans.has(n)){
+      const rev=new Uint32Array(n),c=new Float64Array(n/2),s=new Float64Array(n/2);
+      for(let i=0;i<n;i++){
+        rev[i]=(rev[i>>1]>>1)|((i&1)?n>>1:0);
+        if(i<n/2){c[i]=Math.cos(tau*i/n); s[i]=-Math.sin(tau*i/n)}
+      }
+      plans.set(n,{rev,c,s});
+    }
+    const {rev,c,s}=plans.get(n);
+    for(let i=0;i<n;i++){
+      let j=rev[i];
+      if(i<j){
+        const a=re[i],b=im[i];re[i]=re[j];im[i]=im[j];re[j]=a;im[j]=b;
+      }
+    }
+    for(let h=1;h<n;h*=2){
+      const step=n/(h*2);
+      for(let i=0;i<n;i+=2*h){
+        for(let j=i,k=0;j<i+h;j++,k+=step){
+          const l=j+h, sn=inverse?-s[k]:s[k];
+          const r=re[l]*c[k]-im[l]*sn, t=im[l]*c[k]+re[l]*sn;
+          re[l]=re[j]-r; im[l]=im[j]-t; re[j]+=r; im[j]+=t;
+        }
+      }
+    }
+    if(inverse) for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}
+  }
+
+  function biquad(x,fs,cut,type){
+    if(!cut||cut>=fs/2)return;
+    const w=tau*cut/fs,c=Math.cos(w),a=Math.sin(w)/(type==='notch'?60:Math.SQRT2);
+    const a1=-2*c/(1+a),a2=(1-a)/(1+a);
+    const b0=(type==='notch'?1:(1+(type==='hp'?c:-c))/2)/(1+a);
+    const b1=type==='notch'?a1:2*b0*(type==='hp'?-1:1);
+    for(const dir of [1,-1]){
+      const start=dir>0?0:x.length-1;
+      let x1=x[start],x2=x1,y1=type==='hp'?0:x1,y2=y1;
+      for(let i=start;i>=0&&i<x.length;i+=dir){
+        let v=x[i],y=b0*v+b1*x1+b0*x2-a1*y1-a2*y2;
+        x2=x1;x1=v;y2=y1;y1=y;x[i]=y;
+      }
+    }
+  }
+  function segment(rec,start,length,opts={}){
+    const {fs,count}=rec;
+    const a=Math.max(0,Math.round(start*fs)),b=Math.min(count,a+Math.round(length*fs));
+    const pad=Math.round(fs*(opts.notch?3:2)),left=Math.max(0,a-pad),right=Math.min(count,b+pad);
+    if((right-left)*rec.names.length>19000000)throw Error('所選時間窗過大，請縮短至 10 秒。');
+    return filterRows(rec.slice(left,right),fs,opts).map(x=>x.subarray(a-left,b-left));
+  }
+  function filterRows(rows,fs,opts){
+    if(opts.car&&rows.length>1){
+      for(let j=0;j<rows[0].length;j++){
+        let avg=0;for(const x of rows)avg+=x[j]/rows.length;
+        for(const x of rows)x[j]-=avg;
+      }
+    }
+    return rows.map(x=>{
+      for(const type of ['notch','hp','lp'])biquad(x,fs,opts[type],type);
+      return x;
+    });
+  }
+  function integrate(p,df){
+    const abs=bands.map(([, ,lo,hi])=>{
+      let z=0;
+      for(let i=Math.ceil(lo/df);i<p.length&&i*df<hi;i++)z+=p[i]*df;
+      return z;
+    });
+    const total=abs.reduce((x,y)=>x+y,0), rel=abs.map(x=>total?100*x/total:0);
+    let peak=0;
+    for(let i=Math.ceil(.5/df);i<p.length&&i*df<45;i++)if(p[i]>0 && (!peak||p[i]>p[peak]))peak=i;
+    return {abs,rel,total,peak:peak*df};
+  }
+  // Periodic Hann, 2-second Welch windows, optional dense STFT frames.
+  function spectrum(x,fs,{dense=false,seconds=2}={}){
+    const win=Math.min(x.length,Math.round(seconds*fs)),n=pow2(win),df=fs/n;
+    const bins=Math.min(n/2,Math.floor(45/df))+1;
+    const w=Float64Array.from({length:win},(_,i)=>.5-.5*Math.cos(tau*i/win));
+    let scale=0;for(const v of w)scale+=v*v;scale=1/(scale*fs);
+    const re=new Float64Array(n),im=new Float64Array(n);
+    const p=new Float64Array(bins),frames=[],times=[];
+    const hop=Math.max(1,Math.floor(win/2)),end=x.length-win;
+    const nFrames=dense?Math.min(144,Math.ceil(end/(fs*.1))+1):1+Math.floor(end/hop);
+    for(let j=0;j<nFrames;j++){
+      const left=dense?Math.round(end*j/Math.max(nFrames-1,1)):hop*j;
+      let mean=0;for(let i=0;i<win;i++)mean+=x[left+i];mean/=win;
+      for(let i=0;i<win;i++)re[i]=(x[left+i]-mean)*w[i];
+      re.fill(0,win);im.fill(0);fft(re,im);
+      const row=dense?new Float64Array(bins):null;
+      for(let i=0;i<bins;i++){
+        const den=(re[i]*re[i]+im[i]*im[i])*scale*((i===0||i===n/2)?1:2);
+        p[i]+=den/nFrames;
+        if(dense)row[i]=den;
+      }
+      if(dense){frames.push(row);times.push((left+win/2)/fs)}
+    }
+    return {p,frames,times,df,bins,nFrames,nyquist:fs/2,...integrate(p,df)};
+  }
+
+  // Interior bins in a one-sided periodogram already include both Fourier partners.
+  function signedDensity(row,i,df,nyquist){
+    return i>0&&i*df<nyquist ? row[i]*.5 : row[i];
+  }
+
+  return {bands,fft,spectrum,integrate,db,segment,filterRows,signedDensity};
+}
+const Signal=createSignal();
+if(typeof module!=='undefined')module.exports=Signal;
+</script><script>/* Canvas plots. Each chart gets pixels from an analysis or from the recording. */
+const Charts=(()=>{
+  const mint='#5be8ca',soft='#9aacc2',grid='#243341',ink='#e1ebf7';
+  const lines=['#53ddc2','#58bbff','#ac96ff','#f5b46b','#f180aa','#6edfd8'];
+  const stops=['#30206e','#4b43c9','#4377ee','#19abe8','#22ded5','#55efae','#b5f77f','#ffe37c','#ff9661'];
+  const topoStops=['#362279','#3f4fcd','#2687ef','#18b6dc','#2ed9b6','#92e990','#f0ed84','#ffb458','#fa6755'];
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const fmt=x=>Math.abs(x)>=100?x.toFixed(0):x.toFixed(1);
+  const clock=x=>{
+    const t=Math.max(0,Math.floor(x+.00001)),n=v=>String(v).padStart(2,'0');
+    return (t>=3600?n(Math.floor(t/3600))+':':'')+n(Math.floor(t%3600/60))+':'+n(t%60);
+  };
+  function palette(stops){
+    const colors=stops.map(s=>s.slice(1).match(/../g).map(x=>parseInt(x,16)));
+    return Array.from({length:256},(_,i)=>{
+      let u=i/255*(colors.length-1),j=Math.min(colors.length-2,Math.floor(u)),z=u-j;
+      const rgb=colors[j].map((v,k)=>Math.round(v*(1-z)+colors[j+1][k]*z));
+      return {rgb,css:'rgb('+rgb.join(',')+')'};
+    });
+  }
+  const spectral=palette(stops),thermal=palette(topoStops);
+  const color=(u,p=spectral)=>p[Math.round(clamp(u)*255)].css;
+  const gradient=(ctx,x,y,X,Y,p=stops)=>{
+    const g=ctx.createLinearGradient(x,y,X,Y);p.forEach((v,i)=>g.addColorStop(i/(p.length-1),v));return g;
+  };
+  function init(el){
+    const {width:w,height:h}=el.getBoundingClientRect();
+    const scale=Math.min(2,window.devicePixelRatio||1,7800/Math.max(1,h),Math.sqrt(13000000/Math.max(1,w*h)));
+    if(el.width!==Math.round(w*scale)||el.height!==Math.round(h*scale)){
+      el.width=Math.round(w*scale);el.height=Math.round(h*scale);
+    }
+    const c=el.getContext('2d');
+    c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);el.hit=null;
+    c.lineWidth=1;c.lineCap='round';c.lineJoin='round';
+    return {c,w,h};
+  }
+  function text(c,s,x,y,align='center',fill=soft,size=12,bold=400){
+    c.fillStyle=fill;c.textAlign=align;c.textBaseline='middle';
+    c.font=bold+' '+size+'px "Segoe UI",Arial,"Noto Sans TC",sans-serif';c.fillText(s,x,y);
+  }
+  function line(c,x,y,X,Y,stroke=grid,width=1){
+    c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=stroke;c.lineWidth=width;c.stroke();
+  }
+  function dot(c,x,y,r,fill,stroke,lw=1){
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
+  }
+  function empty(el,message){
+    const {c,w,h}=init(el);message.split('\n').forEach((s,i)=>text(c,s,w/2,h/2+i*23-8,'center',soft,14));
+  }
+  function bounds(values,lo=.03,hi=.997){
+    values.sort((a,b)=>a-b);
+    let a=5*Math.floor(values[Math.floor((values.length-1)*lo)]/5),b=5*Math.ceil(values[Math.floor((values.length-1)*hi)]/5);
+    if(b<a+5)b=a+5;
+    return [Math.max(a,b-65),b];
+  }
+  function waterfall(el,s,view,start,mirror=false){
+    const {c,w,h}=init(el),{frames,times,df,bins}=s;
+    const maxF=(bins-1)*df, narrow=w<520;
+    let [lo,hi]=s.range;
+    const yaw=view.yaw, pitch=view.pitch, tcount=Math.min(frames.length,Math.floor(Math.max(h*.37,65)));
+    const height=Math.max(26,h-((narrow?29:34)+12)-h*(pitch+Math.abs(yaw)*.57))*view.zoom;
+    const side=Math.abs(yaw),dx=(w-(narrow?78:103))*side;
+    const left=(narrow?36:47)+(yaw<0?dx:0);
+    const width=w-dx-(narrow?78:103),skew=yaw*h*.57;
+    const base=h-(narrow?29:34)-Math.max(skew,0),depth=h*pitch;
+    const x=(f,t)=>left+width*f+Math.sign(yaw)*dx*t;
+    const y=(f,t,z)=>base+skew*f-depth*t-height*z;
+    const p=(f,t,z=0)=>[x(f,t),y(f,t,z)];
+    const join=(a,b,stroke=grid,width=.8)=>line(c,...a,...b,stroke,width);
+    const ticks=narrow?4:8,steps=narrow?3:5;
+    const ampTick=narrow||height<100?2:4;
+    const axis=yaw<0?1:0;
+    for(let i=0;i<=ticks;i++){
+      const f=i/ticks;
+      join(p(f,0),p(f,1));join(p(f,1),p(f,1,1),'#2534429c');
+    }
+    for(let i=0;i<=steps;i++){
+      const t=i/steps;
+      join(p(0,t),p(1,t));join(p(axis,t),p(axis,t,1),'#25344299');
+    }
+    for(let i=0;i<=ampTick;i++){
+      const z=i/ampTick;
+      join(p(0,1,z),p(1,1,z),'#2a394a96');join(p(axis,0,z),p(axis,1,z),'#304051b0');
+      const [u,v]=p(axis,0,z);
+      if(v>11)text(c,+(lo+(hi-lo)*z).toFixed(1),u+(axis?9:-9),v,axis?'left':'right',soft,12);
+    }
+    const [u,v]=p(axis,0,1);
+    if(v>30)text(c,'dB',u+(axis?10:-6),v-18,axis?'left':'right',soft);
+    join(p(axis,0),p(axis,0,1),'#455267');
+    const saved=[];
+    const stepsX=mirror?(bins-1)*2:bins-1;
+    // Back-to-front opaque curtains, with the line colour evaluated at each spectral ordinate.
+    for(let j=tcount-1;j>=0;j--){
+      const t=j/Math.max(1,tcount-1),r=Math.round(t*(frames.length-1)),row=frames[r];
+      const g=c.createLinearGradient(x(0,t),0,x(1,t),0);
+      const ridge=new Path2D(),xx=[],yy=[];
+      const density=i=>mirror?Signal.signedDensity(row,i,df,s.nyquist):row[i];
+      for(let i=0;i<=stepsX;i++){
+        const k=mirror?Math.abs(i-(bins-1)):i,f=i/stepsX;
+        const smooth=(density(Math.max(0,k-1))+density(k)*3+density(Math.min(bins-1,k+1)))/5;
+        const z=clamp((Signal.db(smooth)-lo)/(hi-lo));
+        const a=x(f,t),b=y(f,t,z);
+        xx.push(a);yy.push(b);
+        g.addColorStop(f,color(z));
+        saved.push({x:a,y:b,r,k,hz:mirror?(i-bins+1)*df:k*df,value:density(k)});
+      }
+      ridge.moveTo(xx[0],yy[0]);
+      for(let i=1;i<stepsX;i++)ridge.quadraticCurveTo(xx[i],yy[i],(xx[i]+xx[i+1])/2,(yy[i]+yy[i+1])/2);
+      ridge.lineTo(xx[stepsX],yy[stepsX]);
+      const body=new Path2D(ridge);
+      body.lineTo(...p(1,t));body.lineTo(...p(0,t));body.closePath();
+      c.fillStyle='#101535';c.fill(body);
+      c.globalAlpha=.24;c.fillStyle=g;c.fill(body);c.globalAlpha=1;
+      const shade=c.createLinearGradient(0,y(.5,t,1),0,y(.5,t,0));
+      shade.addColorStop(0,'#16275110');shade.addColorStop(.56,'#0d133344');shade.addColorStop(1,'#0b102ec9');
+      c.fillStyle=shade;c.fill(body);
+      c.strokeStyle=g;c.globalAlpha=.80+.2*(1-t);c.lineWidth=narrow?1:1.18;c.stroke(ridge);c.globalAlpha=1;
+    }
+    join(p(0,0),p(1,0),'#516079',1);
+    const freqStep=maxF>35?(narrow&&mirror?20:narrow||mirror?10:5):maxF>18&&narrow&&mirror?10:5;
+    for(let i=mirror?-Math.floor(maxF/freqStep)*freqStep:0;i<=maxF+.01;i+=freqStep){
+      const f=mirror?.5+i/(2*maxF):i/maxF,[a,b]=p(f,0);
+      line(c,a,b,a,b+4,'#596780');text(c,i,a,b+16,'center','#b4c3d6');
+    }
+    const [e,d]=p(1,0);text(c,'Hz',e+17,d+16,'center',soft,12);
+    for(let i=1;i<=steps;i++){
+      const sec=+(times[0]+i/steps*(times.at(-1)-times[0])).toFixed(1);
+      const t=(sec-times[0])/(times.at(-1)-times[0]||1),other=1-axis,[a,b]=p(other,t);
+      text(c,(sec%1===0?sec:sec.toFixed(1))+' s',a+(other?9:-9),b,other?'left':'right',soft,12);
+    }
+    el.hit=(a,b)=>{
+      let dist=440,pick=null;
+      for(let i=saved.length-1;i>=0;i--){
+        const q=saved[i],d=(q.x-a)**2+(q.y-b)**2;
+        if(d<dist){dist=d;pick=q}
+      }
+      if(!pick)return;
+      const {r,k}=pick;
+      return clock(start+times[r])+'   ·   '+fmt(pick.hz)+' Hz\n'+fmt(Signal.db(pick.value))+' dB re 1 µV²/Hz';
+    };
+  }
+  function pixelLayer(c,w,h,fn){
+    const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
+    const ctx=tmp.getContext('2d'),im=ctx.createImageData(w,h),a=im.data;
+    for(let j=0,q=0;j<h;j++)for(let i=0;i<w;i++,q+=4){
+      let rgb=fn(i,j);if(!rgb)continue;
+      a[q]=rgb[0];a[q+1]=rgb[1];a[q+2]=rgb[2];a[q+3]=255;
+    }
+    ctx.putImageData(im,0,0);return tmp;
+  }
+  function heat(el,s,start){
+    const {c,w,h}=init(el),W=w-79,H=h-54,L=47,T=20;
+    const v=s.frames,n=v.length,b=v[0].length;
+    const [lo,hi]=s.range;
+    const nx=n,ny=b;
+    const value=(x,y)=>Signal.db(v[x][y]);
+    const img=pixelLayer(c,nx,ny,(i,j)=>spectral[Math.round(255*clamp((value(i,ny-1-j)-lo)/(hi-lo)))].rgb);
+    c.drawImage(img,L,T,W,H);
+    const xt=i=>clock(start+s.times[i]),yt=i=>Math.round(i*s.df*10)/10;
+    const ticks=w<500?3:6;
+    for(let i=0;i<=ticks;i++){
+      text(c,xt(Math.round((nx-1)*i/ticks)),L+W*i/ticks,h-16);
+    }
+    for(let i=0;i<=5;i++){
+      text(c,yt(Math.round((ny-1)*i/5)),L-9,T+H*(1-i/5),'right');
+    }
+    text(c,'Hz',L-2,9,'left');
+    el.hit=(x,y)=>{
+      const a=(x-L)/W,d=1-(y-T)/H;
+      if(a<0||a>1||d<0||d>1)return;
+      const i=Math.round(a*(nx-1)),j=Math.round(d*(ny-1));
+      return xt(i)+'   ·   '+yt(j)+' Hz\n'+fmt(value(i,j))+' dB re 1 µV²/Hz';
+    };
+  }
+  function linePlot(el,s,start,trend=false){
+    const {c,w,h}=init(el),L=45,W=w-76,H=h-58,T=24;
+    const data=trend?s.frames.map(row=>Signal.integrate(row,s.df).rel):[...s.p].map(x=>[Signal.db(x)]);
+    const [lo,hi]=trend?[0,100]:bounds(data.slice(1).flat(),0,1);
+    const X=i=>L+W*i/(data.length-1),Y=v=>T+H-H*clamp((v-lo)/(hi-lo));
+    for(let j=0;j<=4;j++){
+      line(c,L,T+j*H/4,L+W,T+j*H/4);
+      text(c,Math.round(hi-j*(hi-lo)/4),L-9,T+j*H/4,'right');
+    }
+    const xlab=j=>trend?clock(start+s.times[j]):Math.round(j*s.df*10)/10;
+    const nt=trend?Math.min(w<500?4:8,Math.max(1,Math.floor(s.times.at(-1)-s.times[0]))):w<500?4:8;
+    for(let j=0;j<=nt;j++){
+      const i=Math.round((data.length-1)*j/nt);
+      line(c,X(i),T,X(i),H+T);text(c,xlab(i),X(i),h-15);
+    }
+    text(c,trend?'%':'dB',L-5,9,'right');
+    if(!trend)text(c,'Hz',w-1,h-15,'right');
+    for(let k=0;k<data[0].length;k++){
+      const path=new Path2D();data.forEach((v,i)=>path.lineTo(X(i),Y(v[k])));
+      c.strokeStyle=trend?Signal.bands[k][4]:mint;c.lineWidth=2;c.stroke(path);
+      if(!trend){
+        path.lineTo(L+W,H+T);path.lineTo(L,H+T);path.closePath();
+        c.fillStyle=gradient(c,0,T,0,T+H,['#4de6c43b','#4de6c400']);c.fill(path);
+      }
+    }
+    el.hit=x=>{
+      if(x<L||x>L+W)return;
+      const i=Math.round((x-L)*(data.length-1)/W);
+      return trend?xlab(i)+'\n'+data[i].map((v,k)=>Signal.bands[k][1]+'   '+fmt(v)+'%').join('\n'):xlab(i)+' Hz   ·   '+fmt(data[i][0])+' dB re 1 µV²/Hz';
+    };
+  }
+
+  const scalpCache=new Map();
+  function scalp(el,points,unit,selected,small=false){
+    if(points.length<4)return empty(el,'可定位的電極不足 4 個\n請使用標準 10–20 通道名稱');
+    const {c,w,h}=init(el);
+    const r=Math.min((w-(small?10:98))/2.32,(h-(small?33:17))/2.2);
+    if(r<=2)return;
+    const cx=small?w/2:(w-63)/2,cy=(h-(small?30:0))/2+.06*r;
+    const vals=points.map(p=>p.value),low=Math.min(...vals),high=Math.max(...vals),span=high-low;
+    const size=small?150:Math.min(420,Math.max(220,Math.round(r*2)));
+    const id=size+'|'+points.map(p=>p.xy.join(',')).join(';');
+    // Cache inverse-distance weights, bounded so changing files releases old layouts.
+    let cache=scalpCache.get(id);
+    if(!cache){
+      if(scalpCache.size>=2)scalpCache.clear();
+      const weights=new Float32Array(size*size*points.length);
+      for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+        const x=2*(i+.5)/size-1,y=2*(j+.5)/size-1;
+        if(x*x+y*y>1)continue;
+        let total=0,o=(j*size+i)*points.length;
+        for(let k=0;k<points.length;k++){
+          const [a,b]=points[k].xy;
+          const d=(x-a)**2+(y-b)**2;
+          total+=(weights[o+k]=1/((d+.0001)**1.55));
+        }
+        for(let k=0;k<points.length;k++)weights[o+k]/=total;
+      }
+      cache=weights;scalpCache.set(id,weights);
+    }
+    const img=pixelLayer(c,size,size,(i,j)=>{
+      let o=(j*size+i)*points.length;
+      if(!cache[o])return;
+      let v=0;for(let k=0;k<points.length;k++)v+=cache[o+k]*vals[k];
+      const u=span<1e-9?.5:clamp((v-low)/span),rgb=thermal[Math.round(255*u)].rgb;
+      return span>1e-9&&Math.abs(u*11-Math.round(u*11))<.029?rgb.map(v=>v*.86):rgb;
+    });
+    c.save();c.translate(cx,cy);c.scale(r,r);c.lineWidth=1.7/r;c.strokeStyle='#bacddd';
+    c.beginPath();c.moveTo(-.127,-.995);c.lineTo(0,-1.115);c.lineTo(.127,-.995);c.stroke();
+    for(const s of [-1,1]){
+      c.beginPath();c.moveTo(.99*s,-.16);
+      c.bezierCurveTo(1.14*s,-.26,1.12*s,.19,.984*s,.184);c.stroke();
+    }
+    c.restore();c.drawImage(img,cx-r,cy-r,r*2,r*2);
+    c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.strokeStyle='#c6d9e6';c.lineWidth=1.7;c.stroke();
+    for(const p of points){
+      let x=cx+r*p.xy[0],y=cy+r*p.xy[1];
+      if(p.i===selected)dot(c,x,y,small?5:7,'#08172666','#f3fffc',1.7);
+      dot(c,x,y,small?2.2:3.3,'#10202c','#e6f5ff',1.1);
+      if(!small&&points.length<=32&&r>83){
+        const l=Records.key(p.name).replace('FP','Fp').replace('Z','z'),v=y+(p.xy[1]>.7?-13:13);
+        c.font='600 12px Arial';c.textAlign='center';c.textBaseline='middle';
+        c.strokeStyle='#122037a3';c.lineWidth=2.3;c.strokeText(l,x,v);
+        text(c,l,x,v,'center','#fff',12,600);
+      }
+    }
+    if(small){
+      const left=cx-r*.68; c.fillStyle=gradient(c,left,0,cx+r*.68,0,topoStops);c.fillRect(left,h-25,r*1.36,5);
+      text(c,fmt(low),left,h-9);text(c,fmt(high),cx+r*.68,h-9);
+    }else{
+      const x=cx+1.13*r+17,barH=r*1.53,y=cy-barH/2;
+      c.fillStyle=gradient(c,x,y+barH,x,y,topoStops);c.fillRect(x,y,8,barH);
+      text(c,unit,x+5,y-17);
+      for(let i=0;i<=4;i++)text(c,fmt(high-span*i/4),x+14,y+i*barH/4,'left');
+    }
+    el.hit=(x,y)=>{
+      for(const p of points) if(Math.hypot(x-cx-r*p.xy[0],y-cy-r*p.xy[1])<(small?12:16))
+        return {text:p.name+'   ·   '+fmt(p.value)+' '+unit,index:p.i};
+    };
+  }
+
+
+  function waves(el,rows,names,indices,fs,start,gain,selected){
+    const {c,w,h}=init(el),len=rows[0].length,dur=len/fs,L=w<450?48:68,W=w-L-12;
+    const row=(h-30)/indices.length;
+    const ticks=Math.min(Math.floor(dur),w<430?4:w<700?6:10);
+    for(let j=0;j<=ticks;j++){
+      const x=L+W*j/ticks;
+      line(c,x,4,x,h-30,grid);
+      text(c,clock(start+dur*j/ticks),x,h-12,j===ticks?'right':'center');
+    }
+    const info=[];
+    for(let j=0;j<indices.length;j++){
+      const i=indices[j],x=rows[i],mid=(j+.5)*row;
+      let mean=0,sq=0;
+      for(const v of x){mean+=v;sq+=v*v}
+      mean/=len;
+      const amp=gain||Math.max(.01,3.35*Math.sqrt(Math.max(0,sq/len-mean*mean)));
+      info.push({mean,amp});
+      const col=i===selected?mint:lines[1+(j%5)];
+      if(i===selected){c.fillStyle='#54ecc508';c.fillRect(0,mid-row/2,w,row)}
+      let label=names[i].replace(/^EEG\s*/i,'').replace(/-REF$/i,'');
+      text(c,label.length>7?label.slice(0,6)+'…':label,L-12,mid,'right',col,13,550);
+      line(c,L,mid,L+W,mid,'#23313e');
+      c.save();c.beginPath();c.rect(L,mid-.48*row,W,row*.96);c.clip();c.beginPath();
+      const getY=v=>mid-(v-mean)/amp*row*.47;
+      const step=Math.max(1,Math.floor(len/(W*1.5)));
+      for(let k=0;k<len;k+=step){
+        const xx=L+W*k/len;
+        let min=x[k],max=min;
+        for(let m=k+1;m<k+step&&m<len;m++){min=Math.min(x[m],min);max=Math.max(x[m],max)}
+        if(step===1)c.lineTo(xx,getY(min));
+        else{c.lineTo(xx,getY(min));c.lineTo(xx+.2,getY(max))}
+      }
+      c.strokeStyle=col;c.lineWidth=step>1?.82:1.1;c.globalAlpha=.92;c.stroke();c.restore();
+    }
+    el.hit=(x,y)=>{
+      const j=Math.floor(y/row);if(j<0||j>=indices.length)return;
+      const i=indices[j],k=clamp(Math.round((x-L)/W*len),0,len-1);
+      return {index:i,text:names[i]+(x>=L?'   ·   '+(start+k/fs).toFixed(3)+' s   ·   '+rows[i][k].toFixed(2)+' µV':'')+'\n顯示中心 '+fmt(info[j].mean)+' µV   ·   ±'+fmt(info[j].amp)+' µV'};
+    };
+  }
+  function rail(el,rec,profile,start,span){
+    const {c,w,h}=init(el),x=w*start/rec.duration,windowW=w*span/rec.duration;
+    c.fillStyle='#15403d99';c.fillRect(x,1,windowW,h-2);
+    for(let i=0;i<w;i+=3){
+      const a=profile[Math.min(profile.length-1,Math.floor(i/w*profile.length))];
+      const size=clamp(a*.83,.04,1)*h*.45;
+      line(c,i,h/2-size,i,h/2+size,i>=x&&i<=x+windowW?'#53dec5':i<x?'#378d87':'#435467',1.85);
+    }
+    for(const ev of rec.events){
+      const a=ev.time/rec.duration*w;line(c,a,2,a,8,'#f5bb7a',2);
+    }
+    line(c,x,1,x,h-1,mint,2);
+    dot(c,x,4,3.6,mint);line(c,x+windowW,3,x+windowW,h-3,'#50c4ae',1);
+  }
+  return {waterfall,heat,linePlot,scalp,waves,rail,empty,clock,fmt,bounds,clamp,stops};
+})();
+</script><script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
+const {bands}=Signal,{clock,clamp,fmt}=Charts;
+const glyphs={
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  wave:'M2 12h4l3-9 5 18 3-12 2 3h3',
+  head:'M9 3 12 1l3 2M12 3a9 9 0 1 1-.01 0M1 11v3m22-3v3M8 9h.1m7.9 0h.1M12 13h.1M8 16h.1m7.9 0h.1',
+  save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  folder:'M3 18V5a1 1 0 0 1 1-1h6l2 3h8v3M3 20l3-9h16l-3 9z',
+  file:'M6 2h8l5 5v14H5V2h1m7 1v5h5M7 14h2l1.5-3 2.5 6 1.5-3h2.5',
+  sliders:'M3 6h4m4 0h10M3 18h10m4 0h4M9 4a2 2 0 1 0 .01 4A2 2 0 0 0 9 4Zm6 12a2 2 0 1 0 .01 4A2 2 0 0 0 15 16Z',
+  layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+  expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+  restore:'M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6',
+  loop:'M3 10V8a3 3 0 0 1 3-3h13l-3-3m3 3-3 3m5 6v2a3 3 0 0 1-3 3H5l3 3m-3-3 3-3',
+  play:'M7 4.5v15L20 12z',pause:'M6 5h3v14H6zM15 5h3v14h-3z',prev:'M5 5v14M19 5 8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',
+  bars:'M4 19v-5m5 5V5m6 14V9m5 10V3',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+  info:'M12 2a10 10 0 1 0 .01 0M12 11v6m0-10v.4',
+  close:'M5 5l14 14M19 5 5 19',
+  drag:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3'
+};
+function icon(id){return '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[id]+'" '+(['play','pause','prev','next'].includes(id)?'fill="currentColor"':'')+'/></svg></i>'}
+$$('[data-i]').forEach(node=>node.outerHTML=icon(node.dataset.i));
+const make=(tag,content,cls)=>{const e=document.createElement(tag);if(content!==undefined)e.textContent=content;if(cls)e.className=cls;return e};
+const btn=(s,cb,cls='btn')=>{const b=make('button',s,cls);b.onclick=cb;return b};
+function choices(el,items,chosen){
+  el.replaceChildren(...items.map(([value,name])=>new Option(name,value)));
+  el.value=String(chosen);
+}
+let file,idx=0,band=2,start=0,span=30,tab='overview',mode='water',view;
+let samples,spec,stft,profile,indices,order=0,reverse=false;
+let signed=false,loop=false,playing=false,timer,toastTimer,drag=null,loadId=0,renderId;
+let opts={hp:0,lp:0,notch:0,car:false};
+const resetView=()=>{view={yaw:.235,pitch:.355,zoom:1}};resetView();
+const maxStart=()=>Math.max(0,file.duration-span);
+const unit=u=>u==='abs'?'µV²':'%';
+const bandRange=k=>bands[k][2]+'–'+Math.min(bands[k][3],file.fs/2)+' Hz';
+function notify(str){
+  $('toast').textContent=str;$('toast').hidden=false;clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3900);
+}
+function dialog(title){
+  pause();$('dTitle').textContent=title;
+  const b=$('dBody');b.replaceChildren();$('dialog').scrollTop=0;
+  if(!$('dialog').open)$('dialog').showModal();
+  return b;
+}
+function close(){ $('dialog').close(); }
+$('close').onclick=close;
+$('dialog').onclose=()=>{$('dBody').replaceChildren()};
+$('dialog').onclick=e=>{if(e.target===$('dialog')&&!e.target.matches(':hover'))close()};
+const paragraph=(s,tag='p')=>make(tag,s);
+function fail(e){
+  const b=dialog('無法開啟記錄');
+  b.append(paragraph(e.message||'檔案讀取失敗。'),btn('重新選檔',openDialog,'btn primary'));
+}
+function updateTabs(){
+  $$('.page').forEach(node=>node.hidden=node.id!==tab);
+  $('under').hidden=!['raw','overview'].includes(tab);
+  document.body.classList.toggle('detail',tab==='raw');
+  $$('nav button').forEach(b=>{b.classList.toggle('sel',b.dataset.tab===tab);b.setAttribute('aria-pressed',b.dataset.tab===tab)});
+  $('allChannels').setAttribute('aria-label',tab==='raw'?'返回總覽':'全部通道');
+  $('allChannels').innerHTML=tab==='raw'?'返回總覽'+icon('restore'):'全部通道'+icon('expand');
+  const narrow=window.matchMedia('(max-width:720px)').matches;
+  const player=document.querySelector('.player');
+  if(narrow&&tab==='overview')$('spectrumCard').after(player);
+  else $('overview').after(player);
+}
+function switchTab(next){
+  if(tab===next)return;
+  pause();
+  tab=next;updateTabs();analyze();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+$$('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('allChannels').onclick=()=>switchTab(tab==='raw'?'overview':'raw');
+function updateBands(){
+  const root=$('mapBands');
+  root.replaceChildren(...bands.map(([symbol,name,lo,,col],i)=>{
+      const b=btn(symbol,()=>{band=i;updateBands();draw()},'');
+      b.title=name+' · '+bandRange(i);b.setAttribute('aria-label',name);
+      b.disabled=lo>=file.fs/2;b.classList.toggle('sel',band===i);b.setAttribute('aria-pressed',band===i);
+      b.style.setProperty('--band',col);return b;
+  }));
+}
+function load(rec){
+  pause();close();cancelAnimationFrame(renderId);
+  document.querySelector('.expanded [data-expand]')?.click();
+  file=rec;start=rec.sample?24:0;
+  idx=Math.max(0,rec.names.findIndex(s=>Records.key(s)==='O1'));
+  opts={hp:0,lp:0,notch:0,car:false};band=rec.fs/2>8?2:1;
+  $('filter').classList.remove('enabled');
+  $('fname').textContent=rec.sample?rec.name:'本機記錄';
+  $('recInfo').title=rec.sample?'檢視合成範例資訊':'查看記錄資訊與本機檔名';
+  $('badge').textContent=rec.sample?'合成範例':rec.format;
+  $('count').textContent=rec.names.length+' 通道';
+  $('fs').textContent=+rec.fs.toFixed(3)+' Hz';
+  $('duration').textContent=$('total').textContent=clock(rec.duration);
+  const list=rec.names.map((n,i)=>[i,n]);
+  choices($('channel'),list,idx);
+  const maxLength=Math.min(rec.duration,Math.floor(19000000/rec.fs/rec.names.length-6));
+  const spans=[5,10,15,20,30,60].filter(n=>n<maxLength);
+  if(maxLength<=60)spans.push(maxLength);
+  span=Math.min(maxLength,30);
+  choices($('window'),spans.map(n=>[n,+n.toFixed(2)+' 秒']),span);
+  $('gain').value='0';$('powerRef').value='one';
+  resetView();signed=false;order=0;reverse=false;tab='overview';mode='water';setMode();
+  updateTabs();updateBands();getProfile();analyze();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function getProfile(){
+  const bins=Math.min(1100,Math.floor(file.count/4));
+  profile=new Float64Array(bins);
+  const cache=file.data?.[idx];
+  for(let i=0;i<bins;i++){
+    const a=Math.floor(i*file.count/bins);
+    const n=Math.min(100,Math.floor(file.count/bins));
+    const x=cache?cache.subarray(a,a+n):file.slice(a,a+n,idx)[idx];
+    let low=x[0],high=x[0];for(const v of x){if(v<low)low=v;if(v>high)high=v}
+    profile[i]=high-low;
+  }
+  const p=profile.slice().sort()[Math.floor(.98*bins)]||1;
+  for(let i=0;i<bins;i++)profile[i]/=p;
+}
+function analyze(){
+  if(!file)return;
+  $('tooltip').hidden=true;
+  start=clamp(Math.round(start*file.fs)/file.fs,0,maxStart());
+  samples=Signal.segment(file,start,span,opts);
+  spec=samples.map(x=>Signal.spectrum(x,file.fs));
+  stft=null;
+  const notes=[];
+  if(file.excluded.length)notes.push('已略過 '+file.excluded.length+' 個輔助、非電壓或不同取樣率的通道。點檔名查看。');
+  if(file.fs/2<45)notes.push('頻帶上限受取樣率限制，最高 '+fmt(file.fs/2)+' Hz。');
+  if(!spec[idx].total)notes.push('所選通道沒有可用頻段功率。');
+  if(opts.hp||opts.lp||opts.notch||opts.car)notes.push(filterLine());
+  $('notice').hidden=!notes.length;$('notice').textContent=notes.join('  ');
+  draw();
+}
+function queue(){
+  cancelAnimationFrame(renderId);renderId=requestAnimationFrame(analyze);
+}
+function filterLine(){
+  return [opts.car?'平均參考':'原始參考',opts.hp?'高通 '+opts.hp+' Hz':'',opts.lp?'低通 '+opts.lp+' Hz':'',opts.notch?'陷波 '+opts.notch+' Hz':''].filter(Boolean).join('  ·  ');
+}
+function selectChannel(i){
+  if(i===idx)return;
+  idx=i;$('channel').value=i;getProfile();analyze();
+}
+$('channel').onchange=e=>selectChannel(+e.target.value);
+$('window').onchange=e=>{span=+e.target.value;analyze()};
+$('seek').oninput=e=>{pause();start=Math.min(maxStart(),+e.target.value);queue()};
+$('prev').onclick=()=>{pause();start-=span;analyze()};
+$('next').onclick=()=>{pause();start+=span;analyze()};
+$('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop)};
+function pause(){
+  playing=false;clearTimeout(timer);$('play').innerHTML=icon('play');$('play').setAttribute('aria-label','播放');
+}
+function togglePlay(){
+  if(playing)return pause();
+  if(!maxStart())return;
+  playing=true;$('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','暫停');
+  if(start>=maxStart())start=0;
+  let last=performance.now();
+  function tick(){
+    if(!playing)return;
+    const t=performance.now();start+=(t-last)/1000*Number($('speed').value); last=t;
+    if(start>=maxStart()){
+      if(loop)start=0;else pause();
+    }
+    analyze();
+    if(playing)timer=setTimeout(tick,Math.max(35,160-performance.now()+t));
+  }
+  tick();
+}
+$('play').onclick=togglePlay;
+function transport(){
+  $('now').textContent=clock(start);$('seek').max=file.duration;
+  $('seek').value=start;$('seek').setAttribute('aria-valuetext',clock(start)+' 至 '+clock(start+span));
+  $('seek').disabled=$('play').disabled=!maxStart();
+  if(!maxStart()&&playing)pause();
+  $('prev').disabled=start<=0;$('next').disabled=start>=maxStart();
+  Charts.rail($('rail'),file,profile,start,span);
+}
+function getSTFT(){
+  if(!stft){
+    stft=Signal.spectrum(samples[idx],file.fs,{dense:true,seconds:Math.min(2,span*.5)});
+    stft.range=Charts.bounds(stft.frames.flatMap(v=>Array.from(v,Signal.db)),.09,.999);
+  }
+  return stft;
+}
+function setMode(){
+  $$('[data-mode]').forEach(b=>{b.classList.toggle('sel',b.dataset.mode===mode);b.setAttribute('aria-pressed',b.dataset.mode===mode)});
+  $('spectrum').classList.toggle('drag',mode==='water');$('reset').hidden=$('signed').hidden=mode!=='water';
+  $('signed').setAttribute('aria-pressed',signed);
+}
+function mainChart(){
+  const a=$('spectrum'),s=getSTFT();
+  if(mode==='water')Charts.waterfall(a,s,view,start,signed);
+  if(mode==='heat')Charts.heat(a,s,start);
+  if(mode==='psd')Charts.linePlot(a,spec[idx],start);
+  $('scale').innerHTML=mode==='psd'?'Welch PSD · dB re 1 µV²/Hz':s.range[0]+'<span class="ramp" style="background:linear-gradient(90deg,'+Charts.stops.join(',')+')"></span>'+s.range[1]+' dB';
+  $('scale').title='Power Spectral Density · 功率譜密度，0 dB = 1 µV²/Hz。顏色範圍隨時間窗調整。';
+  $('hint').title=mode==='psd'?'Welch Power Spectral Density · 功率譜密度':'Short-Time Fourier Transform · 短時傅立葉轉換';
+  $('hint').innerHTML=mode==='water'?icon('drag')+'拖曳旋轉 · 滾輪縮放':mode==='heat'?'橫軸為時間 · 縱軸為頻率':'2 秒 Hann 窗 · 50% 重疊';
+}
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;setMode();mainChart()});
+$('signed').onclick=()=>{signed=!signed;setMode();mainChart()};
+$('reset').onclick=()=>{resetView();mainChart()};
+function points(k,u){
+  const known=new Set(),out=[];
+  file.names.forEach((name,i)=>{
+    const xy=Records.xy(name);
+    if(xy&&!known.has(xy)){
+      known.add(xy);out.push({xy,i,name,value:spec[i][u][k]});
+    }
+  });
+  return out;
+}
+function map(){
+  const u=$('mapUnit').value,pts=points(band,u);
+  Charts.scalp($('scalp'),pts,unit(u),idx);
+  $('mapCaption').innerHTML='<strong style="color:'+bands[band][4]+'">'+bands[band][1]+'</strong> '+bandRange(band)+' <span>·</span> '+pts.length+' 個電極';
+}
+function wave(){
+  const full=tab==='raw';
+  indices=full?file.names.map((_,i)=>i):[idx,...file.names.map((_,i)=>i).filter(i=>i!==idx).slice(0,5)];
+  const box=document.querySelector('.wavebox');
+  box.style.flex=full?'none':'1';
+  box.style.height=full?Math.max(235,indices.length*43+32)+'px':'';
+  $('wavefoot').textContent=full?'單位 µV · 各列以自身均值置中，游標顯示取樣值。選取通道後可返回總覽。':'';
+  Charts.waves($('waves'),samples,file.names,indices,file.fs,start,+$('gain').value,idx);
+  if(full)Charts.linePlot($('trend'),getSTFT(),start,true);
+}
+function power(){
+  let s=spec[idx];
+  if($('powerRef').value==='avg'){
+    const p=s.p.map((_,i)=>spec.reduce((z,q)=>z+q.p[i],0)/spec.length);
+    s=Signal.integrate(p,s.df);
+  }
+  $('powerRows').replaceChildren(...bands.map(([sign,name,lo,,col],k)=>{
+    const b=btn('',()=>{band=k;updateBands();map()},'powerline');
+    b.style.setProperty('--band',col);b.disabled=lo>=file.fs/2;
+    b.innerHTML='<i>'+sign+'</i><span>'+name+'</span><small>'+(b.disabled?'—':bandRange(k))+'</small><span class="meter"><span style="width:'+s.rel[k]+'%"></span></span><b>'+(b.disabled||!s.total?'—':fmt(s.rel[k])+'%')+'</b>';
+    b.title=name+' · '+bandRange(k)+' · '+s.abs[k].toPrecision(4)+' µV² · 點選查看頭皮分布';return b;
+  }));
+  $('stats').innerHTML='<span>主峰<b>'+(s.peak?fmt(s.peak)+' Hz':'—')+'</b></span><span>θ / β<b>'+(s.abs[3]? (s.abs[1]/s.abs[3]).toFixed(2):'—')+'</b></span>';
+}
+function topology(){
+  const u=$('topUnit').value;
+  for(let i=0;i<bands.length;i++){
+    const a=$('map'+i);
+    if(bands[i][2]>=file.fs/2)Charts.empty(a,'超出可用頻率');
+    else Charts.scalp(a,points(i,u),unit(u),idx,true);
+  }
+  $('topnote').textContent='依標準電極名稱定位 '+points(0,u).length+' / '+spec.length+' 個通道。每圖獨立色階，範圍單位為 '+unit(u)+'。頭皮顏色來自近似座標插值。';
+  const head=make('thead'),r=make('tr');
+  ['通道','主峰 Hz',...bands.map(b=>b[1]+' '+unit(u)),'θ / β'].forEach((s,i)=>{
+    const th=make('th');if(order===i)th.setAttribute('aria-sort',reverse?'descending':'ascending');
+    th.append(btn(s+(order===i?(reverse?' ▾':' ▴'):''),()=>{reverse=order===i?!reverse:true;order=i;topology()},''));
+    r.append(th);
+  });
+  head.append(r);
+  const body=make('tbody');
+  spec.map((s,i)=>[i,s.peak||null,...s[u].map((v,j)=>bands[j][2]>=file.fs/2||(!s.total&&u==='rel')?null:v),s.abs[3]?s.abs[1]/s.abs[3]:null])
+    .sort((a,b)=>((a[order]??-1)-(b[order]??-1))*(reverse?-1:1)).forEach(row=>{
+      const tr=make('tr');tr.classList.toggle('sel',row[0]===idx);
+      tr.onclick=()=>selectChannel(row[0]);tr.tabIndex=0;
+      tr.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();tr.click()}};
+      row.forEach((v,i)=>tr.append(make('td',i===0?file.names[v]:v===null?'—':v.toFixed(2))));body.append(tr);
+    });
+  $('values').replaceChildren(head,body);
+}
+function draw(){
+  transport();
+  if(tab==='overview'){mainChart();map();wave();power()}
+  if(tab==='raw')wave();
+  if(tab==='topo')topology();
+}
+$('mapUnit').onchange=()=>{$('topUnit').value=$('mapUnit').value;map()};
+$('topUnit').onchange=()=>{$('mapUnit').value=$('topUnit').value;topology()};
+$('powerRef').onchange=power;
+$('gain').onchange=wave;
+
+
+function openDialog(){
+  const d=dialog('開啟本機腦波檔案'),choose=btn('',()=>$('file').click(),'pick');
+  choose.innerHTML=icon('folder')+'選擇檔案或拖曳到此處<span>EDF · EDF+ · BDF · CSV · TSV</span>';
+  d.append(paragraph('僅供研究與教學，無法提供診斷。請使用有權處理的去識別化資料。檔案只在此裝置分析。'),choose,paragraph('支援連續型 EDF / BDF（最多 256 MiB），文字檔最多 48 MiB。CSV 第一列為通道名稱，可加 time 或 time_ms 欄。'),
+    btn('載入合成範例',()=>{loadId++;load(Records.demo())}),
+    btn('資料隱私與使用限制',showPrivacy));
+}
+$('open').onclick=openDialog;
+async function read(f){
+  if(!f)return;
+  const token=++loadId;
+  pause();const ext=f.name.split('.').pop().toLowerCase();
+  try{
+    if(!['csv','tsv','txt','edf','bdf'].includes(ext))throw Error('請選取 EDF、BDF、CSV 或 TSV。其他格式可先轉換為 EDF。');
+    const isBinary=ext==='edf'||ext==='bdf';
+    if(f.size>(isBinary?256:48)*1048576)throw Error('檔案超出大小限制。請先切成較短的連續片段。');
+    const value=isBinary?await f.arrayBuffer():await f.text();
+    if(token!==loadId)return;
+    if(isBinary){
+      const rec=Records.edf(value);rec.name=f.name;load(rec);
+    }else{
+      const table=Records.rows(value);
+      const d=dialog('確認文字檔格式');
+      const fs=make('input');fs.type='number';fs.min=16;fs.max=4096;fs.step='any';fs.value=table.fs||256;fs.disabled=!!table.fs;
+      const u=make('select');choices(u,[['uV','µV · 微伏'],['mV','mV · 毫伏'],['V','V · 伏特'],['nV','nV · 奈伏']],'uV');
+      const l=make('label','取樣率（Hz）');l.append(fs);
+      const l2=make('label','所有通道單位');l2.append(u);
+      const summary=paragraph(f.name+' · '+table.lines.length+' 列\n'+table.header.slice(0,8).join(' / '));
+      const error=paragraph('');
+      d.append(summary,paragraph(table.fs?'已由時間欄推算取樣率。請確認電壓單位。':'沒有時間欄。請依照錄製設定填入取樣率及電壓單位。'),l,l2,error,
+        btn('開始分析',()=>{
+          try{const rec=Records.csv(table,+fs.value,u.value);rec.name=f.name;load(rec)}
+          catch(e){error.textContent=e.message}
+        },'btn primary'));
+    }
+  }catch(e){if(token===loadId)fail(e)}
+}
+$('file').onchange=e=>{read(e.target.files[0]);e.target.value=''};
+let enter=0;
+document.addEventListener('dragenter',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();enter++;$('drop').hidden=false}});
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('dragleave',()=>{if(--enter<=0){enter=0;$('drop').hidden=true}});
+document.addEventListener('drop',e=>{e.preventDefault();enter=0;$('drop').hidden=true;read(e.dataTransfer.files[0])});
+$('filter').onclick=()=>{
+  const d=dialog('訊號設定'),fields={};
+  d.append(paragraph('設定會套用到波形與所有分析圖。預設保留檔案中的參考與濾波狀態。'));
+  function field(id,title,items,chosen){
+    const label=make('label',title),el=make('select');fields[id]=el;
+    choices(el,items,chosen);label.append(el);d.append(label);
+  }
+  field('car','參考方式',file.names.length>1?[[0,'原始參考'],[1,'平均參考']]:[[0,'原始參考']],+opts.car);
+  for(const [id,name,items] of [['hp','高通',[.1,.5,1,2,4]],['lp','低通',[15,30,40,45,50,70,100]],['notch','市電陷波',[50,60]]]){
+    field(id,name,[[0,'關閉'],...items.filter(x=>x<file.fs/2).map(n=>[n,n+' Hz'])],opts[id]);
+  }
+  const msg=paragraph('');
+  d.append(msg,btn('套用設定',()=>{
+    const next=Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,+e.value]));
+    if(next.lp&&next.lp<=next.hp){msg.textContent='低通頻率必須高於高通頻率。';return}
+    opts=next;$('filter').classList.toggle('enabled',!!Object.values(opts).some(Boolean));close();analyze();
+  },'btn primary'),btn('還原預設',()=>{Object.values(fields).forEach(f=>f.value=0)}));
+};
+$('recInfo').onclick=()=>{
+  const d=dialog('記錄資訊');
+  d.append(paragraph(file.name+' · '+(file.sample?'合成範例，不含真實個案資料':file.format)),paragraph(file.fs+' Hz · '+file.count+' 點 / 通道 · '+file.duration.toFixed(3)+' 秒'),
+    paragraph('分析通道（'+file.names.length+'） '+file.names.join('、')),
+    paragraph('略過的通道  '+(file.excluded.join('、')||'無')),paragraph(filterLine()));
+  if(file.events.length){
+    const select=make('select');choices(select,file.events.map((v,i)=>[i,clock(v.time)+'  '+v.label]),0);
+    select.style.width='100%';d.append(paragraph('檔案標註（最多讀取 5,000 筆）'),select,btn('跳至標註',()=>{start=file.events[+select.value].time;close();analyze()}));
+  }
+  d.append(btn(file.sample?'重新載入合成範例':'關閉記錄並回到合成範例',()=>{loadId++;load(Records.demo())}));
+};
+$('help').onclick=()=>{
+  const d=dialog('分析方法與限制');
+  const content=[
+    ['時間軸','時間為相對於記錄起點的秒數，亮色區域是分析窗。底圖為選取通道的原始振幅抽樣。空白鍵播放，左右鍵切換時間窗。'],
+    ['頻譜','Welch 使用 2 秒週期 Hann 窗，50% 重疊，每段去均值。3D 與熱圖使用較密的 STFT 時間格點。色階依視窗分位數自動調整。瀑布圖預設為單邊。按 ±Hz 可展開雙側頻譜，同一實數訊號的正負頻率對稱，除直流及奈奎斯特頻率外兩側各分得一半功率。時間標籤是相對於視窗起點的窗中心。'],
+    ['頻帶','δ 0.5–4、θ 4–8、α 8–13、β 13–30、γ 30–45 Hz。含下界、未含上界。相對值除以可用頻帶總功率。主峰取此範圍功率譜密度的最大值。'],
+    ['空間分布','頭皮圖採近似 10–20 電極座標和反距離插值。每張圖獨立調整色階，請用下方表格核對數值。不可用來定位腦內訊號來源。'],
+    ['使用範圍','研究與展示用途。Lite 保留眼動與肌電等偽跡，不提供臨床診斷。匯出前請檢查通道名稱和檔案內容。']
+  ];
+  for(const [title,s] of content)d.append(make('strong',title),paragraph(s));
+};
+function download(blob,name){
+  const url=URL.createObjectURL(blob),a=make('a');a.href=url;a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function csvCell(v){
+  if(typeof v==='number')return String(+v.toPrecision(10));
+  let s=String(v);if(/^\s*[=+\-@]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+}
+function saveCSV(rows,name){
+  download(new Blob(['\ufeff',rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'NeuroAtlas-Lite-'+name+'.csv');close();
+}
+function png(id,title){
+  const src=$(id),canvas=make('canvas');canvas.width=src.width;canvas.height=src.height+116;
+  const c=canvas.getContext('2d');c.fillStyle='#101720';c.fillRect(0,0,canvas.width,canvas.height);
+  c.fillStyle='#d3e2f2';c.font='bold 18px sans-serif';
+  c.fillText('NeuroAtlas Lite  ·  '+title,14,25,canvas.width-26);
+  c.font='14px sans-serif';
+  c.fillText(file.names[idx]+'  ·  '+start.toFixed(2)+'–'+(start+span).toFixed(2)+' s  ·  '+file.fs+' Hz'+(file.sample?'  ·  合成範例':''),14,51,canvas.width-26);
+  c.drawImage(src,0,65);
+  c.fillText(filterLine(),14,canvas.height-28,canvas.width-25);
+  if(id==='spectrum'){
+    const note=mode!=='psd'?stft.range.join(' … ')+' dB re 1 µV²/Hz':'dB re 1 µV²/Hz';
+    c.fillText(note,14,canvas.height-7,canvas.width-28);
+  }
+  canvas.toBlob(blob=>{if(blob)download(blob,'NeuroAtlas-Lite-'+id+'.png');else notify('圖片太大，請縮小視窗再試。')});
+  close();
+}
+$('export').onclick=()=>{
+  const d=dialog('匯出目前時間窗');
+  const topTitle=b=>bands[b][1]+' '+bandRange(b)+' · '+unit($('mapUnit').value);
+  const items={
+    overview:[['spectrum',document.querySelector('[data-mode].sel').textContent+(signed&&mode==='water'?' · 雙側':'')],['scalp','頭皮分布 · '+topTitle(band)],['waves','通道波形 · µV']],
+    raw:[['waves','多通道波形 · µV'],['trend','頻段功率趨勢 · %']],
+    topo:bands.map((b,i)=>['map'+i,'頭皮分布 · '+topTitle(i)]).filter((_,i)=>bands[i][2]<file.fs/2),
+  }[tab];
+  d.append(paragraph(file.names[idx]+' · '+start.toFixed(2)+' 至 '+(start+span).toFixed(2)+' 秒。匯出內容可能包含通道名稱與波形。分享前請檢查是否含個人資訊。'));
+  for(const [id,title] of items)d.append(btn(title+'  ·  PNG',()=>png(id,title)));
+  d.append(btn('所有通道頻段功率  ·  CSV',()=>{
+    const cols=bands.map(b=>b[1]);
+    saveCSV([['channel','start_s','end_s','fs_Hz','filter','peak_Hz',...cols.map(c=>c+'_uV2'),...cols.map(c=>c+'_pct')],
+      ...spec.map((s,i)=>[file.names[i],start,start+span,file.fs,filterLine(),s.peak||'',...s.abs.map((v,j)=>bands[j][2]>=file.fs/2?'':v),...s.rel.map((v,j)=>bands[j][2]>=file.fs/2||!s.total?'':v)])],'bands');
+  }));
+  d.append(btn('選取通道功率譜  ·  CSV',()=>{
+    const s=spec[idx];saveCSV([['channel','start_s','end_s','Hz','PSD_uV2_per_Hz'],...Array.from(s.p,(v,i)=>[file.names[idx],start,start+span,i*s.df,v])],'spectrum');
+  }));
+};
+function bindCanvas(el){
+  const tip=$('tooltip');
+  const hit=e=>{const b=el.getBoundingClientRect();return el.hit?.(e.clientX-b.left,e.clientY-b.top)};
+  el.addEventListener('pointermove',e=>{
+    if(drag)return;
+    const data=hit(e);
+    if(!data){tip.hidden=true;el.style.cursor='';return}
+    el.style.cursor=data.index!==undefined?'pointer':'';
+    tip.textContent=data.text||data;tip.hidden=false;
+    tip.style.left=clamp(e.clientX+13,5,innerWidth-tip.offsetWidth-8)+'px';
+    tip.style.top=(e.clientY+tip.offsetHeight+25>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+14)+'px';
+  });
+  el.onpointerleave=()=>tip.hidden=true;
+  el.onclick=e=>{const data=hit(e);if(data?.index!==undefined){selectChannel(data.index);tip.hidden=true}};
+}
+const a=$('spectrum');
+a.onpointerdown=e=>{
+  if(mode!=='water')return;
+  drag={x:e.clientX,y:e.clientY,...view};a.setPointerCapture(e.pointerId);$('tooltip').hidden=true;
+};
+a.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  view.yaw=clamp(drag.yaw+(e.clientX-drag.x)/a.clientWidth,-.43,.43);
+  view.pitch=clamp(drag.pitch-(e.clientY-drag.y)/a.clientHeight*.55,.18,.55);mainChart();
+});
+a.onlostpointercapture=a.onpointercancel=a.onpointerup=()=>drag=null;
+a.onwheel=e=>{
+  if(mode!=='water'||e.ctrlKey)return;
+  e.preventDefault();view.zoom=clamp(view.zoom*Math.exp(-e.deltaY*.001),.4,1.65);mainChart();
+};
+a.onkeydown=e=>{
+  if(mode!=='water'||!e.key.startsWith('Arrow'))return;
+  e.preventDefault();e.stopPropagation();
+  view.yaw=clamp(view.yaw+({ArrowLeft:-.04,ArrowRight:.04}[e.key]||0),-.43,.43);
+  view.pitch=clamp(view.pitch+({ArrowUp:.04,ArrowDown:-.04}[e.key]||0),.18,.55);mainChart();
+};
+$$('[data-expand]').forEach(b=>b.onclick=()=>{
+  const big=$(b.dataset.expand).classList.toggle('expanded');
+  b.innerHTML=icon(big?'restore':'expand');b.title=big?'還原大小':'放大圖表';b.setAttribute('aria-label',b.title);
+  $('tooltip').hidden=true;requestAnimationFrame(draw);
+});
+document.addEventListener('keydown',e=>{
+  if($('dialog').open)return;
+  if(e.key==='Escape'){document.querySelector('.expanded [data-expand]')?.click();return}
+  if(e.target.matches('input,button,select')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();togglePlay()}
+  if(e.key==='ArrowRight')$('next').click();
+  if(e.key==='ArrowLeft')$('prev').click();
+});
+let resizeId;
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>{updateTabs();draw()});
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+bands.forEach(([symbol,name,,,col],i)=>{
+  const panel=make('section'),label=make('div',symbol+'  '+name),el=make('canvas');el.id='map'+i;label.style.color=col;
+  el.setAttribute('aria-label',name+' 頻帶頭皮功率分布');panel.append(label,el);$('strip').append(panel);
+  const key=make('span',symbol+'  '+name);key.style.color=col;document.querySelector('.legend').append(key);
+});
+function showEdition(){
+  const d=dialog('NeuroAtlas Lite');
+  d.append(paragraph('Lite 是公開的腦波檢視器。你可以用自己的資料檢查訊號，也可以用合成範例練習判讀圖表。'));
+  const table=make('table',undefined,'editions'),head=make('thead'),header=make('tr'),body=make('tbody');
+  for(const h of ['分析功能','Lite','完整版'])header.append(make('th',h));
+  head.append(header);
+  const features=[
+    ['本機讀檔與訊號濾波',true],['波形與 3D 頻譜',true],['五頻段頭皮圖',true],
+    ['圖片與頻譜統計匯出',true],['3D 腦模型與通道連結',false],
+    ['跨頻耦合與進階頻譜',false],['獨立成分分類與整段清理',false]
+  ];
+  for(const [label,included] of features){
+    const row=make('tr');
+    row.append(make('td',label),make('td',included?'支援':'—',included?'yes':''),make('td','支援'));
+    body.append(row);
+  }
+  table.append(head,body);
+  d.append(table,paragraph('完整版為獨立的私人研究版本。Lite 的分析都在瀏覽器內執行，無需帳號。'),
+    btn('開啟圖表導覽',showGuide,'btn primary'),btn('資料隱私與使用限制',showPrivacy));
+}
+function showPrivacy(){
+  const d=dialog('資料隱私與使用限制');
+  const lines=[
+    ['檔案留在裝置上','Lite 在瀏覽器記憶體中讀取和計算訊號，不會把檔案送到伺服器，也不會將記錄存進網站資料庫。重新整理即可回到範例。'],
+    ['開啟網站','載入網頁時，主機服務可能記錄一般連線資訊，例如 IP 位址。若希望全程離線，可先下載頁尾的離線版，在本機開啟。'],
+    ['匯出與分享','匯出檔會留在下載位置。波形、通道名稱、標註與自訂檔名可能包含個人資訊。請在分享截圖或檔案前檢查內容。'],
+    ['研究與教學用途','合成訊號用來示範圖表。頭皮圖為電極間的插值。請勿據此診斷疾病或決定治療方式。']
+  ];
+  if(location.protocol==='file:')lines[1]=['離線使用','這份單檔包含所有執行所需的程式與合成範例，可在離線狀態下使用。'];
+  for(const [h,v] of lines)d.append(make('strong',h),paragraph(v));
+  d.append(btn('返回檢視器',close,'btn primary'));
+}
+function showGuide(){
+  const d=dialog('圖表導覽與名詞');
+  if(file.sample){
+    d.append(paragraph('點選合成範例中的一個片段，同時查看通道頻譜和頭皮分布。套用示範時會重設濾波設定。'));
+    for(const [ch,begin,k,target,peak] of [['O1',20,2,'water',10],['Fz',7,1,'heat',6],['Fz',15,0,'psd',1.5]]){
+      const [symbol,name,,,color]=bands[k];
+      const b=btn('',()=>{
+        loadId++; load(Records.demo());span=5;start=begin;mode=target;band=k;
+        idx=file.names.indexOf(ch);$('channel').value=idx;$('window').value=span;
+        $('mapUnit').value=$('topUnit').value='rel';
+        setMode();updateBands();getProfile();analyze();
+      },'btn tour');
+      const mark=make('b',symbol);mark.style.color=color;
+      b.append(mark,make('strong',name+' · '+ch),make('span',begin+'–'+(begin+5)+' s'),make('small','主峰 '+peak+' Hz'));
+      d.append(b);
+    }
+  }else{
+    d.append(paragraph('點選一條波形或頭皮圖上的電極，即可切換分析通道。回到合成範例後可選擇三段圖表導覽。'));
+  }
+  const words=[
+    ['3D 瀑布圖與時頻熱圖','STFT · Short-Time Fourier Transform','用短時傅立葉轉換查看頻率分布如何隨時間變化。3D 圖可拖曳旋轉，熱圖用顏色顯示功率。'],
+    ['功率譜','PSD · Power Spectral Density','功率譜密度以頻率為橫軸。切換時間窗，觀察主峰的位置及高度。'],
+    ['頭皮圖','EEG · Electroencephalography','選擇頻段後，顏色顯示不同電極的頻帶功率。切換相對功率可比較各電極中該頻帶所占的百分比。']
+  ];
+  for(const [title,term,description] of words){
+    const a=make('div',undefined,'word');a.append(make('strong',title),make('small',term),paragraph(description));d.append(a);
+  }
+  d.append(btn('分析方法與限制',()=>$('help').click()),btn('比較 Lite 和完整版',showEdition));
+}
+$('edition').onclick=$('versions').onclick=showEdition;
+$('guide').onclick=showGuide;
+$('privacy').onclick=showPrivacy;
+for(const [selector,text] of [
+  ['[data-mode=water]','3D Waterfall · STFT · Short-Time Fourier Transform · 短時傅立葉轉換'],
+  ['[data-mode=heat]','STFT · Short-Time Fourier Transform · 短時傅立葉轉換'],
+  ['[data-mode=psd]','PSD · Power Spectral Density · 功率譜密度'],
+  ['#fs','Sampling Frequency · 取樣率，每秒的取樣點數'],
+  ['#count','EEG · Electroencephalography · 腦電訊號通道數'],
+  ['#mapUnit','Band Power · 頻帶功率，單位為 µV² 或百分比'],
+  ['#stats','主峰為最大功率譜密度對應的頻率。θ / β 為 Theta 與 Beta 的功率比。']
+])document.querySelector(selector).title=text;
+$$('canvas').forEach(bindCanvas);
+load(Records.demo());
+if(location.hash==='#guide')showGuide();
+else if(location.hash==='#versions')showEdition();
+else if(location.hash==='#privacy')showPrivacy();
+})();
+</script>
+</body></html>
