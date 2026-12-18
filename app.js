@@ -1,8 +1,10 @@
 'use strict';
 (()=>{
+const tx=I18n.t;
 const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
 const {bands}=Signal,{clock,clamp,fmt}=Charts;
 const glyphs={
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C6.5 7 6.5 17 12 22 17.5 17 17.5 7 12 2Z',
   grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   wave:'M2 12h4l3-9 5 18 3-12 2 3h3',
   head:'M9 3 12 1l3 2M12 3a9 9 0 1 1-.01 0M1 11v3m22-3v3M8 9h.1m7.9 0h.1M12 13h.1M8 16h.1m7.9 0h.1',
@@ -42,7 +44,9 @@ function notify(str){
   $('toast').textContent=str;$('toast').hidden=false;clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>$('toast').hidden=true,3900);
 }
-function dialog(title){
+let refreshDialog;
+function dialog(title,refresh){
+  refreshDialog=refresh;
   pause();$('dTitle').textContent=title;
   const b=$('dBody');b.replaceChildren();$('dialog').scrollTop=0;
   if(!$('dialog').open)$('dialog').showModal();
@@ -50,20 +54,22 @@ function dialog(title){
 }
 function close(){ $('dialog').close(); }
 $('close').onclick=close;
-$('dialog').onclose=()=>{$('dBody').replaceChildren()};
+$('dialog').onclose=()=>{
+  if(!$('dialog').open){$('dBody').replaceChildren();refreshDialog=null}
+};
 $('dialog').onclick=e=>{if(e.target===$('dialog')&&!e.target.matches(':hover'))close()};
 const paragraph=(s,tag='p')=>make(tag,s);
 function fail(e){
-  const b=dialog('無法開啟記錄');
-  b.append(paragraph(e.message||'檔案讀取失敗。'),btn('重新選檔',openDialog,'btn primary'));
+  const b=dialog(tx('openError'),()=>fail(e));
+  b.append(paragraph(e.explain?.()||tx('readError')),btn(tx('retry'),openDialog,'btn primary'));
 }
 function updateTabs(){
   $$('.page').forEach(node=>node.hidden=node.id!==tab);
   $('under').hidden=!['raw','overview'].includes(tab);
   document.body.classList.toggle('detail',tab==='raw');
   $$('nav button').forEach(b=>{b.classList.toggle('sel',b.dataset.tab===tab);b.setAttribute('aria-pressed',b.dataset.tab===tab)});
-  $('allChannels').setAttribute('aria-label',tab==='raw'?'返回總覽':'全部通道');
-  $('allChannels').innerHTML=tab==='raw'?'返回總覽'+icon('restore'):'全部通道'+icon('expand');
+  $('allChannels').setAttribute('aria-label',tab==='raw'?tx('backOverview'):tx('all'));
+  $('allChannels').innerHTML=tab==='raw'?tx('backOverview')+icon('restore'):tx('all')+icon('expand');
   const narrow=window.matchMedia('(max-width:720px)').matches;
   const player=document.querySelector('.player');
   if(narrow&&tab==='overview')$('spectrumCard').after(player);
@@ -93,19 +99,18 @@ function load(rec){
   idx=Math.max(0,rec.names.findIndex(s=>Records.key(s)==='O1'));
   opts={hp:0,lp:0,notch:0,car:false};band=rec.fs/2>8?2:1;
   $('filter').classList.remove('enabled');
-  $('fname').textContent=rec.sample?rec.name:'本機記錄';
-  $('recInfo').title=rec.sample?'檢視合成範例資訊':'查看記錄資訊與本機檔名';
-  $('badge').textContent=rec.sample?'合成範例':rec.format;
-  $('count').textContent=rec.names.length+' 通道';
+  describeRecord();
+
   $('fs').textContent=+rec.fs.toFixed(3)+' Hz';
   $('duration').textContent=$('total').textContent=clock(rec.duration);
+  $('total').classList.toggle('long',rec.duration>=3600);
   const list=rec.names.map((n,i)=>[i,n]);
   choices($('channel'),list,idx);
   const maxLength=Math.min(rec.duration,Math.floor(19000000/rec.fs/rec.names.length-6));
   const spans=[5,10,15,20,30,60].filter(n=>n<maxLength);
   if(maxLength<=60)spans.push(maxLength);
   span=Math.min(maxLength,30);
-  choices($('window'),spans.map(n=>[n,+n.toFixed(2)+' 秒']),span);
+  choices($('window'),spans.map(n=>[n,tx('seconds',+n.toFixed(2))]),span);
   $('gain').value='0';$('powerRef').value='one';
   resetView();signed=false;order=0;reverse=false;tab='overview';mode='water';setMode();
   updateTabs();updateBands();getProfile();analyze();
@@ -132,19 +137,23 @@ function analyze(){
   samples=Signal.segment(file,start,span,opts);
   spec=samples.map(x=>Signal.spectrum(x,file.fs));
   stft=null;
+  updateNotice();
+  draw();
+}
+function updateNotice(){
   const notes=[];
-  if(file.excluded.length)notes.push('已略過 '+file.excluded.length+' 個輔助、非電壓或不同取樣率的通道。點檔名查看。');
-  if(file.fs/2<45)notes.push('頻帶上限受取樣率限制，最高 '+fmt(file.fs/2)+' Hz。');
-  if(!spec[idx].total)notes.push('所選通道沒有可用頻段功率。');
+  if(file.excluded.length)notes.push(tx('skipped',file.excluded.length));
+  if(file.fs/2<45)notes.push(tx('nyquist',fmt(file.fs/2)));
+  if(!spec[idx].total)notes.push(tx('noPower'));
   if(opts.hp||opts.lp||opts.notch||opts.car)notes.push(filterLine());
   $('notice').hidden=!notes.length;$('notice').textContent=notes.join('  ');
-  draw();
+
 }
 function queue(){
   cancelAnimationFrame(renderId);renderId=requestAnimationFrame(analyze);
 }
 function filterLine(){
-  return [opts.car?'平均參考':'原始參考',opts.hp?'高通 '+opts.hp+' Hz':'',opts.lp?'低通 '+opts.lp+' Hz':'',opts.notch?'陷波 '+opts.notch+' Hz':''].filter(Boolean).join('  ·  ');
+  return [opts.car?tx('car'):tx('original'),opts.hp?tx('high')+' '+opts.hp+' Hz':'',opts.lp?tx('low')+' '+opts.lp+' Hz':'',opts.notch?tx('notch')+' '+opts.notch+' Hz':''].filter(Boolean).join('  ·  ');
 }
 function selectChannel(i){
   if(i===idx)return;
@@ -157,12 +166,12 @@ $('prev').onclick=()=>{pause();start-=span;analyze()};
 $('next').onclick=()=>{pause();start+=span;analyze()};
 $('loop').onclick=()=>{loop=!loop;$('loop').setAttribute('aria-pressed',loop)};
 function pause(){
-  playing=false;clearTimeout(timer);$('play').innerHTML=icon('play');$('play').setAttribute('aria-label','播放');
+  playing=false;clearTimeout(timer);$('play').innerHTML=icon('play');$('play').setAttribute('aria-label',tx('play'));
 }
 function togglePlay(){
   if(playing)return pause();
   if(!maxStart())return;
-  playing=true;$('play').innerHTML=icon('pause');$('play').setAttribute('aria-label','暫停');
+  playing=true;$('play').innerHTML=icon('pause');$('play').setAttribute('aria-label',tx('pause'));
   if(start>=maxStart())start=0;
   let last=performance.now();
   function tick(){
@@ -179,7 +188,7 @@ function togglePlay(){
 $('play').onclick=togglePlay;
 function transport(){
   $('now').textContent=clock(start);$('seek').max=file.duration;
-  $('seek').value=start;$('seek').setAttribute('aria-valuetext',clock(start)+' 至 '+clock(start+span));
+  $('seek').value=start;$('seek').setAttribute('aria-valuetext',tx('range',clock(start),clock(start+span)));
   $('seek').disabled=$('play').disabled=!maxStart();
   if(!maxStart()&&playing)pause();
   $('prev').disabled=start<=0;$('next').disabled=start>=maxStart();
@@ -203,9 +212,9 @@ function mainChart(){
   if(mode==='heat')Charts.heat(a,s,start);
   if(mode==='psd')Charts.linePlot(a,spec[idx],start);
   $('scale').innerHTML=mode==='psd'?'Welch PSD · dB re 1 µV²/Hz':s.range[0]+'<span class="ramp" style="background:linear-gradient(90deg,'+Charts.stops.join(',')+')"></span>'+s.range[1]+' dB';
-  $('scale').title='Power Spectral Density · 功率譜密度，0 dB = 1 µV²/Hz。顏色範圍隨時間窗調整。';
-  $('hint').title=mode==='psd'?'Welch Power Spectral Density · 功率譜密度':'Short-Time Fourier Transform · 短時傅立葉轉換';
-  $('hint').innerHTML=mode==='water'?icon('drag')+'拖曳旋轉 · 滾輪縮放':mode==='heat'?'橫軸為時間 · 縱軸為頻率':'2 秒 Hann 窗 · 50% 重疊';
+  $('scale').title=tx('scaleHint');
+  $('hint').title=mode==='psd'?tx('welchHint'):tx('stftHint');
+  $('hint').innerHTML=mode==='water'?icon('drag')+tx('rotate'):mode==='heat'?tx('axes'):tx('hann');
 }
 $$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;setMode();mainChart()});
 $('signed').onclick=()=>{signed=!signed;setMode();mainChart()};
@@ -223,7 +232,7 @@ function points(k,u){
 function map(){
   const u=$('mapUnit').value,pts=points(band,u);
   Charts.scalp($('scalp'),pts,unit(u),idx);
-  $('mapCaption').innerHTML='<strong style="color:'+bands[band][4]+'">'+bands[band][1]+'</strong> '+bandRange(band)+' <span>·</span> '+pts.length+' 個電極';
+  $('mapCaption').innerHTML='<strong style="color:'+bands[band][4]+'">'+bands[band][1]+'</strong> '+bandRange(band)+' <span>·</span> '+(pts.length===1?tx('electrodeOne'):tx('electrodes',pts.length));
 }
 function wave(){
   const full=tab==='raw';
@@ -231,7 +240,7 @@ function wave(){
   const box=document.querySelector('.wavebox');
   box.style.flex=full?'none':'1';
   box.style.height=full?Math.max(235,indices.length*43+32)+'px':'';
-  $('wavefoot').textContent=full?'單位 µV · 各列以自身均值置中，游標顯示取樣值。選取通道後可返回總覽。':'';
+  $('wavefoot').textContent=full?tx('waveNote'):'';
   Charts.waves($('waves'),samples,file.names,indices,file.fs,start,+$('gain').value,idx);
   if(full)Charts.linePlot($('trend'),getSTFT(),start,true);
 }
@@ -245,20 +254,20 @@ function power(){
     const b=btn('',()=>{band=k;updateBands();map()},'powerline');
     b.style.setProperty('--band',col);b.disabled=lo>=file.fs/2;
     b.innerHTML='<i>'+sign+'</i><span>'+name+'</span><small>'+(b.disabled?'—':bandRange(k))+'</small><span class="meter"><span style="width:'+s.rel[k]+'%"></span></span><b>'+(b.disabled||!s.total?'—':fmt(s.rel[k])+'%')+'</b>';
-    b.title=name+' · '+bandRange(k)+' · '+s.abs[k].toPrecision(4)+' µV² · 點選查看頭皮分布';return b;
+    b.title=name+' · '+bandRange(k)+' · '+s.abs[k].toPrecision(4)+' µV² · '+tx('powerHint');return b;
   }));
-  $('stats').innerHTML='<span>主峰<b>'+(s.peak?fmt(s.peak)+' Hz':'—')+'</b></span><span>θ / β<b>'+(s.abs[3]? (s.abs[1]/s.abs[3]).toFixed(2):'—')+'</b></span>';
+  $('stats').innerHTML='<span>'+tx('peak')+'<b>'+(s.peak?fmt(s.peak)+' Hz':'—')+'</b></span><span>θ / β<b>'+(s.abs[3]? (s.abs[1]/s.abs[3]).toFixed(2):'—')+'</b></span>';
 }
 function topology(){
   const u=$('topUnit').value;
   for(let i=0;i<bands.length;i++){
     const a=$('map'+i);
-    if(bands[i][2]>=file.fs/2)Charts.empty(a,'超出可用頻率');
+    if(bands[i][2]>=file.fs/2)Charts.empty(a,tx('beyond'));
     else Charts.scalp(a,points(i,u),unit(u),idx,true);
   }
-  $('topnote').textContent='依標準電極名稱定位 '+points(0,u).length+' / '+spec.length+' 個通道。每圖獨立色階，範圍單位為 '+unit(u)+'。頭皮顏色來自近似座標插值。';
+  $('topnote').textContent=tx('topologyNote',points(0,u).length,spec.length,unit(u));
   const head=make('thead'),r=make('tr');
-  ['通道','主峰 Hz',...bands.map(b=>b[1]+' '+unit(u)),'θ / β'].forEach((s,i)=>{
+  [tx('channel'),tx('peakHz'),...bands.map(b=>b[1]+' '+unit(u)),'θ / β'].forEach((s,i)=>{
     const th=make('th');if(order===i)th.setAttribute('aria-sort',reverse?'descending':'ascending');
     th.append(btn(s+(order===i?(reverse?' ▾':' ▴'):''),()=>{reverse=order===i?!reverse:true;order=i;topology()},''));
     r.append(th);
@@ -285,13 +294,12 @@ $('topUnit').onchange=()=>{$('mapUnit').value=$('topUnit').value;topology()};
 $('powerRef').onchange=power;
 $('gain').onchange=wave;
 
-
 function openDialog(){
-  const d=dialog('開啟本機腦波檔案'),choose=btn('',()=>$('file').click(),'pick');
-  choose.innerHTML=icon('folder')+'選擇檔案或拖曳到此處<span>EDF · EDF+ · BDF · CSV · TSV</span>';
-  d.append(paragraph('僅供研究與教學，無法提供診斷。請使用有權處理的去識別化資料。檔案只在此裝置分析。'),choose,paragraph('支援連續型 EDF / BDF（最多 256 MiB），文字檔最多 48 MiB。CSV 第一列為通道名稱，可加 time 或 time_ms 欄。'),
-    btn('載入合成範例',()=>{loadId++;load(Records.demo())}),
-    btn('資料隱私與使用限制',showPrivacy));
+  const d=dialog(tx('pickTitle'),openDialog),choose=btn('',()=>$('file').click(),'pick');
+  choose.innerHTML=icon('folder')+tx('pick')+'<span>EDF · EDF+ · BDF · CSV · TSV</span>';
+  d.append(paragraph(tx('pickNotice')),choose,paragraph(tx('pickLimits')),
+    btn(tx('loadDemo'),()=>{loadId++;load(Records.demo())}),
+    btn(tx('privacyTitle'),showPrivacy));
 }
 $('open').onclick=openDialog;
 async function read(f){
@@ -299,29 +307,33 @@ async function read(f){
   const token=++loadId;
   pause();const ext=f.name.split('.').pop().toLowerCase();
   try{
-    if(!['csv','tsv','txt','edf','bdf'].includes(ext))throw Error('請選取 EDF、BDF、CSV 或 TSV。其他格式可先轉換為 EDF。');
+    if(!['csv','tsv','txt','edf','bdf'].includes(ext))throw I18n.problem('unsupported');
     const isBinary=ext==='edf'||ext==='bdf';
-    if(f.size>(isBinary?256:48)*1048576)throw Error('檔案超出大小限制。請先切成較短的連續片段。');
+    if(f.size>(isBinary?256:48)*1048576)throw I18n.problem('tooLarge');
     const value=isBinary?await f.arrayBuffer():await f.text();
     if(token!==loadId)return;
     if(isBinary){
       const rec=Records.edf(value);rec.name=f.name;load(rec);
     }else{
       const table=Records.rows(value);
-      const d=dialog('確認文字檔格式');
-      const fs=make('input');fs.type='number';fs.min=16;fs.max=4096;fs.step='any';fs.value=table.fs||256;fs.disabled=!!table.fs;
-      const u=make('select');choices(u,[['uV','µV · 微伏'],['mV','mV · 毫伏'],['V','V · 伏特'],['nV','nV · 奈伏']],'uV');
-      const l=make('label','取樣率（Hz）');l.append(fs);
-      const l2=make('label','所有通道單位');l2.append(u);
-      const summary=paragraph(f.name+' · '+table.lines.length+' 列\n'+table.header.slice(0,8).join(' / '));
-      const error=paragraph('');
-      d.append(summary,paragraph(table.fs?'已由時間欄推算取樣率。請確認電壓單位。':'沒有時間欄。請依照錄製設定填入取樣率及電壓單位。'),l,l2,error,
-        btn('開始分析',()=>{
-          try{const rec=Records.csv(table,+fs.value,u.value);rec.name=f.name;load(rec)}
-          catch(e){error.textContent=e.message}
-        },'btn primary'));
+      confirmTable(f.name,table);
     }
   }catch(e){if(token===loadId)fail(e)}
+}
+function confirmTable(name,table,problem){
+  const d=dialog(tx('confirm'),()=>confirmTable(name,table,problem));
+  const fs=make('input');fs.type='number';fs.min=16;fs.max=4096;fs.step='any';fs.value=table.fs||256;fs.disabled=!!table.fs;
+  const u=make('select');choices(u,[['uV',tx('uv')],['mV',tx('mv')],['V',tx('v')],['nV',tx('nv')]],'uV');
+  const l=make('label',tx('sampling'));l.append(fs);
+  const l2=make('label',tx('units'));l2.append(u);
+  const summary=paragraph(name+' · '+tx('rows',table.lines.length)+'\n'+table.header.slice(0,8).join(' / '));
+  const error=paragraph(problem?.explain?.()||'');
+  d.append(summary,paragraph(table.fs?tx('inferred'):tx('manual')),l,l2,error,
+    btn(tx('analyze'),()=>{
+      try{const rec=Records.csv(table,+fs.value,u.value);rec.name=name;load(rec)}
+      catch(e){problem=e;error.textContent=e.explain?.()||tx('readError')}
+    },'btn primary'));
+
 }
 $('file').onchange=e=>{read(e.target.files[0]);e.target.value=''};
 let enter=0;
@@ -330,42 +342,42 @@ document.addEventListener('dragover',e=>e.preventDefault());
 document.addEventListener('dragleave',()=>{if(--enter<=0){enter=0;$('drop').hidden=true}});
 document.addEventListener('drop',e=>{e.preventDefault();enter=0;$('drop').hidden=true;read(e.dataTransfer.files[0])});
 $('filter').onclick=()=>{
-  const d=dialog('訊號設定'),fields={};
-  d.append(paragraph('設定會套用到波形與所有分析圖。預設保留檔案中的參考與濾波狀態。'));
+  const d=dialog(tx('settings'),$('filter').onclick),fields={};
+  d.append(paragraph(tx('filterHint')));
   function field(id,title,items,chosen){
     const label=make('label',title),el=make('select');fields[id]=el;
     choices(el,items,chosen);label.append(el);d.append(label);
   }
-  field('car','參考方式',file.names.length>1?[[0,'原始參考'],[1,'平均參考']]:[[0,'原始參考']],+opts.car);
-  for(const [id,name,items] of [['hp','高通',[.1,.5,1,2,4]],['lp','低通',[15,30,40,45,50,70,100]],['notch','市電陷波',[50,60]]]){
-    field(id,name,[[0,'關閉'],...items.filter(x=>x<file.fs/2).map(n=>[n,n+' Hz'])],opts[id]);
+  field('car',tx('reference'),file.names.length>1?[[0,tx('original')],[1,tx('car')]]:[[0,tx('original')]],+opts.car);
+  for(const [id,name,items] of [['hp',tx('high'),[.1,.5,1,2,4]],['lp',tx('low'),[15,30,40,45,50,70,100]],['notch',tx('lineNoise'),[50,60]]]){
+    field(id,name,[[0,tx('off')],...items.filter(x=>x<file.fs/2).map(n=>[n,n+' Hz'])],opts[id]);
   }
   const msg=paragraph('');
-  d.append(msg,btn('套用設定',()=>{
+  d.append(msg,btn(tx('apply'),()=>{
     const next=Object.fromEntries(Object.entries(fields).map(([k,e])=>[k,+e.value]));
-    if(next.lp&&next.lp<=next.hp){msg.textContent='低通頻率必須高於高通頻率。';return}
+    if(next.lp&&next.lp<=next.hp){msg.textContent=tx('filterError');return}
     opts=next;$('filter').classList.toggle('enabled',!!Object.values(opts).some(Boolean));close();analyze();
-  },'btn primary'),btn('還原預設',()=>{Object.values(fields).forEach(f=>f.value=0)}));
+  },'btn primary'),btn(tx('defaults'),()=>{Object.values(fields).forEach(f=>f.value=0)}));
 };
 $('recInfo').onclick=()=>{
-  const d=dialog('記錄資訊');
-  d.append(paragraph(file.name+' · '+(file.sample?'合成範例，不含真實個案資料':file.format)),paragraph(file.fs+' Hz · '+file.count+' 點 / 通道 · '+file.duration.toFixed(3)+' 秒'),
-    paragraph('分析通道（'+file.names.length+'） '+file.names.join('、')),
-    paragraph('略過的通道  '+(file.excluded.join('、')||'無')),paragraph(filterLine()));
+  const d=dialog(tx('details'),$('recInfo').onclick);
+  d.append(paragraph(file.name+' · '+(file.sample?tx('demoData'):file.format)),paragraph(tx('samples',file.fs,file.count,file.duration.toFixed(3))),
+    paragraph(tx('included',file.names.length,file.names.join(tx('listSeparator')))),
+    paragraph(tx('excluded',file.excluded.join(tx('listSeparator'))||tx('none'))),paragraph(filterLine()));
   if(file.events.length){
     const select=make('select');choices(select,file.events.map((v,i)=>[i,clock(v.time)+'  '+v.label]),0);
-    select.style.width='100%';d.append(paragraph('檔案標註（最多讀取 5,000 筆）'),select,btn('跳至標註',()=>{start=file.events[+select.value].time;close();analyze()}));
+    select.style.width='100%';d.append(paragraph(tx('annotations')),select,btn(tx('jump'),()=>{start=file.events[+select.value].time;close();analyze()}));
   }
-  d.append(btn(file.sample?'重新載入合成範例':'關閉記錄並回到合成範例',()=>{loadId++;load(Records.demo())}));
+  d.append(btn(file.sample?tx('restartDemo'):tx('closeFile'),()=>{loadId++;load(Records.demo())}));
 };
 $('help').onclick=()=>{
-  const d=dialog('分析方法與限制');
+  const d=dialog(tx('methodsTitle'),$('help').onclick);
   const content=[
-    ['時間軸','時間為相對於記錄起點的秒數，亮色區域是分析窗。底圖為選取通道的原始振幅抽樣。空白鍵播放，左右鍵切換時間窗。'],
-    ['頻譜','Welch 使用 2 秒週期 Hann 窗，50% 重疊，每段去均值。3D 與熱圖使用較密的 STFT 時間格點。色階依視窗分位數自動調整。瀑布圖預設為單邊。按 ±Hz 可展開雙側頻譜，同一實數訊號的正負頻率對稱，除直流及奈奎斯特頻率外兩側各分得一半功率。時間標籤是相對於視窗起點的窗中心。'],
-    ['頻帶','δ 0.5–4、θ 4–8、α 8–13、β 13–30、γ 30–45 Hz。含下界、未含上界。相對值除以可用頻帶總功率。主峰取此範圍功率譜密度的最大值。'],
-    ['空間分布','頭皮圖採近似 10–20 電極座標和反距離插值。每張圖獨立調整色階，請用下方表格核對數值。不可用來定位腦內訊號來源。'],
-    ['使用範圍','研究與展示用途。Lite 保留眼動與肌電等偽跡，不提供臨床診斷。匯出前請檢查通道名稱和檔案內容。']
+    [tx('timeline'),tx('timelineText')],
+    [tx('spectra'),tx('spectraText')],
+    [tx('bands'),tx('bandsText')],
+    [tx('spatial'),tx('spatialText')],
+    [tx('limits'),tx('limitsText')]
   ];
   for(const [title,s] of content)d.append(make('strong',title),paragraph(s));
 };
@@ -387,32 +399,32 @@ function png(id,title){
   c.fillStyle='#d3e2f2';c.font='bold 18px sans-serif';
   c.fillText('NeuroAtlas Lite  ·  '+title,14,25,canvas.width-26);
   c.font='14px sans-serif';
-  c.fillText(file.names[idx]+'  ·  '+start.toFixed(2)+'–'+(start+span).toFixed(2)+' s  ·  '+file.fs+' Hz'+(file.sample?'  ·  合成範例':''),14,51,canvas.width-26);
+  c.fillText(file.names[idx]+'  ·  '+start.toFixed(2)+'–'+(start+span).toFixed(2)+' s  ·  '+file.fs+' Hz'+(file.sample?'  ·  '+tx('demo'):''),14,51,canvas.width-26);
   c.drawImage(src,0,65);
   c.fillText(filterLine(),14,canvas.height-28,canvas.width-25);
   if(id==='spectrum'){
     const note=mode!=='psd'?stft.range.join(' … ')+' dB re 1 µV²/Hz':'dB re 1 µV²/Hz';
     c.fillText(note,14,canvas.height-7,canvas.width-28);
   }
-  canvas.toBlob(blob=>{if(blob)download(blob,'NeuroAtlas-Lite-'+id+'.png');else notify('圖片太大，請縮小視窗再試。')});
+  canvas.toBlob(blob=>{if(blob)download(blob,'NeuroAtlas-Lite-'+id+'.png');else notify(tx('imageError'))});
   close();
 }
 $('export').onclick=()=>{
-  const d=dialog('匯出目前時間窗');
+  const d=dialog(tx('exportWindow'),$('export').onclick);
   const topTitle=b=>bands[b][1]+' '+bandRange(b)+' · '+unit($('mapUnit').value);
   const items={
-    overview:[['spectrum',document.querySelector('[data-mode].sel').textContent+(signed&&mode==='water'?' · 雙側':'')],['scalp','頭皮分布 · '+topTitle(band)],['waves','通道波形 · µV']],
-    raw:[['waves','多通道波形 · µV'],['trend','頻段功率趨勢 · %']],
-    topo:bands.map((b,i)=>['map'+i,'頭皮分布 · '+topTitle(i)]).filter((_,i)=>bands[i][2]<file.fs/2),
+    overview:[['spectrum',document.querySelector('[data-mode].sel').textContent+(signed&&mode==='water'?' · '+tx('twoSided'):'')],['scalp',tx('mapExport')+' · '+topTitle(band)],['waves',tx('waveExport')]],
+    raw:[['waves',tx('wavesExport')],['trend',tx('trendExport')]],
+    topo:bands.map((b,i)=>['map'+i,tx('mapExport')+' · '+topTitle(i)]).filter((_,i)=>bands[i][2]<file.fs/2),
   }[tab];
-  d.append(paragraph(file.names[idx]+' · '+start.toFixed(2)+' 至 '+(start+span).toFixed(2)+' 秒。匯出內容可能包含通道名稱與波形。分享前請檢查是否含個人資訊。'));
+  d.append(paragraph(tx('exportInfo',file.names[idx],start.toFixed(2),(start+span).toFixed(2))));
   for(const [id,title] of items)d.append(btn(title+'  ·  PNG',()=>png(id,title)));
-  d.append(btn('所有通道頻段功率  ·  CSV',()=>{
+  d.append(btn(tx('bandsCsv'),()=>{
     const cols=bands.map(b=>b[1]);
     saveCSV([['channel','start_s','end_s','fs_Hz','filter','peak_Hz',...cols.map(c=>c+'_uV2'),...cols.map(c=>c+'_pct')],
       ...spec.map((s,i)=>[file.names[i],start,start+span,file.fs,filterLine(),s.peak||'',...s.abs.map((v,j)=>bands[j][2]>=file.fs/2?'':v),...s.rel.map((v,j)=>bands[j][2]>=file.fs/2||!s.total?'':v)])],'bands');
   }));
-  d.append(btn('選取通道功率譜  ·  CSV',()=>{
+  d.append(btn(tx('psdCsv'),()=>{
     const s=spec[idx];saveCSV([['channel','start_s','end_s','Hz','PSD_uV2_per_Hz'],...Array.from(s.p,(v,i)=>[file.names[idx],start,start+span,i*s.df,v])],'spectrum');
   }));
 };
@@ -454,7 +466,7 @@ a.onkeydown=e=>{
 };
 $$('[data-expand]').forEach(b=>b.onclick=()=>{
   const big=$(b.dataset.expand).classList.toggle('expanded');
-  b.innerHTML=icon(big?'restore':'expand');b.title=big?'還原大小':'放大圖表';b.setAttribute('aria-label',b.title);
+  b.innerHTML=icon(big?'restore':'expand');b.title=big?tx('restore'):tx('enlarge');b.setAttribute('aria-label',b.title);
   $('tooltip').hidden=true;requestAnimationFrame(draw);
 });
 document.addEventListener('keydown',e=>{
@@ -472,45 +484,45 @@ window.addEventListener('resize',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 bands.forEach(([symbol,name,,,col],i)=>{
   const panel=make('section'),label=make('div',symbol+'  '+name),el=make('canvas');el.id='map'+i;label.style.color=col;
-  el.setAttribute('aria-label',name+' 頻帶頭皮功率分布');panel.append(label,el);$('strip').append(panel);
+  el.setAttribute('aria-label',tx('mapLabel',name));panel.append(label,el);$('strip').append(panel);
   const key=make('span',symbol+'  '+name);key.style.color=col;document.querySelector('.legend').append(key);
 });
 function showEdition(){
-  const d=dialog('NeuroAtlas Lite');
-  d.append(paragraph('Lite 是公開的腦波檢視器。你可以用自己的資料檢查訊號，也可以用合成範例練習判讀圖表。'));
+  const d=dialog('NeuroAtlas Lite',showEdition);
+  d.append(paragraph(tx('aboutText')));
   const table=make('table',undefined,'editions'),head=make('thead'),header=make('tr'),body=make('tbody');
-  for(const h of ['分析功能','Lite','完整版'])header.append(make('th',h));
+  for(const h of [tx('features'),'Lite',tx('full')])header.append(make('th',h));
   head.append(header);
   const features=[
-    ['本機讀檔與訊號濾波',true],['波形與 3D 頻譜',true],['五頻段頭皮圖',true],
-    ['圖片與頻譜統計匯出',true],['3D 腦模型與通道連結',false],
-    ['跨頻耦合與進階頻譜',false],['獨立成分分類與整段清理',false]
+    [tx('localFiltering'),true],[tx('basicCharts'),true],[tx('fiveMaps'),true],
+    [tx('basicExport'),true],[tx('brain'),false],
+    [tx('coupling'),false],[tx('cleaning'),false]
   ];
   for(const [label,included] of features){
     const row=make('tr');
-    row.append(make('td',label),make('td',included?'支援':'—',included?'yes':''),make('td','支援'));
+    row.append(make('td',label),make('td',included?tx('yes'):'—',included?'yes':''),make('td',tx('yes')));
     body.append(row);
   }
   table.append(head,body);
-  d.append(table,paragraph('完整版為獨立的私人研究版本。Lite 的分析都在瀏覽器內執行，無需帳號。'),
-    btn('開啟圖表導覽',showGuide,'btn primary'),btn('資料隱私與使用限制',showPrivacy));
+  d.append(table,paragraph(tx('privateText')),
+    btn(tx('openGuide'),showGuide,'btn primary'),btn(tx('privacyTitle'),showPrivacy));
 }
 function showPrivacy(){
-  const d=dialog('資料隱私與使用限制');
+  const d=dialog(tx('privacyTitle'),showPrivacy);
   const lines=[
-    ['檔案留在裝置上','Lite 在瀏覽器記憶體中讀取和計算訊號，不會把檔案送到伺服器，也不會將記錄存進網站資料庫。重新整理即可回到範例。'],
-    ['開啟網站','載入網頁時，主機服務可能記錄一般連線資訊，例如 IP 位址。若希望全程離線，可先下載頁尾的離線版，在本機開啟。'],
-    ['匯出與分享','匯出檔會留在下載位置。波形、通道名稱、標註與自訂檔名可能包含個人資訊。請在分享截圖或檔案前檢查內容。'],
-    ['研究與教學用途','合成訊號用來示範圖表。頭皮圖為電極間的插值。請勿據此診斷疾病或決定治療方式。']
+    [tx('localOnly'),tx('localText')],
+    [tx('site'),tx('siteText')],
+    [tx('sharing'),tx('sharingText')],
+    [tx('research'),tx('researchText')]
   ];
-  if(location.protocol==='file:')lines[1]=['離線使用','這份單檔包含所有執行所需的程式與合成範例，可在離線狀態下使用。'];
+  if(location.protocol==='file:'||!$('offline'))lines[1]=[tx('usingOffline'),tx('offlineText')];
   for(const [h,v] of lines)d.append(make('strong',h),paragraph(v));
-  d.append(btn('返回檢視器',close,'btn primary'));
+  d.append(btn(tx('return'),close,'btn primary'));
 }
 function showGuide(){
-  const d=dialog('圖表導覽與名詞');
+  const d=dialog(tx('tourTitle'),showGuide);
   if(file.sample){
-    d.append(paragraph('點選合成範例中的一個片段，同時查看通道頻譜和頭皮分布。套用示範時會重設濾波設定。'));
+    d.append(paragraph(tx('tourIntro')));
     for(const [ch,begin,k,target,peak] of [['O1',20,2,'water',10],['Fz',7,1,'heat',6],['Fz',15,0,'psd',1.5]]){
       const [symbol,name,,,color]=bands[k];
       const b=btn('',()=>{
@@ -520,34 +532,69 @@ function showGuide(){
         setMode();updateBands();getProfile();analyze();
       },'btn tour');
       const mark=make('b',symbol);mark.style.color=color;
-      b.append(mark,make('strong',name+' · '+ch),make('span',begin+'–'+(begin+5)+' s'),make('small','主峰 '+peak+' Hz'));
+      b.append(mark,make('strong',name+' · '+ch),make('span',begin+'–'+(begin+5)+' s'),make('small',tx('peak')+' '+peak+' Hz'));
       d.append(b);
     }
   }else{
-    d.append(paragraph('點選一條波形或頭皮圖上的電極，即可切換分析通道。回到合成範例後可選擇三段圖表導覽。'));
+    d.append(paragraph(tx('tourLocal')));
   }
   const words=[
-    ['3D 瀑布圖與時頻熱圖','STFT · Short-Time Fourier Transform','用短時傅立葉轉換查看頻率分布如何隨時間變化。3D 圖可拖曳旋轉，熱圖用顏色顯示功率。'],
-    ['功率譜','PSD · Power Spectral Density','功率譜密度以頻率為橫軸。切換時間窗，觀察主峰的位置及高度。'],
-    ['頭皮圖','EEG · Electroencephalography','選擇頻段後，顏色顯示不同電極的頻帶功率。切換相對功率可比較各電極中該頻帶所占的百分比。']
+    [tx('tourPlots'),'STFT · Short-Time Fourier Transform',tx('tourPlotsText')],
+    [tx('psd'),'PSD · Power Spectral Density',tx('tourPsdText')],
+    [tx('tourScalp'),'EEG · Electroencephalography',tx('tourScalpText')]
   ];
   for(const [title,term,description] of words){
     const a=make('div',undefined,'word');a.append(make('strong',title),make('small',term),paragraph(description));d.append(a);
   }
-  d.append(btn('分析方法與限制',()=>$('help').click()),btn('比較 Lite 和完整版',showEdition));
+  d.append(btn(tx('methodsTitle'),()=>$('help').click()),btn(tx('compare'),showEdition));
 }
 $('edition').onclick=$('versions').onclick=showEdition;
 $('guide').onclick=showGuide;
 $('privacy').onclick=showPrivacy;
-for(const [selector,text] of [
-  ['[data-mode=water]','3D Waterfall · STFT · Short-Time Fourier Transform · 短時傅立葉轉換'],
-  ['[data-mode=heat]','STFT · Short-Time Fourier Transform · 短時傅立葉轉換'],
-  ['[data-mode=psd]','PSD · Power Spectral Density · 功率譜密度'],
-  ['#fs','Sampling Frequency · 取樣率，每秒的取樣點數'],
-  ['#count','EEG · Electroencephalography · 腦電訊號通道數'],
-  ['#mapUnit','Band Power · 頻帶功率，單位為 µV² 或百分比'],
-  ['#stats','主峰為最大功率譜密度對應的頻率。θ / β 為 Theta 與 Beta 的功率比。']
-])document.querySelector(selector).title=text;
+function renderLabels(){
+  I18n.render();
+  for(const [selector,text] of [
+  ['[data-mode=water]',tx('waterTitle')],
+  ['[data-mode=heat]',tx('heatTitle')],
+  ['[data-mode=psd]',tx('psdTitle')],
+  ['#fs',tx('samplingTitle')],
+  ['#count',tx('countTitle')],
+  ['#mapUnit',tx('mapUnitTitle')],
+  ['#stats',tx('statsTitle')]
+  ])document.querySelector(selector).title=text;
+  bands.forEach(([,name],i)=>$('map'+i).setAttribute('aria-label',tx('mapLabel',name)));
+}
+function describeRecord(){
+  $('fname').textContent=file.sample?tx('demoName'):tx('local');
+  $('recInfo').title=tx(file.sample?'demoInfo':'localInfo');
+  $('badge').textContent=file.sample?tx('demo'):file.format;
+  $('count').textContent=file.names.length===1?tx('channelOne'):tx('channelCount',file.names.length);
+}
+function changeLanguage(){
+  const panel=$('dialog');
+  const inDialog=panel.open&&refreshDialog;
+  const controls=()=>Array.from($('dBody').querySelectorAll('input,select'));
+  const draft=inDialog?controls().map(el=>el.value):[];
+  const scroll=panel.scrollTop;
+  I18n.setLanguage(I18n.lang==='en'?'zh-Hant':'en');
+  $('tooltip').hidden=true;$('toast').hidden=true;
+  renderLabels();
+  describeRecord();
+  for(const option of $('window').options)option.textContent=tx('seconds',+Number(option.value).toFixed(2));
+  $('play').setAttribute('aria-label',tx(playing?'pause':'play'));
+  const expanded=document.querySelector('.expanded [data-expand]');
+  if(expanded){expanded.title=tx('restore');expanded.setAttribute('aria-label',expanded.title)}
+  updateTabs();
+  updateNotice();
+  draw();
+  if(inDialog){
+    refreshDialog();
+    controls().forEach((el,i)=>{if(i<draft.length)el.value=draft[i]});
+    panel.scrollTop=scroll;
+  }
+}
+$$('.language').forEach(b=>b.onclick=changeLanguage);
+renderLabels();
 $$('canvas').forEach(bindCanvas);
 load(Records.demo());
 if(location.hash==='#guide')showGuide();

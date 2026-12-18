@@ -326,3 +326,109 @@ table td:first-child{max-width:220px;text-overflow:ellipsis;overflow:hidden}
  .footlinks{font-size:.79rem}
 }
 
+
+/* Keep the language control within reach on small screens and in modal dialogs. */
+.language{gap:6px;min-width:64px;padding:0 8px;border:1px solid var(--line);border-radius:8px;height:38px;font-size:.875rem;font-weight:600;color:#c9dce9}
+.language:hover{background:var(--raised);border-color:#427a7c}
+.language i svg{width:17px;height:17px}
+dialog .language{margin-left:auto;flex:none;height:34px}
+#dBody .btn:not(.tour),#dBody .pick{white-space:normal;line-height:1.35;padding-block:9px;height:auto;min-height:44px}
+#dBody .pick{min-height:150px}
+#dTitle{overflow-wrap:anywhere}
+:lang(en) .cardhead h2{letter-spacing:0}
+html[lang=en] .switch button{padding-inline:10px}
+html[lang=en] #powerRef{max-width:48%}
+html[lang=en] #topo .cardhead,html[lang=en] #raw .cardhead{flex-wrap:wrap}
+html[lang=en] #wavefoot{line-height:1.6}
+html[lang=en] .meta{gap:9px}
+html[lang=en] .meta span+span:before{margin-right:9px}
+@media(max-width:1160px) and (min-width:876px){
+ #guide span{display:none}#guide{padding:0;width:32px}
+ .actions{gap:7px}.header{gap:12px}nav{gap:14px}
+ html[lang=en] #filter span{display:none}
+ html[lang=en] .filters{gap:9px}
+ html[lang=en] .switch button{padding-inline:7px}
+ html[lang=en] #spectrumCard .cardhead{padding-inline:12px;gap:4px}
+}
+@media(max-width:980px) and (min-width:876px){
+ html[lang=en] #spectrumCard h2 i,html[lang=en] #recInfo i{display:none}
+ html[lang=en] #spectrumCard .switch{margin-right:0}
+ html[lang=en] .switch button{padding-inline:5px}
+ html[lang=en] #channel{max-width:96px}
+ nav button{letter-spacing:0}
+}
+@media(max-width:875px){
+ html[lang=en] #powerCard h2 i{display:none}
+ html[lang=en] .switch button{padding-inline:8px}
+ html[lang=en] .cardhead{gap:8px}
+ html[lang=en] #mapCard .cardhead{gap:4px}
+}
+@media(max-width:720px){
+ .language{min-width:51px;padding-inline:6px;gap:4px;height:36px}
+ html[lang=en] .filters{gap:9px}
+ html[lang=en] .meta{gap:6px}
+ html[lang=en] .meta span+span:before{margin-right:6px}
+}
+@media(max-width:595px){
+ #export span,#open i,html[lang=en] #filter span{display:none}
+ .actions{gap:5px}
+ html[lang=en] #open{padding-inline:9px}
+}
+@media(max-width:495px){
+ .actions .language i{display:none}
+ .actions .language{min-width:38px;padding-inline:5px;font-size:.82rem}
+ #guide{width:26px}
+ #open{padding-inline:7px}
+ #export{padding-inline:8px}
+ html[lang=en] #channel{max-width:80px;min-width:63px}
+ html[lang=en] .filters label{gap:4px}
+ html[lang=en] .filters{flex-wrap:wrap;gap:6px}
+ html[lang=en] #filter{padding-inline:8px}
+ html[lang=en] .session{gap:11px 7px}
+ html[lang=en] #recInfo{gap:5px}
+ html[lang=en] #recInfo em{font-size:.72rem;padding-inline:5px}
+ html[lang=en] #topo .cardhead h2,html[lang=en] #raw .cardhead h2{white-space:normal}
+ html[lang=en] .footlinks{font-size:.83rem;gap:8px}
+}
+@media(max-width:410px){
+ .header .brand svg{display:none}
+ .header .wordmark{gap:5px}
+ html[lang=en] .meta{font-size:.76rem}
+ html[lang=en] #recInfo em{display:none}
+ html[lang=en] .powerline{gap:6px}
+ html[lang=en] .switch button{padding-inline:7px}
+}
+@media(max-width:360px){
+ .wrap.header{column-gap:3px}
+ .header .brand{font-size:17px}
+ .actions{gap:3px}
+ .actions .language{min-width:33px;padding-inline:3px}
+ .header #export{padding-inline:5px}
+ html[lang=en] .switch button{padding-inline:5px}
+ html[lang=en] nav button{font-size:.82rem}
+ html[lang=en] .filters{gap:6px}
+ html[lang=en] .filters label{flex-direction:column;align-items:start;flex:1}
+ html[lang=en] .filters select{max-width:none!important;width:100%}
+ html[lang=en] #filter{align-self:end}
+ html[lang=en] .footlinks{gap:5px;font-size:.78rem}
+}
+
+@media(max-width:440px){
+ .header .brand svg{display:none}
+ #recInfo{justify-content:flex-start}
+ #open{padding-inline:7px}
+}
+@media(max-width:365px){
+ #open .openCaption{display:none}
+ #open i{display:inline-grid}
+ #open{min-width:34px;padding-inline:6px}
+ .player{padding-inline:5px;column-gap:2px}
+ .playerbuttons .icon{width:24px}
+ #loop{width:26px}
+ #speed{width:55px;padding:0 15px 0 5px;background-position:right 2px center;font-size:.77rem}
+ .clock{gap:2px}
+}
+@media(max-width:440px){
+ .clock:has(#total.long){flex-direction:column;line-height:1.15;gap:2px}
+ .clock:has(#total.long)>span:not(#total){display:none}
+}
