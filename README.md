@@ -10,6 +10,17 @@
 
 用瀏覽器檢視腦波。開啟頁面就能旋轉 3D 頻譜瀑布圖、回放多通道波形，或在頭皮圖上點選電極。預設資料由程式合成，共 19 通道、256 Hz、120 秒。無需登入或安裝套件。
 
+## V45 研究室
+
+[直接開啟](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#lab) · [公開驗證資料來源與 SHA-256](Lite-Sources.csv)
+
+- 選「電極」檢視當前原始時窗的平線、振幅與鄰近電極相關性。標記供人工覆核。
+- 在「批次與 BIDS」選多檔或資料夾。Lite 分析每份記錄前 30 秒，提供各通道頻帶功率 CSV 與來源 JSON。來源含檔名、大小、可用時的 SHA-256，請先檢查再分享。
+- 可讀取同目錄配對的連續 EDF/BDF、CSV、BrainVision 多工二進位或連續浮點 .fdt。後者須有同名 EEG JSON、通道 TSV，事件可由 events.tsv 提供。支援部分 EEG-BIDS，請先檢查通道順序與單位。
+- 「事件分析」可選通道與兩組標籤，對每試次做刺激前基線校正，輸出 ERP、A − B、SVG、CSV 與方法。開啟合成記錄可載入事件示範。原始標籤保留原文。
+
+273 份公開記錄測試涵蓋 [EEGMMIDB](https://doi.org/10.13026/C28G6P)、[EEGMAT](https://doi.org/10.13026/C2JQ1P) 和 [UCI Eye State](https://doi.org/10.24432/C57G7J)。其中 42 份另與 MNE、EEGLAB 的計算比對。[ERP CORE P3](https://doi.org/10.82901/nemar.nm000132) 另測 5 人、1,000 個刺激試次。原始資料不隨網站發佈。
+
 ## V29 電極定位與事件時長
 
 在 2D 頭皮圖上可選取 T9、T10 和 Iz。這些位置使用標準名稱的示意座標。載入含標註的 EDF+ 或 BDF+ 後，從「匯出 → 全部標註與時長 · CSV」取得原始起點、時長、終點（秒）及文字。空白時長代表來源未填，0 代表明確的瞬間事件。若標註超過檔尾，分析和播放只使用可用資料。
@@ -80,6 +91,17 @@ node --test tests/*.test.js
 [GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 8 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
 
 ## English guide
+
+### V45 Lab
+
+[Open Lab](https://chishengchen.github.io/neuroatlas-lite/?lang=en#lab) · [Validation sources and SHA-256](Lite-Sources.csv)
+
+- **Channels** flags flat signals, unusual scale and low neighbor correlation in the current raw window. Review the traces before drawing conclusions.
+- **Batch & BIDS** handles multiple files or a directory. Lite analyzes the first 30 seconds of each recording. Export channel power CSV and source JSON with names, byte counts and SHA-256 when available.
+- Supported inputs include continuous EDF/BDF, CSV, multiplexed BrainVision and continuous float32 .fdt with matching EEG JSON and channels TSV. Events can come from a matching events.tsv. This is a subset of EEG-BIDS. Check units and channel order.
+- **Events** compares two labels on a selected channel with a prestimulus baseline. View the ERP and A − B, then export SVG, CSV and methods. Use **Load event demo** with the synthetic recording. Original event labels stay unchanged.
+
+Regression covers 273 recordings from [EEGMMIDB](https://doi.org/10.13026/C28G6P), [EEGMAT](https://doi.org/10.13026/C2JQ1P) and [UCI Eye State](https://doi.org/10.24432/C57G7J). A 42-file subset was compared with MNE and EEGLAB. [ERP CORE P3](https://doi.org/10.82901/nemar.nm000132) added five participants and 1,000 stimuli. The public site contains no raw EEG files.
 
 ### V29 electrodes and event durations
 
