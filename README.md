@@ -10,6 +10,25 @@
 
 用瀏覽器檢視腦波。開啟頁面就能旋轉 3D 頻譜瀑布圖、回放多通道波形，或在頭皮圖上點選電極。預設資料由程式合成，共 19 通道、256 Hz、120 秒。無需登入或安裝套件。
 
+## V28 公開版編輯室
+
+[開啟編輯室](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#studio) · [演出模式](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#performance) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en#studio)
+
+從合成範例開始。將 A 設為 O1、B 設為 O2，按 **同起點** 和 A 軌的 **播放**。用 **監測圖 → 展開九圖** 觀察兩側的頻帶相位差。回到 **雙軌**，將峰格設為 10 Hz，啟用吸附，點彩色按鍵記住位置。
+
+| 功能 | 操作 |
+| --- | --- |
+| V19 雙軌控制 | 拖動波形或轉盤。← → 各走一個取樣點。數字 1–8 設定或叫回定位點，Shift 搭配數字清除。選「循環」或「按住」後按 0.5–8 秒。滑行開啟時，放開會跳回原本應到達的位置。 |
+| V20 比較 | 兩軌可分開播放，或依起點、當前位置、局部峰值對齊。連動後 A 帶動 B，直接調整 B 的時間會解除連動。交叉淡化只改變監聽。 |
+| V21 混音台 | 逐通道或依頭皮分區靜音、獨聽和調整增益。左右聲像、250 ms 電平與峰值用於監聽。雙聲道 CSV 依啟用通道數正規化。 |
+| V25 鋼琴卷軸 | 依頻帶與頭皮區域篩選，點一個音符回到爆發峰值。MIDI 將頻率升高六個八度，音量對應均方根振幅。CSV 保留原始頻率與記錄時間。 |
+| V27 監測圖 | 切換向量示波器、相位示波器與相關係數、頻帶相位差、五頻帶振幅、環形頻譜、頻譜峰值與平均、瀑布圖、餘暉和頻譜重心。只在相同取樣率且有重疊資料時顯示成對統計。 |
+| V28 介面 | 儀表板、編輯室、演出共用時間窗。Esc 返回上一層。場景會記錄通道、速率、循環、定位、混音和選圖。每次可保留 12 個，重新整理前請匯出 JSON。 |
+
+聲化需手動開啟。峰格是振盪峰值的估計，無法取代事件標註。對齊峰值本身會改變觀察到的相位關係。場景含通道名稱和相對時間，分享前請檢查內容。
+
+第二份記錄、逐通道等化、成分混音、效果鏈、時頻編輯與 XY 參數控制僅供完整版使用。
+
 ## V18 動態檢視
 
 1. 在全段鳥瞰點選時間、拖曳選窗或用滾輪放大。五列依序標示頻段，明暗代表各通道平均相對功率。原始記錄每格取中央 2 秒，最多 200 格。圖上列出實際間隔，長檔可能略過短暫變化。
@@ -55,6 +74,25 @@ node --test tests/*.test.js
 [GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 8 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
 
 ## English guide
+
+### V28 public Studio
+
+[Open Studio](https://chishengchen.github.io/neuroatlas-lite/?lang=en#studio) · [Performance](https://chishengchen.github.io/neuroatlas-lite/?lang=en#performance) · [繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#studio)
+
+Start with the synthetic example. Select O1 on A and O2 on B. Choose **Zero offset**, press **Play** on A and open **Scopes → Show all nine** to compare phase. Return to **Decks**, select 10 Hz, enable Peaks and Snap, then press a colored cue pad.
+
+| Version | How to use it |
+| --- | --- |
+| V19 Transport | Drag a waveform or turn a jog wheel. Left and right step one sample. Keys 1–8 set or recall cues. Shift with a number clears one. Select Loop or Roll for 0.5–8 s. Slip returns to the advancing clock on release. |
+| V20 Comparison | Play independently or align by start, current time or local peaks. A drives B when linked. Moving the B playhead directly unlinks it. Crossfading changes monitoring only. |
+| V21 Mixer | Solo, mute or adjust gain by sensor or scalp group. Pan and 250 ms levels with peak markers help monitor the stereo mix. Stereo CSV is normalized by the number of active channels. |
+| V25 Piano roll | Filter by band or region. Click a note to jump to its burst peak. MIDI raises frequency by six octaves and encodes RMS as velocity. Notes CSV preserves measured Hz and recording time. |
+| V27 Scopes | Choose a vectorscope, goniometer with correlation, band phase difference, band levels, radial spectrum, peak hold and mean spectrum, waterfall, persistence or centroid trail. Paired statistics require overlapping samples at equal rates. |
+| V28 Layouts | Dashboard, Studio and Performance share a window. Escape steps back. Save up to 12 scenes with channels, speed, loops, cues, mix and scope choices. Export JSON before reloading. |
+
+Sound is opt-in. The peak grid estimates oscillatory maxima. Keep event annotations separate. Aligning to peaks changes the observed phase relationship. Scenes include channel labels and relative times. Review exports before sharing.
+
+Second recordings, channel EQ, IC mixing, automation, spectral editing and XY parameter maps are exclusive to the full edition.
 
 ### V18 motion tools
 

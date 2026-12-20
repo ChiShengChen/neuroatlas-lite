@@ -8,6 +8,8 @@ NeuroAtlas Lite 在瀏覽器記憶體內處理你選取的檔案。檢視器不�
 
 切換語言只會變更介面文字與網址中的語言參數。網站不會把個人資料、檔名、通道或標註加入網址。離線檔不需網路就能切換語言。
 
+自行匯出的場景 JSON 含通道名稱、定位時間和設定。音符、MIDI 與雙聲道 CSV 也可能反映記錄內容。關閉頁面不會刪除已下載的檔案。
+
 ## Privacy
 
 NeuroAtlas Lite processes the selected recording in browser memory. The viewer does not upload the file, its name, channels, annotations or results. It does not save recordings in site storage. It uses no third-party fonts, analytics, ads or remote models. Language switching changes the interface and the website’s language parameter. A shared link contains no recording data.
@@ -15,3 +17,5 @@ NeuroAtlas Lite processes the selected recording in browser memory. The viewer d
 When you open the website or download a copy, the host may receive connection details such as your IP address. For offline work, save the standalone file and open it locally after disconnecting. Use only authorized, de-identified data and follow your institution’s policies.
 
 Reloading restores the demo. Exports, screenshots and backups remain wherever you saved them. Check names, waveforms, annotations and cloud sync settings before sharing.
+
+Scene JSON contains channel labels, cue positions and settings. Notes, MIDI and stereo CSV files may reflect recording content. Closing the viewer leaves downloaded files in place.
