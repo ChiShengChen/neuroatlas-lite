@@ -2,6 +2,16 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+## V56 · 多模態對照 / Multimodal comparison
+
+[開啟多模態對照](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi) · [使用指南與公開資料驗證](V56.md)
+
+把 EEG、肌電、眼動、字幕、圖片和音樂放在同一時間軸。可調整偏移與漂移、同步播放、拖曳選段，匯出頻帶功率、RMS、標記和刺激前後的變化。按「多模態」可直接試播合成範例。
+
+[Open Multimodal](https://chishengchen.github.io/neuroatlas-lite/?lang=en#multi) · [Guide and public-data checks](V56.md#english)
+
+Review EEG, EMG, EOG, subtitles, images and music on one timeline. Adjust offset and drift, play or select intervals, and export band power, RMS, cue times and pre/post changes. Open **Multimodal** to try the synthetic example.
+
 ## V55 · 實驗結果 / Results
 
 [清理與保真度](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#evidence) · [Open study figures](https://chishengchen.github.io/neuroatlas-lite/?lang=en#evidence) · [中英文指南 / Guide](V55.md) · [重播與來源 / Public research replay](research/README.md)

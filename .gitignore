@@ -44,3 +44,9 @@
 !/research/evidence.json
 !/research/Sources.csv
 !/research/README.md
+
+!/docs/multimodal.js
+!/tests/multimodal.test.js
+!/V56.md
+!/research/Multimodal-Sources.csv
+!/research/replay_multimodal.py

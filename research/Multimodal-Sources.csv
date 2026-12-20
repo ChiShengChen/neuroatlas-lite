@@ -1,0 +1,2 @@
+dataset,version,doi,source_url,downloaded_utc,bytes,sha256,checksum_source,verification,scope
+Sleep-EDF Expanded,1.0.0,10.13026/C2X676,https://physionet.org/files/sleep-edfx/1.0.0/sleep-telemetry/ST7011J0-PSG.edf,2026-12-20T08:38:11Z,29439536,6f14ca2c42184c5114e2d220d91c4f0d7bc627fb53f6760c4c9997272cf4319b,https://physionet.org/files/sleep-edfx/1.0.0/SHA256SUMS.txt,matched,Two EEG channels plus chin EMG and horizontal EOG at 100 Hz. Local verification only. No signal samples included.

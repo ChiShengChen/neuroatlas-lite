@@ -5,7 +5,7 @@ function createDesk(host,extension,editExtension){
     fmt=(v,d=2)=>Number.isFinite(v)?(+v.toFixed(d)).toString():'—',
     pal=['#57e5c9','#93b2ff','#fab975','#fa829e','#bca5ff','#ace079','#7adbf8','#fe9cd5'],
     txt='#b9ccdb',teal=pal[0],bg='#0c151f';
-  let dj,sessions;let st={},sec=0,scan,studio,from=0,to=1,group='',present=false,prevGroup='',tick=0,frame=0,rendered,chunk;
+  let dj,sessions,multi;let st={},sec=0,scan,studio,from=0,to=1,group='',present=false,prevGroup='',tick=0,frame=0,rendered,chunk;
   const cards=[],labels=[],groups=[],overlays=[];
   function el(tag,parent,cls=''){
     const n=document.createElement(tag);if(cls)n.className=cls;if(parent)parent.append(n);return n;
@@ -62,7 +62,7 @@ function createDesk(host,extension,editExtension){
   const root=el('section',null,'v18');root.id='desk';root.dataset.verbatim='';
   $('overview').before(root);
   const strip=el('div',root,'vstrip'),head=el('div',strip,'vbar'),badge=el('strong',head,'vbadge');
-  badge.textContent='V55';label(el('b',head),'全段鳥瞰','Recording overview');
+  badge.textContent='V56';label(el('b',head),'全段鳥瞰','Recording overview');
   const extent=el('span',head,'vmeta'),tools=el('div',head,'vtools');
   const sky=el('canvas',strip,'vsky'),foot=el('div',strip,'vbar'),
     play=button(foot,'▶','▶',toggle),readout=el('output',foot),seek=el('input',foot,'vseek');
@@ -275,7 +275,7 @@ function createDesk(host,extension,editExtension){
     fly.title.title=T('全域場強 · 各通道瞬時電位的標準差','GFP · Global Field Power, instantaneous standard deviation across channels');
     play.setAttribute('aria-label',T('播放或暫停','Play or pause'));seek.setAttribute('aria-label',T('同步時間','Linked time'));
     sky.setAttribute('aria-label',T('全段鳥瞰','Recording overview'));sky.title=hint.textContent;
-    studio?.translate();render();dj?.translate();sessions?.translate()
+    studio?.translate();render();dj?.translate();sessions?.translate();multi?.translate()
   }
   function update(){
     const next=host.state(),diff=st.file!==next.file,moved=diff||st.start!==next.start||st.span!==next.span;
@@ -284,7 +284,7 @@ function createDesk(host,extension,editExtension){
     if(diff)scanAll(st.file);
     if(st.tab==='all'&&rendered!=='all'&&studio)show('*');
     if(st.tab!=='all'&&rendered==='all'&&group==='*')show('*');
-    rendered=st.tab;studio?.update(st);render();dj?.update(st);sessions?.update()
+    rendered=st.tab;studio?.update(st);render();dj?.update(st);sessions?.update();multi?.update(st)
   }
   if(extension)studio=extension({root,sub,nav,grid,extras,tools,foot,add,cards,groups,category,show,el,label,button,select,
     ctx,draw,render,empty,latest,topo,text,line,dot,ramp,marker,timeBind,at,point,stop,selectTime,T,fmt,lim,pal,txt,teal,bg,bands,host,
@@ -292,7 +292,12 @@ function createDesk(host,extension,editExtension){
   else nav.hidden=true;
   dj=createDeckUI({root,el,ctx,text,line,dot,ramp,teal,pal,txt,bg,T,fmt,lim,at,host,point,now:()=>sec,stop,render,quiet:()=>studio?.quiet(),state:()=>st},editExtension);
   sessions=createSessions({root,host,T,show,stop,dj});
-  root.addEventListener('click',e=>{if(e.target.closest('[data-entry]'))sessions.close()},true);
+  multi=createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,quiet:()=>studio?.quiet()});
+  root.addEventListener('click',e=>{
+    if(e.target.closest('[data-entry]'))sessions.close();
+    if(e.target.closest('[data-entry],[data-action="lab"],.djgroup button'))multi.close();
+    if(!e.target.closest('#multi'))multi.pause()
+  },true);
   sub.hidden=true;translate();
   document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();studio?.quiet()}});
   document.addEventListener('atlaslanguagechange',translate);
