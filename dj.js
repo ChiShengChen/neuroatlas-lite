@@ -58,7 +58,7 @@ function createDeckUI(api){
   const labelOf={frontal:['額區','Frontal'],central:['中央','Central'],temporal:['顳區','Temporal'],parietal:['頂區','Parietal'],occipital:['枕區','Occipital'],other:['其他','Other']};
   const groupName=r=>T(...(labelOf[r]||labelOf.other));
   const bar=elx(null,'djbar djrow');root.prepend(bar);
-  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V75'),transport=row(bar,'djtransport');
+  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V81'),transport=row(bar,'djtransport');
   for(const [key,z,e] of [['home','儀表板','Dashboard'],['studio','編輯室','Studio'],['perform','演出','Performance']]){
     buttons[key]=button(modes,z,e,()=>switchMode(key));buttons[key].dataset.entry=key
   }
@@ -678,5 +678,12 @@ function createDeckUI(api){
     if(mode!=='home'&&e.target.closest('[data-tab],#allToggle,#open,#filter,#export'))switchMode('home')
   },true);
   body.hidden=transport.hidden=brand.hidden=true;press(buttons.home,true);
-  return {update,translate,switchMode,halt,mode:()=>mode}
+  function readDecks(){
+    if(mode==='home'||!D.A?.x||!D.B?.x)return null;
+    return ids.map(key=>{
+      const {x,fs,start,name,events}=D[key];
+      return {key,x,fs,start,name,events:events||[]}
+    })
+  }
+  return {update,translate,switchMode,halt,readDecks,mode:()=>mode}
 }
