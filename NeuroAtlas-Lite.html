@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e15">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7lcId+Ikr2TYEhNYCbwgmo3dqnRvM9A8H2rb/GYB5Q=' 'sha256-N/xvjhGxilrAq9Svjgnzn/KXUCHJ9btBZuRLOwS2pIA=' 'sha256-iHzLmAr1O9RmJpNI/1PP/GGrVbEKshtoJb6C7qpOOOM=' 'sha256-HzZYGal1k82l59QUekoBENEQHnT4ou0rrByrjUIQOts=' 'sha256-U4BqjufqSx4nkOyjBEJu/g8xLx2SxYrLuJEfO3rdYB4=' 'sha256-uXjhOYRlo3loWfCl91ykJiULGHuY1ROcXQ5KUw6QbxE=' 'sha256-LNZpbVQqRavNRZgGDKLCmFHV9CGtlMDv7qTH5qlOFh8=' 'sha256-QPberroGrWV33WQNOYKOG0/b+QXIuesp4nv6lOFBO+0=' 'sha256-NbpobObwqn+Z5OrgsadZSXiVU8aRlUCCaSyhSa6Rj/k=' 'sha256-Sqb62R7GEP6+qZEdkMMDMeT+0I8E34L936GQul4/EPM=' 'sha256-/POE+i7HZV9UM2+Yk2FLOnymm6XmFije8uMtkdQvhJM=' 'sha256-y6fH0Gc1sg0ZFTV6u54NLoa515Za9dULO3LvMSGactM=' 'sha256-MqD9kPlX0LVVb6Xtf8U+aQmpi16kF+99938juUuvnqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7lcId+Ikr2TYEhNYCbwgmo3dqnRvM9A8H2rb/GYB5Q=' 'sha256-N/xvjhGxilrAq9Svjgnzn/KXUCHJ9btBZuRLOwS2pIA=' 'sha256-iHzLmAr1O9RmJpNI/1PP/GGrVbEKshtoJb6C7qpOOOM=' 'sha256-HzZYGal1k82l59QUekoBENEQHnT4ou0rrByrjUIQOts=' 'sha256-Z3dANFAGEflfZYl/3N6IlsPAAWhCce4dBSuSihQdn+M=' 'sha256-uXjhOYRlo3loWfCl91ykJiULGHuY1ROcXQ5KUw6QbxE=' 'sha256-LNZpbVQqRavNRZgGDKLCmFHV9CGtlMDv7qTH5qlOFh8=' 'sha256-QPberroGrWV33WQNOYKOG0/b+QXIuesp4nv6lOFBO+0=' 'sha256-NbpobObwqn+Z5OrgsadZSXiVU8aRlUCCaSyhSa6Rj/k=' 'sha256-OaMGgqDNUd9U42GfVw/ihNpwEBoq06gUW04y5FrzlJ8=' 'sha256-/POE+i7HZV9UM2+Yk2FLOnymm6XmFije8uMtkdQvhJM=' 'sha256-cFM0Cx8O61m2Ni+ly1KT8NUG7WfP2moWuwKi/NDkc8k=' 'sha256-bNMHUMfY+iL3CjQrEZKV12AkFXGUj3kPeQN2jnIpYp4=' 'sha256-o8PMzVKOKGxloS2aSy/XKKcTDbBT3gBcNPSduiBe4Kk=' 'sha256-MqD9kPlX0LVVb6Xtf8U+aQmpi16kF+99938juUuvnqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="在裝置上開啟 EDF、BDF 或 CSV 腦波資料，旋轉 3D 頻譜、瀏覽多通道波形與五頻段頭皮圖。內建 19 通道合成示範。" data-description="description">
 <meta name="referrer" content="no-referrer">
 <title data-msg="pageTitle">NeuroAtlas Lite · 腦波圖譜</title>
@@ -1738,7 +1738,7 @@ function createDesk(host,extension,editExtension){
   const root=el('section',null,'v18');root.id='desk';root.dataset.verbatim='';
   $('overview').before(root);
   const strip=el('div',root,'vstrip'),head=el('div',strip,'vbar'),badge=el('strong',head,'vbadge');
-  badge.textContent='V45';label(el('b',head),'全段鳥瞰','Recording overview');
+  badge.textContent='V55';label(el('b',head),'全段鳥瞰','Recording overview');
   const extent=el('span',head,'vmeta'),tools=el('div',head,'vtools');
   const sky=el('canvas',strip,'vsky'),foot=el('div',strip,'vbar'),
     play=button(foot,'▶','▶',toggle),readout=el('output',foot),seek=el('input',foot,'vseek');
@@ -2947,7 +2947,7 @@ function createDeckUI(api){
   const labelOf={frontal:['額區','Frontal'],central:['中央','Central'],temporal:['顳區','Temporal'],parietal:['頂區','Parietal'],occipital:['枕區','Occipital'],other:['其他','Other']};
   const groupName=r=>T(...(labelOf[r]||labelOf.other));
   const bar=elx(null,'djbar djrow');root.prepend(bar);
-  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V45'),transport=row(bar,'djtransport');
+  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V55'),transport=row(bar,'djtransport');
   for(const [key,z,e] of [['home','儀表板','Dashboard'],['studio','編輯室','Studio'],['perform','演出','Performance']]){
     buttons[key]=button(modes,z,e,()=>switchMode(key));buttons[key].dataset.entry=key
   }
@@ -3724,6 +3724,170 @@ function createCohort(R,S){
 }
 if(typeof module!=='undefined')module.exports=createCohort;
 </script>
+<script>/* On a fixed preview, bound the pooled 8–30 Hz filtered energy of the removed signal.
+ * Select the last feasible score cutoff, then the largest fractional next step.
+ * No reference EEG or event labels enter the calculation. */
+'use strict';
+function createBudget(S,F){
+  const sumsq=rows=>{let e=0;for(const row of rows)for(const v of row)e+=v*v;return e};
+  const dot=(a,b)=>{let x=0;for(let i=0;i<a.length;i++)x+=a[i]*b[i];return x};
+  function choose(scores,gram,limit,uniform=false){
+    if(!(Number.isFinite(limit)&&limit>=0&&limit<=1&&scores.length===gram.length&&scores.every(s=>Number.isFinite(s)&&s>=0&&s<=1)&&gram.every(r=>r.length===scores.length&&r.every(Number.isFinite))))throw Error('budget');
+    const n=scores.length,order=scores.map((_,i)=>i).sort((i,j)=>scores[j]-scores[i]||i-j);
+    const levels=uniform?[1]:[...new Set(order.map(i=>scores[i]))];
+    const energy=w=>Math.max(0,w.reduce((s,x,i)=>s+x*dot(gram[i],w),0));
+    let w=scores.map(()=>0),j=-1;
+    for(let k=0;k<levels.length;k++){
+      const v=scores.map(s=>+(uniform||s>=levels[k]));
+      if(energy(v)<=limit){j=k;w=v}
+    }
+    let fraction=1;
+    if(j+1<levels.length){
+      const next=scores.map(s=>+(uniform||s===levels[j+1]));
+      const blend=x=>w.map((v,i)=>v+x*next[i]);
+      let lo=0,hi=1;
+      for(let k=0;k<50;k++){const m=(lo+hi)/2;if(energy(blend(m))<=limit)lo=m;else hi=m}
+      w=blend(lo);fraction=lo
+    }
+    return {w,energy:energy(w),cutoff:!n||uniform?null:levels[Math.min(j+1,levels.length-1)],fraction,limit}
+  }
+  function model(rows,fs,fit,labels){
+    if(!(fs>60&&rows.length&&rows[0].length>=2*fs&&labels.length===fit.components.length))throw Error('samples');
+    const eligible=labels.map((v,i)=>v?.flag&&v.score>=.8&&fit.components[i].converged&&!fit.highLeverage?i:-1).filter(i=>i>=0);
+    const scores=eligible.map(i=>labels[i].score);
+    const filter=x=>S.filterRows(x,fs,{hp:8,lp:30});
+    const power=sumsq(filter(rows.map(r=>Float64Array.from(r))));
+    if(!(power>1e-14&&Number.isFinite(power)))throw Error('power');
+    const ics=eligible.map(i=>fit.components[i]);
+    const y=ics.map(ic=>filter([F.project(rows,ic,fit.centers)])[0]);
+    const gram=ics.map((a,i)=>ics.map((b,j)=>dot(a.map,b.map)*dot(y[i],y[j])/power));
+    const expand=w=>{const v=Array(labels.length).fill(0);eligible.forEach((i,j)=>v[i]=w[j]);return v};
+    function adapt(limit=.01,uniform=false){
+      const res=choose(scores,gram,limit,uniform);return {...res,weights:expand(res.w)}
+    }
+    function fixed(t=.8,eye=false){
+      const w=eligible.map((i,j)=>+(scores[j]>=t&&(!eye||labels[i].top==='Eye')));
+      return {weights:expand(w),energy:Math.max(0,w.reduce((s,x,i)=>s+x*dot(gram[i],w),0))}
+    }
+    return {eligible,gram,scores,adapt,fixed,power}
+  }
+  function methods(m){
+    return {keep:m.fixed(2),all:m.fixed(),eye:m.fixed(.8,true),strict:m.fixed(.95),adaptive:m.adapt(),uniform:m.adapt(.01,true),tight:m.adapt(.001),loose:m.adapt(.05)}
+  }
+  return {choose,model,methods}
+}
+if(typeof module!=='undefined')module.exports=createBudget;
+
+</script>
+<script>/* Aggregate research results only. No input signal leaves this page. */
+'use strict';
+function installBenchmarks(api){
+ const {page,T,title,note,row,box,el,btn,select,table,stats,fmt,graph,json,csv,methods,render}=api;
+ const d={"pipelines":{"Atlas / MNE":{"match":0.983786,"clean":0.999934,"psd":0.050167,"chosen":12,"pre":0.0,"low":0.935103},"Atlas / EEGLAB":{"match":0.973869,"clean":0.999217,"psd":0.141979,"chosen":12,"pre":0.0,"low":0.926816},"MNE / EEGLAB":{"match":0.981766,"clean":0.999172,"psd":0.175985,"chosen":12,"pre":0.0,"low":0.909996}},"bci":{"keep":{"ba":0.568527,"delta":0.0,"ci":[0.0,0.0],"ci_ba":[0.520312,0.627902],"over":0,"median":0.0,"preview":0.0},"all":{"ba":0.568527,"delta":-0.0,"ci":[-0.050223,0.026563],"ci_ba":[0.513164,0.612054],"over":34,"median":0.240494,"preview":0.268856},"eye":{"ba":0.570089,"delta":0.001562,"ci":[-0.039291,0.033041],"ci_ba":[0.520084,0.620089],"over":33,"median":0.192205,"preview":0.235084},"strict":{"ba":0.572321,"delta":0.003795,"ci":[-0.041295,0.029916],"ci_ba":[0.514955,0.620312],"over":29,"median":0.163504,"preview":0.194961},"adaptive":{"ba":0.578795,"delta":0.010268,"ci":[-0.020089,0.022327],"ci_ba":[0.522991,0.627919],"over":10,"median":0.008664,"preview":0.0085},"uniform":{"ba":0.573884,"delta":0.005357,"ci":[-0.020313,0.016071],"ci_ba":[0.520536,0.627232],"over":9,"median":0.008871,"preview":0.0085},"tight":{"ba":0.571875,"delta":0.003348,"ci":[-0.012059,0.010045],"ci_ba":[0.52053,0.626791],"over":0,"median":0.000866,"preview":0.00085},"loose":{"ba":0.584821,"delta":0.016295,"ci":[-0.026116,0.028795],"ci_ba":[0.524325,0.628354],"over":34,"median":0.042654,"preview":0.0425}},"erp":{"keep":{"n":35,"blink":0.0,"blink_ci":[0.0,0.0],"blink_down":0,"before":1.653808,"after":1.653808,"delta":0.0,"ci":[0.0,0.0],"abs":0.0,"large":0,"lat":0.0,"rmse":0.0,"sem":0.861903,"quiet":0.0,"selected":0,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"all":{"n":35,"blink":92.781391,"blink_ci":[91.586105,93.903247],"blink_down":33,"before":1.653808,"after":1.894877,"delta":0.241069,"ci":[0.130719,0.353841],"abs":0.228559,"large":1,"lat":0.976562,"rmse":0.494799,"sem":0.825205,"quiet":0.043616,"selected":33,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"eye":{"n":35,"blink":92.781391,"blink_ci":[91.659015,93.87612],"blink_down":33,"before":1.653808,"after":1.911772,"delta":0.257964,"ci":[0.14378,0.376528],"abs":0.225066,"large":1,"lat":0.976562,"rmse":0.379047,"sem":0.837526,"quiet":0.117729,"selected":33,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"strict":{"n":35,"blink":92.781391,"blink_ci":[91.659015,93.87612],"blink_down":32,"before":1.653808,"after":1.903571,"delta":0.249763,"ci":[0.135668,0.367426],"abs":0.225066,"large":1,"lat":0.976562,"rmse":0.378449,"sem":0.83381,"quiet":0.118012,"selected":32,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"adaptive":{"n":35,"blink":28.395726,"blink_ci":[24.320883,31.825821],"blink_down":33,"before":1.653808,"after":1.726272,"delta":0.072464,"ci":[0.037858,0.108557],"abs":0.060854,"large":0,"lat":0.0,"rmse":0.115851,"sem":0.851453,"quiet":0.03723,"selected":33,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"uniform":{"n":35,"blink":21.99997,"blink_ci":[18.888995,25.671344],"blink_down":33,"before":1.653808,"after":1.713269,"delta":0.059462,"ci":[0.031803,0.088709],"abs":0.048204,"large":0,"lat":0.0,"rmse":0.098921,"sem":0.847781,"quiet":0.014884,"selected":33,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"tight":{"n":35,"blink":8.632639,"blink_ci":[7.712752,10.015093],"blink_down":33,"before":1.653808,"after":1.676723,"delta":0.022915,"ci":[0.011972,0.034329],"abs":0.019244,"large":0,"lat":0.0,"rmse":0.036635,"sem":0.858123,"quiet":0.011773,"selected":33,"flagged":33,"converged":33,"leverage":2,"blinks":4855},"loose":{"n":35,"blink":64.08146,"blink_ci":[55.943482,72.785218],"blink_down":33,"before":1.653808,"after":1.813237,"delta":0.159429,"ci":[0.081417,0.240517],"abs":0.124717,"large":0,"lat":0.976562,"rmse":0.259051,"sem":0.844486,"quiet":0.081877,"selected":33,"flagged":33,"converged":33,"leverage":2,"blinks":4855}},"methods":{"keep":{"n":54,"gain":0.0,"rmse":3.307478,"r":0.907078,"psd":0.224527,"alpha":1e-05,"distortion":0.0,"attenuation":0.0},"all":{"n":54,"gain":5.07505,"rmse":1.880147,"r":0.963699,"psd":0.302006,"alpha":0.105697,"distortion":4.948678,"attenuation":11.142679},"eye":{"n":54,"gain":5.124942,"rmse":1.869307,"r":0.964003,"psd":0.294395,"alpha":0.103532,"distortion":4.892087,"attenuation":11.148302},"strict":{"n":54,"gain":5.101398,"rmse":1.843588,"r":0.967696,"psd":0.290166,"alpha":0.092651,"distortion":4.073469,"attenuation":10.336851},"adaptive":{"n":54,"gain":4.971705,"rmse":1.878881,"r":0.965454,"psd":0.247654,"alpha":0.067022,"distortion":1.995238,"attenuation":7.754535},"uniform":{"n":54,"gain":5.12481,"rmse":1.849183,"r":0.965932,"psd":0.249736,"alpha":0.073043,"distortion":2.061997,"attenuation":8.067167},"tight":{"n":54,"gain":1.997016,"rmse":2.642558,"r":0.934086,"psd":0.22406,"alpha":0.024327,"distortion":0.210916,"attenuation":2.125664},"loose":{"n":54,"gain":5.20969,"rmse":1.828385,"r":0.968175,"psd":0.292687,"alpha":0.094642,"distortion":4.110096,"attenuation":10.740579},"ssp":{"n":54,"gain":-4.476695,"rmse":5.73351,"r":0.697336,"psd":1.847195,"alpha":3.417275},"asr20":{"n":54,"gain":2.009834,"rmse":2.684699,"r":0.931629,"psd":0.221813,"alpha":0.051363},"asr5":{"n":54,"gain":0.551732,"rmse":3.165729,"r":0.898165,"psd":0.575335,"alpha":0.574674},"eog":{"n":54,"gain":1.616735,"rmse":2.742273,"r":0.93242,"psd":0.153852,"alpha":8e-06}},"frontier":["adaptive","uniform","loose","asr20","eog"],"frozenFrontier":["keep","eye","strict","adaptive","uniform","tight","loose"],"discordant":[33,48],"series":{"ms":[-200.195,-188.477,-176.758,-165.039,-153.32,-141.602,-129.883,-118.164,-106.445,-94.727,-83.008,-71.289,-59.57,-47.852,-36.133,-24.414,-12.695,-0.977,10.742,22.461,34.18,45.898,57.617,69.336,81.055,92.773,104.492,116.211,127.93,139.648,151.367,163.086,174.805,186.523,198.242,209.961,221.68,233.398,245.117,256.836,268.555,280.273,291.992,303.711,315.43,327.148,338.867,350.586,362.305,374.023,385.742,397.461,409.18,420.898,432.617,444.336,456.055,467.773,479.492,491.211,502.93,514.648,526.367,538.086,549.805,561.523,573.242,584.961,596.68,608.398,620.117,631.836,643.555,655.273,666.992,678.711,690.43,702.148,713.867,725.586,737.305,749.023,760.742,772.461,784.18,795.898],"keep":[0.047,0.036,0.048,0.066,0.198,0.457,0.434,0.142,0.006,0.137,0.165,-0.109,-0.288,-0.339,-0.295,-0.175,-0.287,-0.407,-0.256,-0.191,-0.467,-0.823,-0.921,-0.957,-1.177,-1.158,-0.894,-0.938,-1.175,-1.306,-1.361,-1.578,-1.805,-1.652,-1.296,-1.134,-1.001,-1.06,-1.33,-1.494,-1.476,-1.32,-1.107,-0.653,0.082,0.771,1.29,1.624,1.888,2.145,2.383,2.654,2.826,2.632,2.276,2.042,1.854,1.682,1.609,1.759,1.922,1.749,1.292,1.074,1.29,1.512,1.575,1.61,1.588,1.398,1.089,0.881,0.662,0.534,0.383,-0.028,-0.521,-0.751,-0.728,-0.71,-0.808,-0.972,-1.216,-1.232,-0.927,-0.942],"all":[0.057,0.042,0.037,0.042,0.185,0.467,0.447,0.169,0.054,0.182,0.219,-0.058,-0.268,-0.327,-0.305,-0.256,-0.393,-0.498,-0.366,-0.304,-0.581,-0.945,-1.041,-1.099,-1.318,-1.259,-0.99,-1.058,-1.297,-1.445,-1.521,-1.712,-1.922,-1.799,-1.484,-1.361,-1.307,-1.446,-1.75,-1.913,-1.898,-1.751,-1.536,-1.037,-0.23,0.524,1.117,1.548,1.936,2.303,2.612,2.969,3.222,3.08,2.818,2.669,2.472,2.26,2.161,2.282,2.403,2.181,1.667,1.391,1.562,1.716,1.688,1.659,1.581,1.281,0.899,0.688,0.434,0.29,0.157,-0.284,-0.799,-1.01,-1.009,-1.047,-1.147,-1.278,-1.525,-1.569,-1.252,-1.219],"eye":[0.041,0.035,0.042,0.062,0.189,0.447,0.432,0.144,0.012,0.154,0.193,-0.083,-0.28,-0.34,-0.298,-0.185,-0.311,-0.436,-0.286,-0.226,-0.503,-0.86,-0.958,-1.006,-1.237,-1.214,-0.947,-1.003,-1.253,-1.396,-1.447,-1.656,-1.883,-1.752,-1.444,-1.335,-1.261,-1.393,-1.724,-1.913,-1.894,-1.731,-1.5,-0.995,-0.202,0.529,1.113,1.559,1.939,2.291,2.621,2.995,3.251,3.116,2.822,2.64,2.469,2.298,2.215,2.337,2.452,2.211,1.682,1.396,1.563,1.734,1.714,1.671,1.574,1.305,0.946,0.708,0.454,0.308,0.158,-0.265,-0.768,-0.998,-0.989,-0.999,-1.115,-1.293,-1.55,-1.567,-1.245,-1.22],"strict":[0.043,0.028,0.032,0.047,0.171,0.449,0.456,0.166,0.03,0.17,0.211,-0.064,-0.263,-0.328,-0.286,-0.213,-0.368,-0.485,-0.329,-0.262,-0.541,-0.906,-1.001,-1.045,-1.276,-1.245,-0.969,-1.024,-1.275,-1.419,-1.476,-1.679,-1.898,-1.766,-1.455,-1.345,-1.266,-1.389,-1.717,-1.903,-1.884,-1.726,-1.499,-0.991,-0.18,0.562,1.14,1.583,1.967,2.309,2.623,2.995,3.243,3.088,2.805,2.635,2.444,2.255,2.177,2.296,2.415,2.197,1.671,1.384,1.555,1.72,1.689,1.643,1.553,1.278,0.91,0.679,0.428,0.294,0.157,-0.28,-0.79,-1.016,-1.012,-1.019,-1.121,-1.293,-1.548,-1.562,-1.234,-1.221],"adaptive":[0.05,0.038,0.047,0.066,0.198,0.455,0.433,0.144,0.009,0.141,0.174,-0.102,-0.29,-0.343,-0.298,-0.181,-0.294,-0.413,-0.261,-0.198,-0.474,-0.832,-0.93,-0.97,-1.193,-1.17,-0.906,-0.954,-1.193,-1.325,-1.383,-1.603,-1.831,-1.683,-1.341,-1.194,-1.078,-1.16,-1.45,-1.619,-1.597,-1.441,-1.224,-0.753,0.001,0.704,1.243,1.612,1.908,2.191,2.457,2.757,2.952,2.774,2.434,2.209,2.019,1.845,1.769,1.913,2.063,1.873,1.401,1.168,1.369,1.574,1.614,1.626,1.583,1.373,1.051,0.833,0.606,0.471,0.321,-0.092,-0.586,-0.815,-0.797,-0.788,-0.891,-1.06,-1.31,-1.33,-1.021,-1.024],"uniform":[0.052,0.039,0.045,0.059,0.196,0.46,0.435,0.148,0.018,0.148,0.178,-0.097,-0.285,-0.339,-0.3,-0.193,-0.309,-0.425,-0.279,-0.214,-0.489,-0.848,-0.946,-0.987,-1.206,-1.178,-0.913,-0.963,-1.201,-1.336,-1.396,-1.609,-1.833,-1.687,-1.34,-1.187,-1.075,-1.155,-1.435,-1.599,-1.581,-1.428,-1.216,-0.751,0.003,0.709,1.247,1.606,1.9,2.186,2.443,2.735,2.927,2.746,2.411,2.194,2.004,1.823,1.744,1.887,2.04,1.854,1.385,1.154,1.358,1.561,1.602,1.621,1.585,1.37,1.046,0.838,0.613,0.48,0.332,-0.084,-0.582,-0.806,-0.79,-0.786,-0.886,-1.044,-1.29,-1.315,-1.01,-1.013],"tight":[0.048,0.037,0.048,0.066,0.198,0.456,0.433,0.143,0.007,0.138,0.167,-0.107,-0.289,-0.34,-0.296,-0.177,-0.289,-0.409,-0.257,-0.193,-0.469,-0.826,-0.924,-0.961,-1.182,-1.162,-0.898,-0.943,-1.18,-1.312,-1.367,-1.586,-1.813,-1.661,-1.311,-1.153,-1.026,-1.091,-1.368,-1.534,-1.514,-1.358,-1.144,-0.685,0.056,0.75,1.275,1.62,1.894,2.159,2.407,2.687,2.866,2.677,2.326,2.094,1.906,1.734,1.659,1.807,1.967,1.788,1.326,1.104,1.315,1.531,1.587,1.615,1.587,1.39,1.077,0.866,0.644,0.514,0.363,-0.048,-0.542,-0.771,-0.75,-0.735,-0.834,-1.0,-1.246,-1.263,-0.957,-0.968],"loose":[0.053,0.04,0.048,0.067,0.197,0.452,0.434,0.147,0.011,0.146,0.184,-0.094,-0.293,-0.35,-0.303,-0.185,-0.302,-0.42,-0.268,-0.206,-0.484,-0.841,-0.94,-0.984,-1.21,-1.185,-0.919,-0.972,-1.212,-1.349,-1.409,-1.63,-1.857,-1.716,-1.394,-1.265,-1.169,-1.278,-1.59,-1.764,-1.738,-1.582,-1.36,-0.869,-0.093,0.625,1.188,1.596,1.932,2.247,2.545,2.879,3.102,2.944,2.623,2.41,2.22,2.042,1.963,2.097,2.232,2.023,1.533,1.28,1.461,1.647,1.658,1.643,1.576,1.342,1.004,0.776,0.536,0.395,0.245,-0.17,-0.667,-0.896,-0.883,-0.883,-0.992,-1.167,-1.427,-1.453,-1.14,-1.129]},"grid":{"ocular-0.5":{"keep":[0.0,0.081491,18],"all":[1.09259,0.22738,18],"eye":[1.296197,0.205865,18],"strict":[1.468099,0.175039,18],"adaptive":[2.025692,0.178331,18],"uniform":[2.207224,0.17636,18],"tight":[1.489157,0.105973,18],"loose":[1.09259,0.22738,18],"ssp":[-11.39509,2.120985,18],"asr20":[-2.411231,0.185773,18],"asr5":[-5.572512,0.50978,18],"eog":[1.548907,0.053417,18]},"ocular-1":{"keep":[0.0,0.20901,18],"all":[5.033453,0.277878,18],"eye":[5.183128,0.255043,18],"strict":[5.033453,0.277878,18],"adaptive":[4.835652,0.238393,18],"uniform":[5.043227,0.236976,18],"tight":[2.080707,0.210975,18],"loose":[5.045118,0.277383,18],"ssp":[-5.244278,1.881496,18],"asr20":[1.54816,0.237989,18],"asr5":[0.739483,0.515244,18],"eog":[1.597288,0.144058,18]},"ocular-2":{"keep":[0.0,0.467274,18],"all":[8.656544,0.403443,18],"eye":[8.786305,0.382085,18],"strict":[7.738904,0.399827,18],"adaptive":[4.925508,0.388324,18],"uniform":[5.934015,0.388064,18],"tight":[1.607566,0.442657,18],"loose":[8.172389,0.394153,18],"ssp":[1.946214,1.364727,18],"asr20":[6.77525,0.299501,18],"asr5":[5.881386,0.676012,18],"eog":[1.609544,0.345615,18]},"burst-0.5":{"keep":[0.0,1.455834,18],"all":[13.669492,0.407047,18],"eye":[0.0,1.455834,18],"strict":[8.125805,0.804192,18],"adaptive":[3.381736,1.014163,18],"uniform":[3.381736,1.014163,18],"tight":[0.912777,1.315497,18],"loose":[8.909518,0.588673,18],"ssp":[5.384093,1.31715,18],"asr20":[11.590216,0.238457,18],"asr5":[7.118543,0.488307,18]},"burst-1":{"keep":[0.0,2.858146,18],"all":[18.10807,0.591798,18],"eye":[-0.028802,2.880224,18],"strict":[15.274206,0.965988,18],"adaptive":[1.844213,2.406984,18],"uniform":[1.826554,2.413795,18],"tight":[0.531425,2.719275,18],"loose":[5.170863,1.802994,18],"ssp":[14.769713,0.938004,18],"asr20":[16.005656,0.305471,18],"asr5":[12.25429,0.592283,18]},"burst-2":{"keep":[0.0,4.86575,18],"all":[26.109962,0.2983,18],"eye":[-0.004729,4.877631,18],"strict":[18.749584,1.639335,18],"adaptive":[1.334286,4.398758,18],"uniform":[1.332583,4.400558,18],"tight":[0.399132,4.722807,18],"loose":[3.359028,3.747988,18],"ssp":[21.190947,0.946229,18],"asr20":[20.04855,0.448682,18],"asr5":[16.358929,0.809254,18]},"step-0.5":{"keep":[0.0,0.051538,18],"all":[-1.952723,0.109713,18],"eye":[-1.519746,0.086209,18],"strict":[-1.117036,0.088282,18],"adaptive":[-1.52734,0.096027,18],"uniform":[-1.52734,0.096027,18],"tight":[-0.460314,0.066579,18],"loose":[-1.952723,0.109713,18],"ssp":[-19.528501,2.20954,18],"asr20":[-7.583412,0.172934,18],"asr5":[-14.512796,0.66587,18]},"step-1":{"keep":[0.0,0.122827,18],"all":[-0.902292,0.175507,18],"eye":[-0.70744,0.15311,18],"strict":[-0.194852,0.145224,18],"adaptive":[-0.52317,0.160343,18],"uniform":[-0.52317,0.160343,18],"tight":[-0.080753,0.134131,18],"loose":[-0.902292,0.175507,18],"ssp":[-13.678869,2.229925,18],"asr20":[-0.279608,0.145065,18],"asr5":[-6.358359,0.441442,18]},"step-2":{"keep":[0.0,0.274456,18],"all":[-0.366947,0.321596,18],"eye":[-0.30185,0.300411,18],"strict":[-0.065097,0.295641,18],"adaptive":[-0.178975,0.307193,18],"uniform":[-0.178975,0.307193,18],"tight":[-0.021032,0.282987,18],"loose":[-0.366947,0.321596,18],"ssp":[-6.616915,1.95431,18],"asr20":[4.984008,0.157996,18],"asr5":[-1.647413,0.540201,18]}},"example":{"pair":47,"scores":[0.8216612968123276,0.9975245678208364,0.8094855387130868],"gram":[[0.10440651711149691,0.0022539222079771236,-0.00046431758815299685],[0.0022539222079771236,0.034367938269072126,-0.009694195291523659],[-0.00046431758815299685,-0.009694195291523659,0.01081130523118388]]}},B=createBudget();
+ let view='trade',method='adaptive',cap=.01,kind='burst',basis='known';
+ const keys=Object.keys(d.methods),ordered=Object.keys(d.erp);
+ const pretty=k=>({keep:T('保留','Keep'),all:T('全部 ≥ .80','All ≥ .80'),eye:T('眼動 ≥ .80','Eye ≥ .80'),strict:T('全部 ≥ .95','All ≥ .95'),adaptive:T('排序 1%','Ordered 1%'),uniform:T('等比 1%','Uniform 1%'),tight:T('排序 0.1%','Ordered 0.1%'),loose:T('排序 5%','Ordered 5%'),ssp:'SSP',asr20:'ASR 20',asr5:'ASR 5',eog:T('眼動回歸','EOG regression')})[k];
+ const num=(v,n=2)=>fmt(v,n),interval=(v,s=1)=>'['+v.map(q=>num(s*q)).join(', ')+']';
+ const choose=(where,label,items,value,change)=>select(where,label,items,value,v=>{change(v);render()});
+ const chooser=bar=>choose(bar,T('清理策略','Policy'),ordered.map(k=>[k,pretty(k)]),method,v=>method=v);
+ function trade(p){
+   const frozen=basis==='frozen',A=frozen?'distortion':'psd',Y=frozen?'attenuation':'gain';
+   const xx=frozen?T('參考訊號失真 (%)','Reference distortion (%)'):T('頻譜絕對誤差 (dB)','Spectral error (dB)');
+   const yy=frozen?T('偽跡衰減 (dB)','Attenuation (dB)'):T('訊噪比增益 (dB)','SNR gain (dB)');
+   const ids=frozen?ordered:keys,edge=frozen?d.frozenFrontier:d.frontier;
+   const info=k=>d.methods[k],v=(k,j)=>info(k)[j];
+   title(p,T('清理效果與代價','Suppression and fidelity'));
+   note(p,T('54 組配對來自 27 位受試者。整組移除後，訊噪比改善的 '+d.discordant[1]+' 組中，有 '+d.discordant[0]+' 組頻譜誤差反而變大。','54 pairs from 27 people. With full removal, spectral error increased in '+d.discordant[0]+' of '+d.discordant[1]+' pairs whose SNR improved.'));
+   choose(row(p),T('比較方式','Comparison'),[['known',T('最終輸出 vs 參考 EEG','Output vs reference EEG')],['frozen',T('固定投影後分解訊號與偽跡','Frozen projection on signal and artifact')]],basis,x=>basis=x);
+   const svgNS='http://www.w3.org/2000/svg',svg=document.createElementNS(svgNS,'svg');
+   const add=(tag,attrs,t,parent=svg)=>{const n=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(t!=null)n.textContent=t;parent.append(n);return n};
+   svg.setAttribute('viewBox','0 0 760 320');svg.setAttribute('role','img');svg.setAttribute('aria-label',yy+' / '+xx);p.append(svg);
+   add('rect',{width:760,height:320,fill:'#f7fbfd',rx:10});
+   const word=(x,y,t,c='#263e54',sz=14)=>add('text',{x,y,fill:c,'font-size':sz,'font-family':'sans-serif'},t);
+   const hi=Math.max(...ids.map(k=>v(k,A)))*1.07||1,top=Math.max(...ids.map(k=>v(k,Y)))+.4,lo=Math.min(0,...ids.map(k=>v(k,Y)))-.4;
+   const X=q=>75+658*q/hi,W=q=>256-210*(q-lo)/(top-lo);
+   word(18,24,yy,'#114c55',16);word(330,307,xx,'#114c55',16);word(504,24,'◆ '+T('帕累托前緣','Pareto frontier'),'#077765',15);
+   for(let i=0;i<=4;i++){
+     const y=lo+(top-lo)*i/4,x=hi*i/4;
+     add('path',{d:'M75 '+W(y)+'H734 M'+X(x)+' 46V256',stroke:'#d3e1e8'});
+     word(10,W(y)+5,num(y));word(X(x)-13,281,num(x))
+   }
+   const power=k=>X(v(k,A))+','+W(v(k,Y));
+   add('polyline',{points:[...edge].sort((a,b)=>v(a,A)-v(b,A)).map(power).join(' '),fill:'none',stroke:'#087c69','stroke-width':2});
+   const desc=el(p,'p',T('選取任一點查看數值。往左表示誤差較低，往上表示改善較大。','Select a point for values. Left means less error. Higher means greater suppression or gain.'));
+   for(const k of ids){
+     const hi=edge.includes(k),t=pretty(k)+' · '+xx+' '+num(v(k,A),3)+' · '+yy+' '+num(v(k,Y),3);
+     const n=add('path',{d:hi?'M0 -8L8 0L0 8L-8 0Z':'M-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0',transform:'translate('+power(k)+')',tabindex:0,'aria-label':t,fill:hi?'#008875':'#db642e',stroke:'#fff','stroke-width':1.5});
+     add('title',{},t,n);n.onfocus=n.onpointerenter=n.onclick=()=>desc.textContent=t
+   }
+   btn(row(p),T('下載向量圖','Download SVG'),()=>api.save('frontier.svg',new XMLSerializer().serializeToString(svg),'image/svg+xml'),'frontier-svg');
+   const rows=ids.map(k=>[pretty(k),info(k).n,num(v(k,A),4),num(v(k,Y),4),edge.includes(k)?'◆':'']);
+   table(p,[T('策略','Policy'),'n',xx,yy,T('前緣','Frontier')],rows);
+   note(p,frozen?T('權重只由混合訊號決定。將同一投影套用於參考與干擾，截距歸入殘餘干擾。','Weights use the mixture alone. Apply the frozen map separately to reference and interference, assigning the intercept to residual interference.'):T('各點是策略平均值，前緣會隨指標而變。眼動回歸使用額外的眼動訊號。','Points are policy means. Frontier membership depends on the outcomes. Regression has access to additional EOG signals.'))
+ }
+ function budget(p){
+   const m=d.example;
+   title(p,T('選擇移除上限','Set a removal limit'));
+   note(p,T('公開配對 #'+m.pair+' 的候選成分。調整 8–30 Hz 能量上限，查看最後一組成分能移除多少。','Candidate components from reference pair #'+m.pair+'. Adjust the 8–30 Hz energy limit to see how much of the final group can be removed.'));
+   const a=row(p),lab=el(a,'label',T('能量上限 (%)','Limit (%)')),slider=el(lab,'input');
+   slider.type='range';slider.min=0;slider.max=10;slider.step=.1;slider.value=cap*100;
+   const out=box(p,'');
+   function draw(){
+     out.replaceChildren();cap=+slider.value/100;
+     const u=B.choose(m.scores,m.gram,cap),w=B.choose(m.scores,m.gram,cap,true);
+     stats(out,[[T('上限','Limit'),num(cap*100,1)+'%'],[T('移除能量比','Energy ratio'),num(100*u.energy,3)+'%'],[T('預覽餘弦下界','Cosine bound'),num(Math.sqrt(1-cap),5)]]);
+     table(out,[T('候選','Candidate'),T('機率','Score'),T('排序權重','Ordered'),T('等比權重','Uniform')],m.scores.map((q,i)=>[i+1,num(q,4),num(u.w[i],4),num(w.w[i],4)]));
+     btn(row(out),T('下載權重','Download weights'),()=>json('weights',{...m,ordered:u,uniform:w}),'save-weights')
+   }
+   slider.oninput=draw;draw();
+   note(p,T('僅約束預覽窗的全通道合計。無法推論單一通道、其他時段或神經訊號的保留程度。','This bounds pooled change in one preview. Individual sensors, later intervals and neural fidelity have no such guarantee.'));
+   methods(p,T('依分數由高至低納入候選，同分一起處理。以移除波形的葛拉姆矩陣計算能量，包含成分之間的抵銷。','Rank candidate groups by score with ties kept together. The Gram matrix includes cancellation between component waveforms.'))
+ }
+ function erp(p){
+   title(p,T('眨眼與 P3 波形','Blink proxy and P3 waveform'));chooser(row(p));
+   const a=d.erp[method],s=d.series;
+   stats(p,[[T('FP1 降幅中位數','Median FP1 drop'),num(a.blink)+'%'],[T('P3 平均改變','Mean P3 shift'),num(a.delta)+' µV'],[T('峰時絕對改變中位數','Median |latency shift|'),num(a.lat)+' ms']]);
+   graph(p,s.ms,[{name:pretty('keep'),v:s.keep},{name:pretty(method),v:s[method]}],T('Pz 目標減標準 · 35 人','Pz target minus standard · 35 people'),'ms','µV');
+   note(p,T('ERP CORE 共 40 人。此圖排除前 5 位先導樣本。P3 在 300–600 ms 的平均改變，95% 區間為 ','ERP CORE includes 40 people. This plot excludes the five pilot cases. The 95% interval for mean P3 change over 300–600 ms is ')+interval(a.ci)+' µV.');
+   note(p,T('P3 改變的絕對值超過 1 µV 的有 '+a.large+' 人。改變的方向無法判斷哪個波形更接近真值。',a.large+' participants changed by more than 1 µV in absolute value. The direction cannot identify the more faithful waveform.'))
+ }
+ function motor(p){
+   title(p,T('運動想像 · 左右手','Motor imagery · left vs right'));chooser(row(p));const m=d.bci[method];
+   stats(p,[[T('平衡準確率','Balanced accuracy'),num(100*m.ba)+'%'],[T('相對保留的百分點差','Difference in points'),num(100*m.delta)],[T('跨段超過 1%','Above 1% in test run'),m.over+' / 40']]);
+   note(p,T('R07 校正，R08 測試。逐人留一，40 人共 600 試次。每次重抽樣都重訓分類器。','Calibrated on R07 and tested on R08. Leave-one-person-out across 600 trials in 40 people. Each bootstrap draw refits the classifier.'));
+   table(p,[T('策略','Policy'),'BA (%)','Δ (pp)','95% (pp)'],ordered.map(k=>[pretty(k),num(100*d.bci[k].ba),num(100*d.bci[k].delta),interval(d.bci[k].ci,100)]));
+   note(p,T('跨段能量以上限 1% 作共同比較。此實驗沒有證實解碼能力提升。','All transfer counts use a common 1% reference. The study did not establish a decoding benefit.'))
+ }
+ function stress(p){
+   title(p,T('不同干擾強度','Artifact strength'));
+   const a=row(p);chooser(a);choose(a,T('干擾','Artifact'),[['ocular',T('眼動','Ocular')],['burst',T('肌電樣突發','Muscle-like burst')],['step',T('電極跳變','Electrode step')]],kind,v=>kind=v);
+   const x=[.5,1,2],values=k=>x.map(v=>d.grid[kind+'-'+v][k]);
+   graph(p,x,[{name:pretty(method),v:values(method).map(v=>v[0])},{name:'ASR 20',v:values('asr20').map(v=>v[0])}],T('平均訊噪比增益','Mean SNR gain'),'× RMS','dB');
+   table(p,[T('頻譜誤差 (dB)','PSD error (dB)'),'0.5×','1×','2×'],[method,'asr20','ssp'].map(k=>[pretty(k),...values(k).map(q=>num(q[1],3))]));
+   note(p,T('表格為 1–40 Hz 頻譜絕對誤差 (dB)，越低越好。前 18 組參考資料重複施加 9 種條件，肌電樣及跳變為合成。','Table entries are 1–40 Hz spectral errors (dB). Lower is better. Nine conditions reuse the first 18 pairs. Bursts and steps are synthetic.'))
+ }
+ function pipeline(p){
+   title(p,T('三套 ICA 流程','Three ICA pipelines'));
+   table(p,[T('工具','Tools'),T('成分吻合','Mean |r|'),T('波形相關','Sensor r'),T('頻譜差異 dB','PSD gap dB'),T('移除配對','Selection match')],Object.entries(d.pipelines).map(([k,v])=>[k,num(v.match,4),num(v.clean,5),num(v.psd,4),v.chosen+'/12']));
+   note(p,T('上表是 12 段 EEG 的中位數。每段取 8 通道、30 秒，以相同規則選一個成分移除。選取規則只用於比較流程。','Medians across 12 recordings of 30 s and eight channels. Each solver removes one component by the same proxy rule, solely to compare pipelines.'));
+   const bar=row(p),out=el(p,'p','');
+   btn(bar,T('測本機頻譜速度','Time local spectra'),()=>{
+     const {file}=api.get(),n=Math.min(file.count,Math.round(10*file.fs)),x=file.slice(0,n),t=performance.now();
+     for(const v of x)Signal.spectrum(v,file.fs);
+     out.textContent=x.length+' ch × '+num(n/file.fs)+' s · '+num(performance.now()-t)+' ms · '+T('僅本機測時','Local timing only')
+   },'timing')
+ }
+ const items=[['trade','保留與抑制','Trade-offs',trade],['budget','自適應上限','Adaptive limit',budget],['erp','眨眼與 P3','Blink & P3',erp],['motor','解碼','Decoding',motor],['stress','干擾強度','Strength',stress],['pipeline','工具對照','Pipelines',pipeline]];
+ page('evidence55','實驗結果','Results',p=>{
+   title(p,T('V55 · 公開資料實驗','V55 · Public data studies'));
+   note(p,T('圖表來自預先完成的公開 EEG 實驗，與上方目前開啟的檔案分開。','Figures use precomputed public EEG experiments, independently of the open recording.'));
+   const b=row(p);
+   for(const [id,z,e] of items){const n=btn(b,T(z,e),()=>{view=id;render()},'study-'+id);n.setAttribute('aria-pressed',view===id?'true':'false')}
+   items.find(r=>r[0]===view)[3](p);
+   btn(row(p),T('匯出研究摘要 JSON','Export study summary JSON'),()=>json('V55-summary',d),'research-json')
+ })
+}
+</script>
 <script>/* The recording and sidecars stay in memory. No external paths are followed. */
 'use strict';
 function createSessions({root,host,T,show,stop,dj},extend){
@@ -3945,7 +4109,9 @@ function createSessions({root,host,T,show,stop,dj},extend){
     stats(p,[['EDF',42],['MNE · Welch','42 / 42'],['EEGLAB · CAR','42 / 42']]);
     note(p,T('EEGMMIDB 36 份、EEGMAT 6 份。前 10 秒與 MNE 及 EEGLAB 的平均參考最大差異低於 0.001 µV。','36 EEGMMIDB and 6 EEGMAT files. Across the first 10 s the average-reference error against MNE and EEGLAB was below 0.001 µV.'))
   });
+  installBenchmarks(api);
   render();
+  if(location.hash==='#evidence')setTimeout(()=>switchTo('evidence55'),0);
   if(location.hash==='#lab')setTimeout(()=>switchTo(page),0);
   return {update,translate:render,close:()=>{if(open)switchTo('')}}
 }
