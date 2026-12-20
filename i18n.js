@@ -178,6 +178,9 @@ const I18n=(()=>{
     coupling: ["跨頻耦合與進階頻譜", "Cross-frequency coupling and advanced spectra"],
     cleaning: ["獨立成分分類與整段清理", "Independent component classification and whole-recording cleanup"],
     yes: ["支援", "Yes"],
+    motion: ["全段鳥瞰、同步游標、蝴蝶圖、五頻段回放與展示模式", "Recording overview, linked cursor, butterfly plot, five-band playback and presentation"],
+    studio: ["事件編輯、A/B 比較、研究圖表、串流與專案報告", "Event editing, A/B comparisons, research plots, streaming and project reports"],
+
     privateText: ["完整版為獨立的私人研究版本。Lite 的分析都在瀏覽器內執行，無需帳號。", "The full edition is a separate, private research tool. Lite runs entirely in your browser and requires no account."],
     openGuide: ["開啟圖表導覽", "Open chart guide"],
     localOnly: ["檔案留在裝置上", "Files stay on your device"],

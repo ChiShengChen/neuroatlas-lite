@@ -432,3 +432,39 @@ html[lang=en] .meta span+span:before{margin-right:9px}
  .clock:has(#total.long){flex-direction:column;line-height:1.15;gap:2px}
  .clock:has(#total.long)>span:not(#total){display:none}
 }
+
+/* Recording navigator & linked plots */
+.v18{margin:0 0 18px;font-size:14px;line-height:1.45;letter-spacing:0;isolation:isolate;min-width:0;color:var(--text)}
+.vstrip,.vbox{border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden;min-width:0}
+.vbar,.vtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vbar{padding:10px 14px}.vtools{margin-left:auto;gap:5px}
+.v18 b{font-size:15px;font-weight:600}.vbadge{font:600 12px var(--mono);color:var(--a);border:1px solid #205049;background:#112d2c;border-radius:5px;padding:4px 6px}
+.vmeta,.vnote,.v18 label{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.v18 button,.v18 input:not([type=range]),.v18 select{background:#182633;border:1px solid #2b3a4a;border-radius:7px;font-size:14px;line-height:1.3;min-height:32px;height:auto;width:auto;max-width:100%;padding:5px 10px;margin:0}
+.v18 button:hover,.v18 button[aria-pressed=true],.v18 button.vhot{color:var(--a);border-color:#38796e;background:#133530}
+.v18 input[type=number]{max-width:94px}.v18 label{display:flex;gap:6px;align-items:center;max-width:100%;flex-wrap:wrap}
+.v18 select{padding-right:26px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#b4c8d9 50%),linear-gradient(135deg,#b4c8d9 50%,transparent 50%);background-position:calc(100% - 14px) 51%,calc(100% - 9px) 51%;background-size:5px 5px;background-repeat:no-repeat}
+.v18 output{color:var(--a);font:14px var(--mono);min-width:84px}.v18 .vseek{flex:1 1 92px;min-width:60px;height:18px;width:auto}
+.vsky{height:83px;touch-action:pan-y;cursor:crosshair}.vneedle{position:absolute;pointer-events:none;background:#e5fffbad;width:1px;z-index:1}
+.vgrid{display:grid;gap:14px;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));align-items:start}
+.vbox{grid-column:span min(var(--wide,1),var(--cols,2))}
+.vbox:fullscreen,.vbox.vfocus{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--panel);padding:20px}
+.vbox:fullscreen canvas,.vbox.vfocus canvas{height:70vh!important}
+.vbox canvas{min-height:130px;background:#0c151f;touch-action:pan-y}
+.vbox .vtools button{min-height:28px;font-size:13px;padding:3px 7px}
+.vnote{padding:10px 14px;min-height:40px;white-space:pre-line}
+.vctrl{padding-top:0}.vctrl:empty{display:none}.vnav{padding:12px 0}
+.v18 .vbar .vmsg{margin:0;flex:1 1 190px;overflow-wrap:anywhere;color:var(--a);font-size:14px}
+.v18 .vgrab{cursor:grab}.vbox.vdrop{border-color:var(--a)}
+.v18 .vrow{padding:10px 0 14px}.v18 .vchild{display:flex;flex-wrap:wrap;gap:6px}
+.v18.vpresent{position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg);padding:clamp(10px,2vw,32px);margin:0}
+.vlock{overflow:hidden}.vpresent .vbox canvas{height:clamp(240px,39vh,600px)!important}.vpresent .vstrip{margin-bottom:15px}
+.v18 .vtools>button{min-width:30px}.v18 .vbar input[type=text]{width:155px}
+@media(max-width:1150px){.vgrid{--cols:min(2,var(--requested,2))!important}}
+@media(max-width:760px){.vgrid{--cols:1!important}.vbar{padding:9px}.vtools{margin-left:0}.vstrip .vmeta:last-child{flex-basis:100%}.v18 .vbar{gap:6px}.v18 button{padding:5px 8px;min-height:35px}.vctrl:empty{display:none}.vbox .vtools{margin-left:auto}.v18 .vnav{padding-inline:0}.v18.vpresent{padding:8px}.vstrip .vbar>.vtools{width:100%}.v18 .vbox .vtools button{min-height:31px}}
+
+.trendbox{position:relative}.v18 .vmsg{color:var(--a);padding:5px 0 12px;font-size:14px}.v18 .vmsg:empty{display:none}
+.v18 .vbar label input[type=checkbox]{min-height:17px;width:17px;height:17px;flex:none}
+.v18 select{max-width:100%}.v18 .vctrl select{max-width:min(100%,240px)}.v18 .vbar button{white-space:normal}
+.v18 button:focus-visible,.v18 input:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+@media(max-width:465px){.v18 .vbar .vseek{order:4;flex:1 0 100%}.v18 .vbox .vtools{margin-left:0;gap:4px}.v18 .vmeta{font-size:12px}.v18 .vbox .vtools button{padding:3px 6px}}

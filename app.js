@@ -169,6 +169,7 @@ function pause(){
   playing=false;clearTimeout(timer);$('play').innerHTML=icon('play');$('play').setAttribute('aria-label',tx('play'));
 }
 function togglePlay(){
+  desk.stop();
   if(playing)return pause();
   if(!maxStart())return;
   playing=true;$('play').innerHTML=icon('pause');$('play').setAttribute('aria-label',tx('pause'));
@@ -216,8 +217,8 @@ function mainChart(){
   $('hint').title=mode==='psd'?tx('welchHint'):tx('stftHint');
   $('hint').innerHTML=mode==='water'?icon('drag')+tx('rotate'):mode==='heat'?tx('axes'):tx('hann');
 }
-$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;setMode();mainChart()});
-$('signed').onclick=()=>{signed=!signed;setMode();mainChart()};
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;setMode();mainChart();desk.update()});
+$('signed').onclick=()=>{signed=!signed;setMode();mainChart();desk.update()};
 $('reset').onclick=()=>{resetView();mainChart()};
 function points(k,u){
   const known=new Set(),out=[];
@@ -288,6 +289,7 @@ function draw(){
   if(tab==='overview'){mainChart();map();wave();power()}
   if(tab==='raw')wave();
   if(tab==='topo')topology();
+  desk.update();
 }
 $('mapUnit').onchange=()=>{$('topUnit').value=$('mapUnit').value;map()};
 $('topUnit').onchange=()=>{$('mapUnit').value=$('topUnit').value;topology()};
@@ -495,7 +497,7 @@ function showEdition(){
   head.append(header);
   const features=[
     [tx('localFiltering'),true],[tx('basicCharts'),true],[tx('fiveMaps'),true],
-    [tx('basicExport'),true],[tx('brain'),false],
+    [tx('motion'),true],[tx('basicExport'),true],[tx('studio'),false],[tx('brain'),false],
     [tx('coupling'),false],[tx('cleaning'),false]
   ];
   for(const [label,included] of features){
@@ -579,7 +581,7 @@ function changeLanguage(){
   I18n.setLanguage(I18n.lang==='en'?'zh-Hant':'en');
   $('tooltip').hidden=true;$('toast').hidden=true;
   renderLabels();
-  describeRecord();
+  describeRecord();desk.translate();
   for(const option of $('window').options)option.textContent=tx('seconds',+Number(option.value).toFixed(2));
   $('play').setAttribute('aria-label',tx(playing?'pause':'play'));
   const expanded=document.querySelector('.expanded [data-expand]');
@@ -596,6 +598,23 @@ function changeLanguage(){
 $$('.language').forEach(b=>b.onclick=changeLanguage);
 renderLabels();
 $$('canvas').forEach(bindCanvas);
+const desk=createDesk({
+  state:()=>({file,idx,band,start,span,tab,mode,opts,samples,spec}),pause,download,saveCSV,load,notify,
+  point(k){},
+  jump(t,d,i){
+    pause();
+    if(i!=null&&file.names[i]!=null&&i!==idx){idx=i;$('channel').value=i;getProfile()}
+    if(d){
+      span=clamp(d,2,Math.min(60,file.duration,Math.floor(19000000/file.fs/file.names.length-6)));
+      const list=$('window');list.querySelector('[data-custom]')?.remove();
+      if(!Array.from(list.options).some(o=>+o.value===span)){
+        const option=make('option',+span.toFixed(3)+' s');option.value=span;option.dataset.custom='';list.append(option)
+      }
+      list.value=span
+    }
+    start=clamp(d?t:t-span/2,0,maxStart());analyze()
+  }
+});
 load(Records.demo());
 if(location.hash==='#guide')showGuide();
 else if(location.hash==='#versions')showEdition();
