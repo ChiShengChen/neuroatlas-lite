@@ -367,7 +367,7 @@ $('recInfo').onclick=()=>{
     paragraph(tx('included',file.names.length,file.names.join(tx('listSeparator')))),
     paragraph(tx('excluded',file.excluded.join(tx('listSeparator'))||tx('none'))),paragraph(filterLine()));
   if(file.events.length){
-    const select=make('select');choices(select,file.events.map((v,i)=>[i,clock(v.time)+'  '+v.label]),0);
+    const select=make('select');choices(select,file.events.map((v,i)=>[i,clock(v.time)+'  '+v.label+Records.eventSpan(v)]),0);
     select.style.width='100%';d.append(paragraph(tx('annotations')),select,btn(tx('jump'),()=>{start=file.events[+select.value].time;close();analyze()}));
   }
   d.append(btn(file.sample?tx('restartDemo'):tx('closeFile'),()=>{loadId++;load(Records.demo())}));
@@ -421,6 +421,7 @@ $('export').onclick=()=>{
   }[tab];
   d.append(paragraph(tx('exportInfo',file.names[idx],start.toFixed(2),(start+span).toFixed(2))));
   for(const [id,title] of items)d.append(btn(title+'  ·  PNG',()=>png(id,title)));
+  if(file.events.length)d.append(btn(tx('annotationCsv'),()=>saveCSV(Records.annotations(file.events),'annotations')));
   d.append(btn(tx('bandsCsv'),()=>{
     const cols=bands.map(b=>b[1]);
     saveCSV([['channel','start_s','end_s','fs_Hz','filter','peak_Hz',...cols.map(c=>c+'_uV2'),...cols.map(c=>c+'_pct')],

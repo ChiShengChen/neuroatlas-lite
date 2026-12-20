@@ -162,6 +162,7 @@ const I18n=(()=>{
     wavesExport: ["多通道波形 · µV", "Waveforms · µV"],
     trendExport: ["頻段功率趨勢 · %", "Band power over time · %"],
     exportInfo: ["{0} · {1} 至 {2} 秒。匯出內容可能包含通道名稱與波形。分享前請檢查是否含個人資訊。", "{0} · {1} to {2} s. Exports may contain channel names and waveforms. Check for personal information before sharing."],
+    annotationCsv: ["全部標註與時長 · CSV", "All annotations and durations · CSV"],
     bandsCsv: ["所有通道頻段功率  ·  CSV", "Band power for all channels · CSV"],
     psdCsv: ["選取通道功率譜  ·  CSV", "Selected channel PSD · CSV"],
     restore: ["還原大小", "Restore size"],

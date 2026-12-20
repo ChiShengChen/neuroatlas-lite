@@ -10,6 +10,12 @@
 
 用瀏覽器檢視腦波。開啟頁面就能旋轉 3D 頻譜瀑布圖、回放多通道波形，或在頭皮圖上點選電極。預設資料由程式合成，共 19 通道、256 Hz、120 秒。無需登入或安裝套件。
 
+## V29 電極定位與事件時長
+
+在 2D 頭皮圖上可選取 T9、T10 和 Iz。這些位置使用標準名稱的示意座標。載入含標註的 EDF+ 或 BDF+ 後，從「匯出 → 全部標註與時長 · CSV」取得原始起點、時長、終點（秒）及文字。空白時長代表來源未填，0 代表明確的瞬間事件。若標註超過檔尾，分析和播放只使用可用資料。
+
+用 273 份公開 EEG 記錄比對原始訊號、頻譜與匯出，包含 266 份 64 通道的 [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/)。這 266 份記錄都有完整的頭皮圖電極對應，6,604 筆標註與獨立 EDF 讀取結果一致。
+
 ## V28 公開版編輯室
 
 [開啟編輯室](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#studio) · [演出模式](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#performance) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en#studio)
@@ -74,6 +80,12 @@ node --test tests/*.test.js
 [GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 8 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
 
 ## English guide
+
+### V29 electrodes and event durations
+
+Select T9, T10 or Iz on the 2D scalp map. Positions are schematic. For annotated EDF+ or BDF+ files, use **Export → All annotations and durations · CSV** to save the original onset, duration, end in seconds and label. A blank duration means unspecified. An explicit zero marks an instant. Analysis and playback stop at the available samples even if a source annotation extends beyond the recording.
+
+Regression checks covered signal import, spectra and exports for 273 public EEG recordings. All 64 channels were mapped on each of the 266 [PhysioNet EEGMMIDB](https://physionet.org/content/eegmmidb/1.0.0/) files. All 6,604 annotations matched an independent EDF reader.
 
 ### V28 public Studio
 

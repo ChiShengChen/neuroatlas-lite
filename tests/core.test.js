@@ -89,3 +89,23 @@ test('4-minute recording at 200 Hz: 23 signals and TAL, ten-second page 4',()=>{
   assert.deepEqual(r.slice(6000,8000,17)[17],x[17]);
   assert.equal(r.events[239].time,239.5);
 });
+
+test('outer ring retains distinct, normalized T9, T10 and Iz positions',()=>{
+  const outer=['EEG T9..','T10.','Iz..'],labels=['T7','T8','Oz',...outer];
+  assert.equal(new Set(labels.map(n=>R.xy(n).join(','))).size,6);
+  for(const n of labels)assert.ok(Math.hypot(...R.xy(n))<=1);
+  assert.ok(R.xy(outer[0])[0]<R.xy('T7')[0]&&R.xy(outer[1])[0]>R.xy('T8')[0]&&R.xy(outer[2])[1]>R.xy('OZ')[1]);
+});
+for(const bdf of [false,true])test((bdf?'BDF+':'EDF+')+' timed, zero-length, unknown and malformed annotation spans',()=>{
+  const data=fixture(bdf),raw=Buffer.from(data);
+  const start=raw.indexOf(Buffer.from('+0\x14\x14\0+0.5\x14mark'));
+  assert.ok(start>0);
+  const t='+0.25\x14\x14\0+0.75\x154.125\x14a\x14b\x14\0+1\x150\x14zero\x14\0+2\x14x\x14\0+3\x15-1\x14y\x14\0+3.5\x15NaN\x14z\x14\0';
+  assert.ok(t.length<96);raw.write(t,start);
+  const r=R.edf(data),first=r.events.slice(0,6);
+  assert.deepEqual(first.map(x=>x.label),['a','b','zero','x','y','z']);
+  assert.deepEqual(first.map(x=>x.duration),[4.125,4.125,0,undefined,undefined,undefined]);
+  assert.deepEqual(R.annotations(first).slice(1,5),[[.5,4.125,4.625,'a'],[.5,4.125,4.625,'b'],[.75,0,.75,'zero'],[1.75,'','','x']]);
+  assert.equal(R.eventSpan(first[2]),' · 0 s');assert.equal(R.eventSpan(first[3]),'');
+  assert.equal(r.events[6].time,1.25);
+});
