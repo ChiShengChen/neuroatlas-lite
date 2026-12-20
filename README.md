@@ -6,13 +6,37 @@
 
 Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
 
-## V81　多軌編輯室
+## V81 多軌編輯室 / Multitrack studio
 
-[直接開啟](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#tracks) · [操作指南](V81.md) · [English](V81.md#english)
+[開啟多軌編輯室](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#tracks) · [操作指南](V81.md) · [Open multitrack studio](https://chishengchen.github.io/neuroatlas-lite/?lang=en#tracks) · [Guide](V81.md#english)
 
-第一次從儀表板進入會載入選窗的前四軌，從雙軌編輯室進入則沿用當前 A、B 的來源片段。按 **＋ 新增軌道** 逐軌加入，或在 **來源 → 加入同檔通道** 一次補齊。點軌名修改來源、分組與偏移。原有 A、B 場景仍在雙軌編輯室開啟。
+從四軌開始，按兩次 **＋ 新增軌道**，就能把 O1、O2 和四條額區訊號放在同一條時間軸上。按三次 **＋** 放大到 3.75 秒，再點任一波形，沿著黃線就能讀到六軌的同一時刻。
 
-[Open multitrack studio](https://chishengchen.github.io/neuroatlas-lite/?lang=en#tracks) · On first use, the dashboard starts with up to four tracks from the selected window. Starting in Studio brings in the current A and B source clips. Choose **＋ Add track** or **Sources → Add matching file** to bring in all remaining channels. Click a track name to edit the source, group and offset. Existing two-deck scenes still open in Studio.
+Start with the four demo tracks. Click **＋ Add track** twice, then zoom in three times with **＋** to show 3.75 seconds. Click any waveform and follow the yellow line to compare all six signals at that instant.
+
+[![六軌共用 0–3.75 秒時間軸，黃色游標同時穿過 O1、O2、Fp1、Fp2、F7 和 F3 / One playhead crosses O1, O2, Fp1, Fp2, F7 and F3 on a 3.75-second timeline](screenshots/v81/six-tracks.jpg)](screenshots/v81/six-tracks.jpg)
+
+以下各圖為獨立的合成腦波示範，點圖可放大。每軌各自縮放，波形高度無法直接比較電壓大小。<br>
+Each example uses synthetic EEG. Click any image to enlarge it. Traces scale independently. Compare timing across tracks at the yellow line.
+
+每個專案最多 **128 軌**。從雙軌編輯室首次進入時會帶入 A、B 的訊號片段，舊場景仍可在雙軌編輯室開啟。
+
+A project holds up to **128 tracks**. If you start from Studio, the first session opens with the A and B signal clips. Existing scenes still open in Studio.
+
+| **一次加入 19 個通道 · Load all 19 channels** | **對照原訊號和 Alpha 波 · Compare raw and filtered O1** |
+| --- | --- |
+| [![加入同檔通道後共 19 軌，右側為來源面板，左側顯示第 14 至 19 軌 / Sources panel and tracks 14–19 after adding all channels from the demo](screenshots/v81/all-channels.jpg)](screenshots/v81/all-channels.jpg) | [![原始 O1 與 8–13 Hz 副本上下對照，三條枕區軌的 S 亮起，其他軌變暗 / Raw O1 above its alpha-filtered copy, with three occipital tracks soloed](screenshots/v81/filter-solo.jpg)](screenshots/v81/filter-solo.jpg) |
+| 在 **來源** 按 **加入同檔通道**，一次補齊示範檔。左上角會顯示「19 軌」。拖曳左側編號可排序，手機可用 ↑、↓。<br><br>Choose **Sources → Add matching file** to add the remaining demo channels. The count changes to 19. Drag track numbers or use ↑ and ↓ to reorder. | 按 **依電極區域分組 EEG**，複製 O1，只在副本套用 **α 8–13 Hz**。按 **整組獨聽** 後，O1、它的副本和 O2 的 **S** 會亮起。<br><br>Choose **Group EEG by region**, duplicate O1 and apply **α 8–13 Hz** to the copy. **Solo group** lights up **S** on O1, its copy and O2. |
+
+| **對齊前，兩個事件相差 1.2 秒 · Cues 1.2 seconds apart** | **對齊後，兩條橘線重合 · Both cues at 2 seconds** |
+| --- | --- |
+| [![對齊前，O1 的橘色 CUE 在 2 秒，O2 在 3.2 秒 / Before alignment, the O1 cue is at 2 seconds and O2 at 3.2 seconds](screenshots/v81/before.jpg)](screenshots/v81/before.jpg) | [![對齊後，O2 偏移 −1.2 秒，兩條橘色 CUE 在 2 秒處重合 / After shifting O2 by −1.2 seconds, both orange cues line up at 2 seconds](screenshots/v81/aligned.jpg)](screenshots/v81/aligned.jpg) |
+| 點軌名，在 **事件錨點 → 軌內秒數** 把 O1 設為 **2.0**、O2 設為 **3.2**。橘色 CUE 標出各軌的事件位置。<br><br>Click each track name. Under **Event anchor**, set **Source seconds** to **2.0** for O1 and **3.2** for O2. The orange CUE lines show the two events. | 在 O2 選 O1 當參照軌，按 **對齊兩個事件**。O2 偏移 **−1.2 秒**，兩個事件落在同一刻。原始檔保持不變。<br><br>On O2, select O1 as the reference and click **Align the cues**. O2 shifts by **−1.2 s**. The original recordings stay unchanged. |
+
+| **比較兩軌的共同時段 · Compare overlapping signals** | **加上標記並儲存專案 · Mark and save a session** |
+| --- | --- |
+| [![Lite 的 O1 與 O2 全段比較，Pearson r 為 0.5155，右側可匯出比較 JSON / Lite compares the full O1 and O2 clips and reports Pearson r of 0.5155](screenshots/v81/pearson.jpg)](screenshots/v81/pearson.jpg) | [![共同時間軸上的 M1、M2 標記，以及專案 JSON 和混音 CSV 的匯出選項 / M1 and M2 timeline markers with project JSON and mixed CSV export controls](screenshots/v81/project.jpg)](screenshots/v81/project.jpg) |
+| 用未偏移、未濾波的 O1 和 O2，按 **全段 → 分析 → 計算可見區間**。30 秒示範的 Pearson r 為 **0.5155**。可按 **匯出比較 JSON** 留存結果。<br><br>Use the original O1 and O2 with zero offsets and no filters. Choose **Fit → Analyze → Analyze visible range**. The 30-second demo gives Pearson r of **0.5155**. Choose **Export comparison JSON** to save the result. | 按 **＋ 標記** 加入 M1、M2，在 **專案** 點時間就能跳回該處。**儲存 JSON** 保留設定與標記，重開時需重新連結原始資料。要保留混音訊號，請另匯出 CSV。<br><br>Use **＋ Mark** to create M1 and M2. Click a timestamp in **Project** to jump back. **Save JSON** stores settings and markers. Relink the sources when reopening. Export the mixed signal separately as CSV. |
 
 ## V67–V75　腦機介面工作站
 
@@ -28,7 +52,7 @@ Choose eight calibration trials and start a synthetic feedback run. After two ex
 
 ## 功能圖解 / Visual tour
 
-[視覺解碼 / Visual decoding](#視覺解碼--visual-decoding)　·　[圖片排名 / Image ranking](#圖片排名--image-ranking)　·　[多模態對照 / Multimodal timeline](#多模態對照--multimodal-timeline)　·　[雙軌編輯 / Dual decks](#雙軌編輯--dual-decks)　·　[事件分析 / Event analysis](#事件分析--event-analysis)
+[多軌編輯 / Multitrack studio](#v81-多軌編輯室--multitrack-studio)　·　[視覺解碼 / Visual decoding](#視覺解碼--visual-decoding)　·　[圖片排名 / Image ranking](#圖片排名--image-ranking)　·　[多模態對照 / Multimodal timeline](#多模態對照--multimodal-timeline)　·　[雙軌編輯 / Dual decks](#雙軌編輯--dual-decks)　·　[事件分析 / Event analysis](#事件分析--event-analysis)
 
 選 **O1**，把時間窗移到 **24–54 秒**。拖曳左圖找 10 Hz 附近的峰，再按右圖的 **α**，看 8–13 Hz 功率集中在哪些電極。
 
