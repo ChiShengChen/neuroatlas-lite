@@ -2,11 +2,11 @@
    Only zero/one onset pulses are accepted, never a target image label. */
 'use strict';
 const VisionStream=(()=>{
-  function parser(onEpoch){
+  function parser(onEpoch,observe=()=>{}){
     let previous=null,chunk='',seen=0,skipped=0,emitted=0,last=-Infinity;
     const ring=[];
     function reset(){ring.length=0;previous=null;last=-Infinity}
-    function reject(){reset();skipped++}
+    function reject(){reset();skipped++;observe(null)}
     function line(s){
       if(!s.trim())return;
       const fields=s.trim().split(','),row=fields.map(Number);
@@ -14,7 +14,7 @@ const VisionStream=(()=>{
         !row.every(Number.isFinite)||!Number.isSafeInteger(row[0])||row[0]<0||![0,1].includes(row[1])||
         row.slice(2).some(v=>Math.abs(v)>1e6)){reject();return}
       if(previous!==null&&row[0]!==previous+1)reject();
-      previous=row[0];seen++;
+      previous=row[0];seen++;observe(row);
       if(row[1]&&row[0]-last<18){reject();return}
       if(row[1]){last=row[0];if(ring.length<8)skipped++}
       ring.push(row);if(ring.length>26)ring.shift();

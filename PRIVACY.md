@@ -14,6 +14,8 @@ NeuroAtlas Lite 在瀏覽器記憶體內處理你選取的檔案。檢視器不�
 
 V66 僅在按下連接並選取序列埠後讀取樣本。切換分頁至背景、切換來源、離開排名面板或按下中斷時停止接收。模型訓練、縮圖配對和排名都在記憶體內完成。匯出的個人特徵檔與排名 CSV 可能包含敏感資訊，請妥善保管。
 
+V67–V75 的串列埠及 BLE UART 僅在使用者選取來源後接收資料。背景分頁會停止接收。工作站切頁、切換語言或關閉時會清除這一輪的工作資料。訊號 CSV 最多保留最近 180,000 筆有效樣本。索引、實驗 JSON 與 CSV 可能含受試者代碼、刺激順序和訊號，匯出後請妥善保存。
+
 ## Privacy
 
 NeuroAtlas Lite processes the selected recording in browser memory. The viewer does not upload the file, its name, channels, annotations or results. It does not save recordings in site storage. It uses no third-party fonts, analytics, ads or remote models. Language switching changes the interface and the website’s language parameter. A shared link contains no recording data.
@@ -27,3 +29,5 @@ Scene JSON contains channel labels, cue positions and settings. Notes, MIDI and 
 Batch JSON and channel CSV can contain filenames, file hashes and participant or condition codes. Event SVGs include waveform data and source labels. Keep these exports private.
 
 V66 reads samples only after you choose a serial port. Switching tabs, changing sources, leaving the ranking panel or disconnecting stops reception. Models, thumbnails and ranks are processed in memory. Keep exported subject features and ranking CSVs private.
+
+V67–V75 reads serial or BLE UART only after device selection. A background tab stops receiving. Changing workspace panels or languages, or closing the workspace, resets its run. The CSV contains up to the latest 180,000 valid samples. Protect exported signals, stimulus sequences, case codes and filenames.

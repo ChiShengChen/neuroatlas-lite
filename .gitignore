@@ -115,3 +115,10 @@
 !/screenshots/v66/segments.jpg
 !/screenshots/v66/studio.jpg
 !/screenshots/v66/timeline.jpg
+
+# BCI release
+!/docs/bci-core.js
+!/docs/bci-study.js
+!/docs/bci-ui.js
+!/tests/bci.test.js
+!/V75.md

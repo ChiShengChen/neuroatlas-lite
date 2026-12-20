@@ -6,6 +6,18 @@
 
 Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
 
+## V67–V75　腦機介面工作站
+
+[即時監看](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#bci)　·　[資料與場次](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#datasets)　·　[模型與泛化](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#transfer)　·　[圖片與重建](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#retrieval)　·　[閉環實驗](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#feedback)
+
+先開「閉環實驗」，將校正預算改為 **8 次**，按「開始合成示範」。每個符號各校正兩次後，模型會固定下來，開始顯示預測、分差和拒答次數。合成波形刻意帶有類別線索，只適合測試操作。
+
+在「模型與泛化」將場次切到 **1+2+3→4**，比較白化餘弦、EEGPT 和刺激前對照。再看「圖片與重建」的未見類別，確認新圖和單次試驗的表現。[實驗拆分、結果與裝置格式](V75.md)
+
+**[V67–V75 BCI workspace](https://chishengchen.github.io/neuroatlas-lite/?lang=en#bci)** · [Transfer](https://chishengchen.github.io/neuroatlas-lite/?lang=en#transfer) · [Retrieval](https://chishengchen.github.io/neuroatlas-lite/?lang=en#retrieval) · [Feedback](https://chishengchen.github.io/neuroatlas-lite/?lang=en#feedback) · [Protocol and limitations](V75.md#english)
+
+Choose eight calibration trials and start a synthetic feedback run. After two examples per cue, the decoder freezes. Compare this demonstration with the THINGS-EEG2 study in Transfer. Its 38.55% Top 1 result requires repeated presentations of familiar images across sessions.
+
 ## 功能圖解 / Visual tour
 
 [視覺解碼 / Visual decoding](#視覺解碼--visual-decoding)　·　[圖片排名 / Image ranking](#圖片排名--image-ranking)　·　[多模態對照 / Multimodal timeline](#多模態對照--multimodal-timeline)　·　[雙軌編輯 / Dual decks](#雙軌編輯--dual-decks)　·　[事件分析 / Event analysis](#事件分析--event-analysis)

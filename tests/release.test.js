@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const R=require('../docs/reader.js'),S=require('../docs/signal.js');
 const directory=path.join(__dirname,'../docs/');
 const read=name=>fs.readFileSync(path.join(directory,name),'utf8');
-const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','vision-reference.js','vision.js','vision-net.js','vision-decode.js','vision-study.js','vision-stream.js','vision-lab.js','vision-ui.js','multimodal.js','sessions.js','app.js'];
+const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','vision-reference.js','vision.js','vision-net.js','vision-decode.js','vision-study.js','vision-stream.js','vision-lab.js','vision-ui.js','multimodal.js','sessions.js','app.js','bci-core.js','bci-study.js','bci-ui.js'];
 const bundle='NeuroAtlas-Lite.html';
 
 test('release contains only public viewer files and the offline copy',()=>{
@@ -27,8 +27,10 @@ test('release contains only public viewer files and the offline copy',()=>{
   }
   const vision=scripts.filter(n=>n.startsWith('vision')).reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
   assert.ok(vision<180000);
-  assert.ok(bytes-2*vision<810000);
-  assert.ok(bytes<1179648);
+  const bci=scripts.filter(n=>n.startsWith('bci-')).reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
+  assert.ok(bci<70000);
+  assert.ok(bytes-2*vision-2*bci<825000);
+  assert.ok(bytes<1310720);
 });
 
 test('offline viewer matches the sources, with all scripts pinned and no sidecar dependencies',async()=>{
