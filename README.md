@@ -2,6 +2,147 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+用內建的 19 通道合成腦波，從頻譜、頭皮分布和事件波形看同一段訊號。免安裝，點圖可放大。
+
+Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
+
+## 功能圖解 / Visual tour
+
+[視覺解碼 / Visual decoding](#視覺解碼--visual-decoding)　·　[圖片排名 / Image ranking](#圖片排名--image-ranking)　·　[多模態對照 / Multimodal timeline](#多模態對照--multimodal-timeline)　·　[雙軌編輯 / Dual decks](#雙軌編輯--dual-decks)　·　[事件分析 / Event analysis](#事件分析--event-analysis)
+
+選 **O1**，把時間窗移到 **24–54 秒**。拖曳左圖找 10 Hz 附近的峰，再按右圖的 **α**，看 8–13 Hz 功率集中在哪些電極。
+
+Select **O1** and the **24–54 s** interval. Rotate the waterfall to find the peak near 10 Hz. Choose **α** on the right to see where 8–13 Hz power is strongest.
+
+[![O1 頻譜瀑布和 19 個電極的 Alpha 功率分布 / O1 spectral waterfall and alpha power across 19 electrodes](screenshots/v66/overview.jpg)](screenshots/v66/overview.jpg)
+
+### 視覺解碼 / Visual decoding
+
+打開[視覺解碼](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#vision)，點後腦的 **Oz**，把滑桿拖到 **120–130 ms**。左圖顯示同一時刻的頭皮電位，右圖顯示 Oz 隨時間的變化。這是 THINGS-EEG2 的 10 人平均，可匯出電位 CSV。
+
+Open [visual decoding](https://chishengchen.github.io/neuroatlas-lite/?lang=en#vision), select **Oz** at the back of the head and scrub to **120–130 ms**. The map shows the scalp at that instant. The trace follows Oz over time. Export the ten-person THINGS-EEG2 average as CSV.
+
+[![刺激後 120–130 毫秒的平均頭皮電位與 Oz 波形 / Average scalp potential and Oz waveform 120–130 ms after image onset](screenshots/v66/scalp.jpg)](screenshots/v66/scalp.jpg)
+
+<details>
+<summary>比較 EEG、CLIP 和像素的相似度 · Compare EEG, CLIP and pixel similarities</summary>
+
+**哪些圖片引起相似的反應？** 往下看「表徵相似度」，比較 19,900 對圖片的距離排名。EEG 與 CLIP 的平均 Spearman ρ 為 0.0625，相關很弱，無法據此判定已解碼語意。
+
+**Which images evoke similar responses?** Compare distance ranks for 19,900 image pairs. Mean Spearman ρ for EEG and CLIP is 0.0625. This weak correlation alone cannot establish semantic decoding.
+
+[![EEG 與 CLIP、像素及刺激前對照的距離排名相關 / Rank correlations for CLIP, pixels and a pre-stimulus control](screenshots/v66/rsa.jpg)](screenshots/v66/rsa.jpg)
+
+</details>
+
+### 圖片排名 / Image ranking
+
+在[候選圖片排序](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#decode)選 **EEGNet**，取消勾選「顯示答案」，按播放後再揭曉。圖中第 001 張排第一，依據是 **10 人的平均名次**。有 THINGS 原圖時，按「配對原圖」即可顯示縮圖。
+
+In [image ranking](https://chishengchen.github.io/neuroatlas-lite/?lang=en#decode), select **EEGNet**, hide the answer, play a trial and reveal the target. Image 001 ranks first by **mean rank across ten people**. Pair local THINGS images to see thumbnails.
+
+[![EEGNet 的前五名候選，航空母艦排第一、潛艇排第二 / EEGNet ranks aircraft carrier ahead of submarine in the five displayed candidates](screenshots/v66/ranking.jpg)](screenshots/v66/ranking.jpg)
+
+<details>
+<summary>查看四個模型的準確率與刺激前對照 · Compare four models and pre-stimulus controls</summary>
+
+**這一張猜對了，整體表現如何？** 表格先為每人評分，再取 10 人平均。200 選 1 的隨機基準是 0.5%。單次以 EEGNet 最高（2.88%），同圖重複平均以餘弦範本最高（11.80%）。下方新圖測試只有 40 個候選，需分開解讀。
+
+**How often is the first choice correct?** Scores are calculated per person, then averaged. With 200 choices, chance is 0.5%. EEGNet led on single trials (2.88%) and cosine templates on averaged repeats (11.80%). The separate unseen-image test has 40 choices.
+
+[![四個模型的單次、重複平均與刺激前對照及同人新圖測試 / Single trials, averaged repeats, pre-stimulus controls and a separate unseen-image test](screenshots/v66/scores.jpg)](screenshots/v66/scores.jpg)
+
+</details>
+
+### 多模態對照 / Multimodal timeline
+
+開啟[多模態](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi)的合成範例，從「握拳」拖曳到「放鬆」選取 A–B 片段。播放時沿著同一條游標，比較腦波、肌電與音樂的時間位置。
+
+Open the synthetic [multimodal demo](https://chishengchen.github.io/neuroatlas-lite/?lang=en#multi). Drag from a fist-clench cue to the following relaxation cue to select A–B. Play the interval and follow the cursor across EEG, EMG and music.
+
+[![共用時間軸上的腦波、肌電、合成音樂與握拳提示 / EEG, EMG, synthesized music and fist-clench cues on one timeline](screenshots/v66/timeline.jpg)](screenshots/v66/timeline.jpg)
+
+<details>
+<summary>看選段分析和圖片誘發電位 · Inspect selected intervals and image responses</summary>
+
+**比較事件前後。** 在「選段分析」選 **α** 和 **EMG**。兩條線各自縮放，請用右側數值比較事件前後各兩秒的功率。圖中 15 次事件有 14 次具備完整時窗。
+
+**Compare the two seconds before and after each cue.** Choose **α** and **EMG**. The lines scale independently, so use the table for power changes. Fourteen of the 15 events have complete windows.
+
+[![Alpha 功率、肌電強度及事件前後各兩秒的變化 / Alpha power, EMG intensity and two-second windows before and after each cue](screenshots/v66/segments.jpg)](screenshots/v66/segments.jpg)
+
+**依圖片對齊波形。** 展開「圖片事件與誘發電位」，按「下一張」定位刺激。橘線標出圖片出現時間，陰影是刺激前 100 ms 的基線。60 次呈現有 59 個完整時窗，可下載「波形 CSV」。
+
+**Align the waveform to image onset.** Step through the images. The orange line marks onset and the shaded 100 ms sets the baseline. The waveform CSV covers 59 complete windows from 60 presentations.
+
+[![三種合成符號呈現 60 次，O1 有 59 個完整時窗 / O1 average across 59 complete windows from 60 synthetic image presentations](screenshots/v66/erp.jpg)](screenshots/v66/erp.jpg)
+
+</details>
+
+<details>
+<summary>用音樂強度預測 EEG · Predict EEG from music intensity</summary>
+
+**音樂強度能預測這段腦波嗎？** 在「神經編碼」選「音樂強度 · RMS」，按「訓練並測試」。綠線是保留時段的 O1，橘線是預測值。這次合成示範的相關接近 0，可下載 19 次錯位對照再比較。
+
+**Does music intensity predict this signal?** Select music RMS in Neural encoding and train the model. Compare held-out O1 (green) with predictions (orange). Correlation is near zero in this synthetic example. Download the 19 time shifts for comparison.
+
+[![測試時段內 O1 實測與預測波形、延遲權重及 19 次錯位對照 / Observed and predicted O1, lag weights and 19 time-shift controls](screenshots/v66/encoding.jpg)](screenshots/v66/encoding.jpg)
+
+</details>
+
+### 雙軌編輯 / Dual decks
+
+在[編輯室](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#studio)把 A、B 軌分別設成 **O1** 和 **O2**，按「同起點」再播放。點彩色按鍵記住位置，就能反覆回到同一段比較左右兩側。
+
+Open the [studio](https://chishengchen.github.io/neuroatlas-lite/?lang=en#studio), set decks A and B to **O1** and **O2**, choose **Zero offset** and play. Save a position on a colored cue pad to revisit the same interval on both sides.
+
+[![雙軌編輯室的 O1、O2 波形、循環區間和定位鍵 / Dual decks with O1 and O2 waveforms, loop controls and cue pads](screenshots/v66/studio.jpg)](screenshots/v66/studio.jpg)
+
+<details>
+<summary>打開監測圖和鋼琴卷軸 · Explore scopes and the piano roll</summary>
+
+**對照左右通道。** 按「監測圖 → 展開九圖」，觀察頻帶相位差和峰值頻譜，再回到雙軌重播同一段。
+
+**Compare channels.** Choose **Scopes → Show all nine** to inspect phase differences and peak spectra. Return to Decks to replay the same interval.
+
+[![監測圖中的左右通道相位差、頻帶強度與峰值頻譜 / Scopes comparing channel phase, band levels and spectral peaks](screenshots/v66/scopes.jpg)](screenshots/v66/scopes.jpg)
+
+**從音符跳回腦波。** 在「鋼琴卷軸」依頻帶或頭皮區域篩選，點音符回到振盪峰值。要保留原始 Hz 和時間，匯出 CSV。要聆聽升高六個八度的版本，匯出 MIDI。
+
+**Jump from a note to its EEG peak.** Filter the piano roll by band or region, then click a note. CSV preserves frequency and recording time. MIDI shifts the sound up six octaves.
+
+[![鋼琴卷軸依頻率與時間排列腦波振盪片段 / Piano roll placing EEG bursts by frequency and recording time](screenshots/v66/roll.jpg)](screenshots/v66/roll.jpg)
+
+</details>
+
+### 事件分析 / Event analysis
+
+進入[研究室](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#lab)的「事件分析」，載入合成事件示範，選 **O1**。A、B 各有 18 次試驗，藍線是 **A − B**。先看 300–600 ms 的平均值，再匯出 SVG 或 ERP CSV。
+
+Open event analysis in the [lab](https://chishengchen.github.io/neuroatlas-lite/?lang=en#lab), load the synthetic event demo and select **O1**. Each condition has 18 trials. Compare the 300–600 ms means against the blue **A − B** trace, then export SVG or ERP CSV.
+
+[![O1 的 A、B 各 18 次事件平均及兩條件的差波 / Mean O1 responses for 18 events per condition and the A minus B waveform](screenshots/v66/events.jpg)](screenshots/v66/events.jpg)
+
+<details>
+<summary>比較清理策略的訊噪比與頻譜誤差 · Compare noise reduction and spectral error</summary>
+
+開啟[實驗結果](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#evidence)的「保留與抑制」，點選散點比較清理策略。越上方代表訊噪比改善越多，越左方代表頻譜誤差越小。圖表來自預先計算的公開實驗，與目前開啟的檔案分開。
+
+Open [study results](https://chishengchen.github.io/neuroatlas-lite/?lang=en#evidence) and select a point. Higher means a larger signal-to-noise gain. Further left means less spectral error. This panel uses precomputed public experiments, independent of the open recording.
+
+[![公開實驗的訊噪比增益與頻譜誤差散點圖及策略比較表 / Public study showing signal-to-noise gain versus spectral error by strategy](screenshots/v66/evidence.jpg)](screenshots/v66/evidence.jpg)
+
+</details>
+
+## 版本與實驗 / Releases and experiments
+
+[模型比較](V66.md) · [視覺解碼](V62.md) · [圖片事件](V58.md) · [神經編碼](V57.md) · [多模態](V56.md) · [清理實驗](V55.md)
+
+[Models](V66.md#english) · [Vision](V62.md#english) · [Image events](V58.md#english) · [Encoding](V57.md#english) · [Multimodal](V56.md#english) · [Cleaning study](V55.md#english)
+
+<details>
+<summary>展開 V55–V66 版本說明與重現資料 · Show V55–V66 release notes and research links</summary>
+
 ## V63–V66　腦波與圖片排名
 
 [開啟模型比較與回放](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#decode) · [使用方式、實驗、串流格式](V66.md)
@@ -65,6 +206,8 @@ Review EEG, EMG, EOG, subtitles, images and music on one timeline. Adjust offset
 圖表來自預先計算的公開 EEG。Lite 未包含清理模型。
 
 Figures use precomputed public EEG studies. Lite contains no cleaning model.
+
+</details>
 
 ## 繁體中文說明
 
@@ -152,7 +295,7 @@ node --test tests/*.test.js
 
 測試包含格式讀取、取樣間隔、頻譜、濾波、示範主峰、離線檔一致性與發布檔案清單。錯誤回報請參考 [SECURITY.md](SECURITY.md)。
 
-[GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 8 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
+[GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內符合發布清單的檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
 
 ## English guide
 
