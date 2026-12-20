@@ -2,6 +2,18 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+## V58 圖片事件與誘發電位
+
+[開啟多模態](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi) · [資料與結果](V58.md)
+
+按「圖片事件表」依時間與檔名配對本機圖片，逐次跳轉，檢視與匯出基線校正後的平均波形。THINGS-EEG2 測試集可直接選事件表和圖片資料夾。神經編碼新增 19 次錯位對照，附 Bach 與 Alice 各 10 人的結果。
+
+## V58 Image events and evoked potentials
+
+[Open Multimodal](https://chishengchen.github.io/neuroatlas-lite/?lang=en#multi) · [Guide and results](V58.md#english)
+
+Choose **Image events** to match timed images, step through repeats and export baseline-corrected waveforms. THINGS-EEG2 test runs can use the original event table and image folder. Neural encoding now compares 19 time shifts. See the Bach and Alice checks with ten participants each.
+
 ## V57 · 影片、校時與神經編碼 / Video, sync and encoding
 
 [開啟多模態](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi) · [資料格式、校時與驗證](V57.md)

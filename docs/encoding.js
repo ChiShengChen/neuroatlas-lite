@@ -206,7 +206,115 @@ function createEncoding(M){
     return {a,hz,split,start,train,test:n-start,weights,means,mu,sd,baseline,lambda,observed,pred,control,shift,
       r:correlation(observed,pred),r2:baseLoss>0?1-loss/baseLoss:null,shifted:correlation(observed,control)}
   }
-  return {pairs,matching,edges,edgePairs,fitClock,feature,bids,videoState,series,encode}
+  // V58. Join against the local selection only. A path in a table is never opened.
+  // Exact test basenames from nm000232 test_images.zip (see V58 sources). No images included.
+  const testNames='aircraft_carrier_06s antelope_01b backscratcher_01b balance_beam_04s banana_09s baseball_bat_10s basil_05s basketball_05s bassoon_01b baton4_05s batter_01b beaver_04s bench_01b bike_22s birthday_cake_01b blowtorch_08s boat_01b bok_choy_03s bonnet_08s bottle_opener_13s brace_08s bread_19s breadbox_01b bug_08s buggy_07s bullet_01s bun_01b bush_07s calamari_01b candlestick_04s cart_09s cashew_01b cat_01b caterpillar_03s cd_player_02s chain_01b chaps_18s cheese_06s cheetah_05s chest2_02s chime_08s chopsticks_11s cleat_09s cleaver_07s coat_01b cobra_01b coconut_01b coffee_bean_01b coffeemaker_13s cookie_09s cordon_bleu_08s coverall_06s crab_17s creme_brulee_01b crepe_18s crib_14n croissant_06s crow_11s cruise_ship_03s crumb_12s cupcake_11s dagger_06s dalmatian_12s dessert_01b dragonfly_01b dreidel_01b drum_01b duffel_bag_03s eagle_06s eel_02s egg_12s elephant_11n espresso_01b face_mask_12s ferry_06s flamingo_05s folder_11s fork_07s freezer_04s french_horn_03s fruit_01b garlic_12n glove_11s golf_cart_06s gondola_11s goose_02s gopher_09s gorilla_18s grasshopper_06s grenade_03s hamburger_01s hammer_08s handbrake_08s headscarf_03s highchair_04s hoodie_08s hummingbird_01b ice_cube_11s ice_pack_01b jeep_05s jelly_bean_06s jukebox_01n kettle_03n kneepad_12s ladle_13s lamb_01b lampshade_05s laundry_basket_12s lettuce_05n lightning_bug_11s manatee_05s marijuana_13s meatloaf_12s metal_detector_02s minivan_17s modem_04s mosquito_02s muff_12s music_box_06s mussel_11s nightstand_05s okra_14n omelet_10s onion_10s orange_07s orchid_05s ostrich_03s pajamas_13s panther_01b paperweight_07s pear_01b pepper1_14s pheasant_20s pickax_05s pie_18s pigeon_05s piglet_02s pocket_04s pocketknife_01b popcorn_07s popsicle_04s possum_05s pretzel_01b pug_09s punch2_14s purse_06s radish_10s raspberry_10n recorder_14s rhinoceros_09s robot_02s rooster_03s rug_09s sailboat_05s sandal_03s sandpaper_08s sausage_04s scallion_04s scallop_02s scooter_07s seagull_09s seaweed_07s seed_07s skateboard_01b sled_10s sleeping_bag_01b slide_04s slingshot_07s snowshoe_04s spatula_08s spoon_04s station_wagon_04s stethoscope_11s strawberry_09n submarine_09s suit_13s t-shirt_15s table_07s taillight_08s tape_recorder_01b television_12s tiara_07s tick_06s tomato_sauce_02s tongs_12s tool_10s top_hat_13s treadmill_11s tube_top_11s turkey_01s unicycle_10s vise_11s volleyball_10s wallpaper_01b walnut_02s wheat_05n wheelchair_02s windshield_09s wine_05s wok_12s'.split(' ');
+  function imagePlan(source,files,eeg){
+    const {header,lines,parse}=table(source),has=k=>header.includes(k);
+    const things=has('tot_img_number')&&has('category_name')&&!has('stim_file');
+    if(!has('onset')||!has('duration')||(!things&&!has('stim_file'))||lines.length>5000)fail('manifest');
+    if(!finite(eeg.fs)||!finite(eeg.count)||eeg.fs<1||eeg.count<1)fail('clock');
+    const paths=new Map(),byName=new Map(),ids=new Map();
+    function add(map,key,i){map.set(key,map.has(key)?-1:i)}
+    const normalize=s=>s.normalize('NFC').replaceAll('\\','/').replace(/^\.\//,'');
+    const names=files.map((f,i)=>{
+      const path=normalize(f.webkitRelativePath||f.name),parts=path.split('/'),name=parts.pop();
+      if(!/\.(png|jpe?g|webp)$/i.test(name))fail('manifest');
+      add(byName,name,i);add(paths,path,i);
+      if(parts.length>1)add(paths,[...parts.slice(1),name].join('/'),i);
+      return name
+    });
+    const seen=new Set(),rows=[],used=new Set(),missing=new Set(),triggers=[];
+    let skipped=0;
+    for(const line of lines){
+      const fields=parse(line),val=k=>fields[header.indexOf(k)]||'',type=val('trial_type');
+      if(type==='target'||type==='rest_marker'){
+        skipped++;
+        if(type==='target')triggers.push({start:number(val('onset')),type});
+        continue
+      }
+      const start=number(val('onset')),duration=number(val('duration')),sample=Math.round(start*eeg.fs);
+      if(start<0||duration<=0||!finite(start+duration)||sample>=eeg.count||start+duration>eeg.count/eeg.fs+1e-8)fail('bounds');
+      if(has('sample')&&val('sample')!=='n/a'&&number(val('sample'))!==sample)fail('sample');
+      if(seen.has(sample))fail('duplicate');
+      seen.add(sample);
+      let id=normalize(val('stim_file')),i;
+      if(things){
+        const num=number(val('tot_img_number')),cat=val('category_name');
+        if(type!=='image'||!Number.isInteger(num)||num<1||num>200||!cat.startsWith(String(num).padStart(5,'0')+'_'))fail('things');
+        id=cat;
+        const alias='stim-test'+String(num).padStart(3,'0')+'_image.jpg';
+        const original=testNames[num-1]+'.jpg';
+        if(original.slice(0,-8)!==cat.slice(6))fail('things');
+        i=byName.get(original)??byName.get(alias);
+        if(i>=0&&files[i].webkitRelativePath){
+          const folder=normalize(files[i].webkitRelativePath).split('/').at(-2);
+          if(/^\d{5}_/.test(folder)&&folder!==cat)fail('things')
+        }
+        if(ids.has(num)&&ids.get(num)!==cat)fail('things');
+        ids.set(num,cat);triggers.push({start,type})
+      }else{
+        if(!/\.(?:png|jpe?g|webp)$/i.test(id)||!id||id==='n/a'||id.length>512||id.startsWith('/')||id.includes(':')||id.split('/').includes('..'))fail('manifest');
+        i=paths.get(id)??byName.get(id.split('/').at(-1))
+      }
+      if(i===-1)fail('ambiguous');
+      if(i==null){missing.add(id);continue}
+      if(!things&&rows.length&&used.has(i)&&ids.get(i)!==id)fail('ambiguous');
+      if(!things)ids.set(i,id);
+      used.add(i);
+      rows.push({start,duration,sample,id,index:i,text:things?id.slice(6):names[i],kind:'image',name:names[i]})
+    }
+    if(missing.size)throw Object.assign(Error('missing'),{count:missing.size,first:[...missing][0]});
+    if(!rows.length)fail('manifest');
+    if(things&&eeg.name&&/_task-train/i.test(eeg.name))fail('things');
+    const marks=(eeg.events||[]).filter(e=>['image','target'].includes(e.label));
+    if(things&&marks.length&&(marks.length!==triggers.length||marks.some((e,j)=>
+      e.label!==triggers[j].type||Math.round(e.time*eeg.fs)!==Math.round(triggers[j].start*eeg.fs))))fail('triggers');
+    rows.sort((a,b)=>a.start-b.start);
+    return {rows,used:[...used],skipped,unused:files.length-used.size,checked:things?marks.length:0,things}
+  }
+  // Short event-locked waveform on the selected channel, in original sample units.
+  function imageERP(e,rows){
+    const pre=Math.round(.1*e.fs),post=Math.round(.4*e.fs);
+    if(pre<2||post<4||e.fs>16384||!rows.length||rows.length>5000)fail('rate');
+    const mean=new Float64Array(pre+post);
+    let n=0,overlap=0;
+    for(let i=0;i<rows.length;i++){
+      const s=rows[i].sample;
+      if(s<pre||s+post>e.count)continue;
+      const x=e.slice(s-pre,s+post);
+      if(x.length!==mean.length||!x.every(finite))continue;
+      let baseline=0;
+      for(let j=0;j<pre;j++)baseline+=x[j]/pre;
+      for(let j=0;j<x.length;j++)mean[j]+=x[j]-baseline;
+      if(rows[i+1]?.sample<s+post)overlap++;
+      n++
+    }
+    if(!n)fail('bounds');
+    for(let j=0;j<mean.length;j++)mean[j]/=n;
+    return {n,pre,mean,overlap}
+  }
+  // Compute the periodic FIR response once, then index it for each holdout-only shift.
+  function shifts({stim,hz},fit){
+    const {weights:w,means,baseline,split,observed,mu,sd}=fit;
+    const len=stim.length-split,lag=w.length-1,gap=Math.max(hz,lag+1);
+    if(len<2*gap+18||observed.length!==len-lag)fail('length');
+    const loop=new Float64Array(len);
+    for(let i=0;i<len;i++){
+      let v=baseline;
+      for(let j=0;j<w.length;j++)v+=w[j]*((stim[split+(i-j+len)%len]-mu)/sd-means[j]);
+      loop[i]=v
+    }
+    const rows=Array.from({length:19},(_,k)=>{
+      const shift=gap+Math.floor(k*(len-2*gap)/18);
+      const pred=Float64Array.from(observed,(_,i)=>loop[(i+lag+shift)%len]);
+      return {shift,r:correlation(observed,pred)}
+    });
+    const valid=rows.map(x=>x.r).filter(finite);
+    return {rows,n:valid.length,median:valid.length?median(valid):null,
+      wins:finite(fit.r)?valid.filter(r=>r<fit.r).length:null}
+  }
+  return {imagePlan,imageERP,shifts,pairs,matching,edges,edgePairs,fitClock,feature,bids,videoState,series,encode}
 }
 if(typeof module!=='undefined')module.exports=createEncoding;
 

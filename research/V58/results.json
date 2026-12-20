@@ -1,0 +1,499 @@
+{
+  "Alice": {
+    "people": [
+      {
+        "subject": "001",
+        "trials": 1,
+        "r": 0.025877811128799957,
+        "R2": 0.0006375412522147128,
+        "half": -0.011399443099390892,
+        "control": -0.0002248646918499273,
+        "wins": 19.0
+      },
+      {
+        "subject": "002",
+        "trials": 1,
+        "r": 0.0020236794081921463,
+        "R2": -0.0012578608746358633,
+        "half": 0.0065083745676593075,
+        "control": 0.0065083745676593075,
+        "wins": 8.0
+      },
+      {
+        "subject": "003",
+        "trials": 1,
+        "r": 0.021091527521657147,
+        "R2": 0.0003990808576870286,
+        "half": -0.002647629114118775,
+        "control": -0.010206393412150254,
+        "wins": 17.0
+      },
+      {
+        "subject": "005",
+        "trials": 1,
+        "r": -0.003913208960998914,
+        "R2": -0.0019402456805672763,
+        "half": -0.011323256401086555,
+        "control": -0.010588252461187797,
+        "wins": 11.0
+      },
+      {
+        "subject": "006",
+        "trials": 1,
+        "r": 0.03933873302450433,
+        "R2": 0.0012465496404706622,
+        "half": 0.004515648025874698,
+        "control": 0.005255713054737797,
+        "wins": 19.0
+      },
+      {
+        "subject": "007",
+        "trials": 1,
+        "r": 0.02113377895009361,
+        "R2": -9.585054615546262e-05,
+        "half": 0.007841504028701924,
+        "control": 0.0016021064537033215,
+        "wins": 17.0
+      },
+      {
+        "subject": "008",
+        "trials": 1,
+        "r": 0.06115734197406583,
+        "R2": 0.002661114722984248,
+        "half": 0.0371482075362413,
+        "control": -0.0043180582705889025,
+        "wins": 19.0
+      },
+      {
+        "subject": "009",
+        "trials": 1,
+        "r": -0.006218384214525604,
+        "R2": -0.0021286837827227956,
+        "half": -0.006856561811288538,
+        "control": -0.002539386773696714,
+        "wins": 8.0
+      },
+      {
+        "subject": "010",
+        "trials": 1,
+        "r": 0.018564315155293172,
+        "R2": -0.0005170558310725326,
+        "half": -0.011966539996484378,
+        "control": 0.0004001347911973569,
+        "wins": 15.0
+      },
+      {
+        "subject": "011",
+        "trials": 1,
+        "r": 0.04144246260024703,
+        "R2": 0.0016931606248312692,
+        "half": -0.04083104424391395,
+        "control": 0.00905107042648393,
+        "wins": 19.0
+      }
+    ],
+    "median": {
+      "r": 0.021112653235875377,
+      "R2": 0.000151615155765783,
+      "half": -0.004752095462703656,
+      "control": 8.763504967371479e-05,
+      "wins": 17.0
+    },
+    "positive_R2": 5,
+    "above_control": 8,
+    "max_error": 5.783568068906675e-15
+  },
+  "Bach": {
+    "people": [
+      {
+        "subject": "1",
+        "trials": 30,
+        "r": 0.11841971248053243,
+        "R2": 0.013456275730714284,
+        "half": 0.012216603726658053,
+        "control": -0.003191333969014681,
+        "wins": 19.0
+      },
+      {
+        "subject": "2",
+        "trials": 30,
+        "r": -0.016253379148204305,
+        "R2": -0.007010417322713791,
+        "half": 0.0018397626597428094,
+        "control": 0.0019368362207409842,
+        "wins": 6.0
+      },
+      {
+        "subject": "3",
+        "trials": 30,
+        "r": 0.04746826119060717,
+        "R2": 0.0020696065564216326,
+        "half": 0.012530102578844696,
+        "control": 0.0004999308180293883,
+        "wins": 18.0
+      },
+      {
+        "subject": "4",
+        "trials": 30,
+        "r": 0.022096501243177816,
+        "R2": -0.0022327094586142016,
+        "half": 0.007339402109025842,
+        "control": -0.00024204878071896075,
+        "wins": 11.0
+      },
+      {
+        "subject": "5",
+        "trials": 30,
+        "r": 0.026232668220737408,
+        "R2": -0.0005945492867990287,
+        "half": 0.0006323729080970574,
+        "control": 0.002994862489675121,
+        "wins": 16.0
+      },
+      {
+        "subject": "11",
+        "trials": 30,
+        "r": 0.06535808069111694,
+        "R2": 0.003486900756622391,
+        "half": 0.013620778661052404,
+        "control": -0.005758470130289977,
+        "wins": 18.0
+      },
+      {
+        "subject": "12",
+        "trials": 30,
+        "r": 0.11914585001633107,
+        "R2": 0.014011558206064922,
+        "half": 0.03444870289092548,
+        "control": -0.0050261927035356495,
+        "wins": 19.0
+      },
+      {
+        "subject": "13",
+        "trials": 30,
+        "r": 0.09508627551784436,
+        "R2": 0.0068523892565710565,
+        "half": 0.014072682850244975,
+        "control": -0.003112581983198574,
+        "wins": 19.0
+      },
+      {
+        "subject": "14",
+        "trials": 30,
+        "r": 0.10741463268639512,
+        "R2": 0.010498327148294018,
+        "half": 0.02370558951512989,
+        "control": 0.002602005476767588,
+        "wins": 19.0
+      },
+      {
+        "subject": "15",
+        "trials": 30,
+        "r": 0.09936122773462841,
+        "R2": 0.007852759397205644,
+        "half": 0.022920595768616048,
+        "control": -0.0029708262771402784,
+        "wins": 19.0
+      }
+    ],
+    "median": {
+      "r": 0.08022217810448065,
+      "R2": 0.005169645006596724,
+      "half": 0.01307544061994855,
+      "control": -0.0016064375289296196,
+      "wins": 18.5
+    },
+    "positive_R2": 7,
+    "above_control": 9,
+    "max_error": 5.662137425588298e-15
+  },
+  "THINGS": {
+    "sessions": [
+      {
+        "session": "sub-01_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 4080
+      },
+      {
+        "session": "sub-01_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-01_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-01_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-02_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-02_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-02_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-02_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-03_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-03_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-03_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-03_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-04_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-04_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-04_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-04_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-05_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-05_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-05_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-05_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-06_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-06_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-06_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-06_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-07_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-07_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-07_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-07_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-08_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-08_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-08_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-08_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-09_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-09_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-09_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-09_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-10_ses-01",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-10_ses-02",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-10_ses-03",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      },
+      {
+        "session": "sub-10_ses-04",
+        "images": 4056,
+        "unique": 200,
+        "targets": 24,
+        "markers": 0
+      }
+    ],
+    "Oz": {
+      "n": 4056,
+      "overlap": 3836,
+      "max_error_uV": 3.552713678800501e-15
+    }
+  }
+}

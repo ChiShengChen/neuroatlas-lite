@@ -58,3 +58,11 @@
 !/research/v57.py
 !/research/cnd.py
 !/research/Encoding-results.json
+
+!/V58.md
+!/research/V58/
+!/research/V58/replay.py
+!/research/V58/visual.cjs
+!/research/V58/sources.csv
+!/research/V58/results.json
+!/research/V58/trials.csv

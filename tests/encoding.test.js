@@ -59,3 +59,50 @@ test('text and audio features use the same physical bins without inventing missi
  assert.throws(()=>E.encode(txt),/variation/);
  assert.throws(()=>E.series(e,s,[],'music',14,30),/length/)
 });
+
+test('local image joins preserve repeats and correctly resolve selected paths',()=>{
+ const files=['a/cat.jpg','b/cat.jpg','dog.png'].map(webkitRelativePath=>({webkitRelativePath:'root/'+webkitRelativePath,name:webkitRelativePath.split('/').at(-1)}));
+ const p=E.imagePlan('onset,duration,stim_file,sample\n1,.1,b/cat.jpg,100\n0,.1,a/cat.jpg,0\n3,.1,b/cat.jpg,300',files,{fs:100,count:400});
+ assert.deepEqual(p.rows.map(x=>x.index),[0,1,1]);assert.equal(p.unused,1);assert.equal(p.checked,0);
+ assert.throws(()=>E.imagePlan('onset,duration,stim_file\n1,.1,cat.jpg',files,{fs:100,count:500}),/ambiguous/)
+});
+test('image timing, malformed IDs, ambiguous files and dangerous paths fail closed',()=>{
+ const check=(row)=>E.imagePlan('onset,duration,stim_file,sample\n'+row,[{name:'a.jpg'}],{fs:100,count:400});
+ assert.throws(()=>check('1,.1,a.jpg,101'),/sample/);
+ assert.throws(()=>check('1,.1,b.jpg,100'),e=>e.message==='missing'&&e.first==='b.jpg');
+ assert.throws(()=>check('1,.1,a.jpg,100\n1,.1,a.jpg,100'),/duplicate/);
+ assert.throws(()=>check('1,.1,y/a.jpg,100\n2,.1,x/a.jpg,200'),/ambiguous/);
+ for(const path of ['/a.jpg','../a.jpg','file:/a.jpg','blob:any/a.jpg','no.wav','n/a'])assert.throws(()=>check('1,.1,'+path+',100'));
+ for(const row of ['4,.1,a.jpg,400','0,0,a.jpg,0','1,-1,a.jpg,100'])assert.throws(()=>check(row),/bounds/)
+});
+test('THINGS test ID selects exact original or alias, skips targets and checks EEG triggers',()=>{
+ const table='onset,duration,trial_type,tot_img_number,category_name\n.2,.1,image,5,00005_banana\n.4,.1,target,n/a,n/a';
+ const eeg={fs:1000,count:500,events:[{label:'image',time:.2},{label:'target',time:.4}]};
+ const run=(name,t=table)=>E.imagePlan(t,[{name}],eeg);
+ for(const name of ['banana_09s.jpg','stim-test005_image.jpg']){
+  const p=run(name);assert.equal(p.rows[0].text,'banana');assert.equal(p.checked,2);assert.equal(p.skipped,1)
+ }
+ assert.throws(()=>run('banana_08s.jpg'),/missing/);
+ assert.throws(()=>run('banana_09s.jpg',table.replace('5,00005','6,00005')),/things/);
+ assert.throws(()=>run('banana_09s.jpg',table.replace('.4,.1,target','.3,.1,target')),/triggers/);
+ assert.throws(()=>run('banana_09s.jpg',table.replace('banana','banana2')),/things/)
+});
+test('image ERP baseline, edge exclusion, overlap and response scale',()=>{
+ const e=signal(100,3,(_,i)=>5+(i===100||i===130?7:0));
+ const m=E.imageERP(e,[0,100,130,290].map(sample=>({sample})));
+ assert.equal(m.n,2);assert.equal(m.overlap,1);assert.equal(m.mean.length,50);
+ near(m.mean[m.pre],7);near(m.mean[0],0);
+ assert.throws(()=>E.imageERP(e,[{sample:299}]),/bounds/)
+});
+test('19 circular holdout shifts agree with an explicit held-out rotation and refit',()=>{
+ const orig={stim:Float64Array.from({length:641},(_,i)=>Math.sin(i*.131)+Math.cos(i**2)),hz:32,a:0};
+ orig.target=orig.stim.map((_,i)=>orig.stim[i-4]||0);
+ const fit=E.encode(orig,32,.1),c=E.shifts(orig,fit);
+ assert.equal(c.n,19);assert.equal(c.wins,19);assert.equal(c.rows[9].shift,fit.shift);near(c.rows[9].r,fit.shifted);
+ for(const {r,shift} of c.rows){
+  const {split}=fit,stim=orig.stim.slice(),n=stim.length-split;
+  assert.ok(shift>=33&&n-shift>=33);
+  for(let j=0;j<n;j++)stim[j+split]=orig.stim[split+(j+shift)%n];
+  near(E.encode({...orig,stim},32,.1).r,r)
+ }
+});
