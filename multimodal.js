@@ -336,12 +336,17 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       pause();invalidate();
       const [mode,name,source]=predictors.find(x=>x[0]===selectedPredictor);
       try{
-        const signal=eeg(),m=E.encode(E.series(signal,source,shown(),mode,a,b),lagBins,ridge);
+        const signal=eeg(),data=E.series(signal,source,shown(),mode,a,b),m=E.encode(data,lagBins,ridge),ctrl=E.shifts(data,m);
         const {weights:coefficients}=m;
         const stats=box(output,'mmScores');
         for(const [title,val] of [[T('測試相關 r','Test r'),fmt(m.r,4)],['R²',fmt(m.r2,4)],[T('錯位對照 r','Shifted r'),fmt(m.shifted,4)],[T('訓練 / 測試點數','Train / test bins'),m.train+' / '+m.test]]){
           const card=box(stats,'mmScore');el(card,'span',title);el(card,'b',val)
         }
+        const shifts=bar(output);
+        el(shifts,'strong',T('錯位對照中位數 r ','Median shifted r ')+fmt(ctrl.median,4));
+        el(shifts,'span',T('測試 r 嚴格勝過 ','Test r beats ')+(ctrl.wins??'—')+' / '+ctrl.n+T(' 次有效錯位。此為描述性比較。',' valid shifts. Descriptive only.'));
+        btn(shifts,T('錯位對照 CSV','Shifts CSV'),()=>host.saveCSV([['shift_bins','shift_s','shift_r','test_r','channel','predictor','lambda','test_start_s'],
+          ...ctrl.rows.map(q=>[q.shift,q.shift/m.hz,q.r??'',m.r??'',signal.name,name,m.lambda,m.a+m.start/m.hz])],'Encoding-shifts'),'shift-csv');
         const split=box(output,'mmCurves'),pred=box(split,'mmCard'),coeff=box(split,'mmCard');
         const h=bar(pred);el(h,'strong',T('測試 EEG','Held-out EEG')+' · '+signal.name).style.color=colors[0];
         el(h,'span',T('預測值','Prediction')).style.color=colors[1];
@@ -377,7 +382,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
         },'pred-csv');
         btn(action,T('下載延遲權重','Export lag weights'),()=>host.saveCSV([['lag_ms','weight_uV_per_SD','lag_mean_z','stim_mean','stim_sd','train_mean_uV','lambda','predictor','channel'],
           ...Array.from(coefficients,(w,i)=>[i*1000/m.hz,w,m.means[i],m.mu,m.sd,m.baseline,m.lambda,name,signal.name])],'Encoding-weights'),'weight-csv');
-        note(output,T('R² 以訓練平均值為基準，負值表示預測更差。錯位對照將測試刺激循環平移半段，僅供參照。改參數後重測屬探索性分析。','R² compares with the training mean. Negative values indicate worse predictions. The control shifts only the test stimulus by half its length. Retuning after inspection is exploratory.'));
+        note(output,T('R² 以訓練平均值為基準，負值表示預測更差。另將測試刺激循環平移 19 次，包含半段錯位。勝出次數不代表顯著性。改參數後重測屬探索性分析。','R² compares with the training mean. Negative values indicate worse predictions. The 19 circular test shifts include a half-length shift. Counts are not significance tests. Retuning after inspection is exploratory.'));
         note(output,T('這是時間反應函數（TRF）。文字起點與字元數描述節奏，不推測語意或因果。請先確認兩端時鐘，至少保留 20 秒重疊資料。','The temporal response function (TRF) models timing, including cue counts or lengths. It cannot establish meaning or causality. Verify clock alignment and retain at least 20 s of overlap.'))
       }catch(e){output.textContent=problem(e)}
     }
@@ -395,6 +400,122 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   }
   function refreshEncoding(){
     const node=modelPane?.querySelector('.mmModel');if(node){node.replaceChildren();encodingPanel(node)}
+  }
+
+  let photos=null,photoPane,tableFile,photoFiles=[],paintERP,photoStatus;
+  function freePhotos(){
+    if(photos)for(const url of photos.urls.values())URL.revokeObjectURL(url);
+    photos=null;tableFile=null;photoFiles=[];paintERP=null
+  }
+  function photoTools(){
+    const expanded=photoPane?.open;
+    photoPane=el(panel,'details','','mmVisual');photoPane.open=!!expanded;
+    const header=T('圖片事件與誘發電位','Image events & evoked potentials');
+    el(photoPane,'summary',header+(photos?' · '+photos.rows.length:''));
+    note(photoPane,T('先開啟 EEG，再選事件表和圖片。用秒填寫 onset、duration、stim_file。THINGS-EEG2 測試集可直接選原始事件 TSV 和解壓後的 test_images。','Open EEG first. Supply onset and duration in seconds plus stim_file. For THINGS-EEG2 test runs, use the events TSV and extracted test_images folder.'));
+    const inputs=bar(photoPane),out=el(photoPane,'div','','mmMsg');
+    out.setAttribute('role','status');out.style.overflowWrap='anywhere';photoStatus=out;
+    function pick(title,key,accept,multi,folder=false){
+      const n=el(inputs,'input');n.type='file';n.hidden=true;n.accept=accept;n.multiple=multi;n.dataset.mm='file-'+key;
+      if(folder)n.webkitdirectory=true;
+      const b=btn(inputs,title,()=>{if(!busy)n.click()},key);
+      n.onchange=()=>{
+        if(!n.files.length||busy)return;
+        if(multi)photoFiles=Array.from(n.files).filter(f=>/\.(png|jpe?g|webp)$/i.test(f.name));
+        else tableFile=n.files[0];
+        n.value='';update()
+      };
+      return b
+    }
+    pick(T('1  事件表','1  Events'),'manifest','.csv,.tsv',false);
+    pick(T('2  選圖片','2  Images'),'photos','image/png,image/jpeg,image/webp',true);
+    if('webkitdirectory' in document.createElement('input'))pick(T('或選資料夾','Or folder'),'folder','',true,true);
+    const apply=btn(inputs,photos?T('驗證並替換','Check & replace'):T('驗證並對齊','Check & align'),join,'join');
+    apply.className='vhot';
+    function update(){
+      out.textContent=(tableFile?.name||'CSV / TSV')+'  ·  '+photoFiles.length+T(' 張圖片',' images');
+      apply.disabled=!tableFile||!photoFiles.length
+    }
+    update();
+    async function join(){
+      if(busy||!tableFile||!photoFiles.length)return;
+      const key=++job,urls=new Map();busy=true;pause();apply.disabled=true;
+      try{
+        if(tableFile.size>4194304||photoFiles.length>500||photoFiles.reduce((n,f)=>n+f.size,0)>64*1048576)throw Error('size');
+        const src=await tableFile.text();
+        if(key!==job)throw Error('cancel');
+        const plan=E.imagePlan(src,photoFiles,file);
+        for(const i of plan.used){
+          const f=photoFiles[i],probe=new Image();
+          if(!/^image\/(jpeg|png|webp)$/.test(f.type))throw Error('image');
+          const url=URL.createObjectURL(f);urls.set(i,url);
+          probe.src=url;await probe.decode();
+          if(key!==job)throw Error('cancel');
+          if(probe.naturalWidth*probe.naturalHeight>24000000)throw Error('size');
+          photoStatus.textContent=T('檢查圖片 ','Checking images ')+urls.size+' / '+plan.used.length
+        }
+        for(const r of plan.rows)r.url=urls.get(r.index);
+        prepare();freePhotos();photos={...plan,urls};render();seek(photos.rows[0].start)
+      }catch(e){
+        for(const url of urls.values())URL.revokeObjectURL(url);
+        if(key!==job)return;
+        const messages={
+          sample:['樣本編號和時間不符。','Sample and onset disagree.'],
+          bounds:['事件超出 EEG 範圍，或長度不正確。','Event out of bounds or invalid duration.'],
+          duplicate:['同一取樣點有多個圖片事件。','Multiple images at one sample.'],
+          ambiguous:['檔名有歧義，請確認路徑或移除重複檔名。','Ambiguous name. Check paths or remove duplicates.'],
+          things:['請核對 THINGS 測試集編號與類別。','Check THINGS test IDs and categories.'],
+          triggers:['EEG 內建標記不符，請核對場次。','EEG markers disagree. Check the session.'],
+          size:['上限為 500 張共 64 MiB，每張 24 MP，表格 4 MiB。','Limit 500 images, 64 MiB total, 24 MP each and a 4 MiB table.']
+        };
+        photoStatus.textContent=e.message==='missing'?T('缺圖 ','Missing images ')+e.count+' · '+e.first:
+          T(...(messages[e.message]||['請檢查欄位、檔案與圖片格式。','Check columns, files and image format.']))
+      }finally{if(key===job){busy=false;const current=panel.querySelector('[data-mm="join"]');if(current)current.disabled=!tableFile||!photoFiles.length}}
+    }
+    paintERP=null;
+    if(!photos&&!demo)return;
+    const {rows,used,checked,unused,skipped}=photos||{
+      rows:cues.filter(r=>r.shape).map(r=>({...r,sample:Math.round(r.start*file.fs),id:r.text,name:''})),
+      used:[...new Set(cues.map(r=>r.shape))],checked:0,unused:0,skipped:0
+    };
+    if(!rows.length)return;
+    if(!tableFile&&!photoFiles.length)out.textContent=demo?T('合成示範 · 符號與 EEG，僅供操作練習。','Synthetic symbols and EEG for practice only.'):checked?T('已逐筆核對 EEG 標記 ','EEG markers verified ')+checked:T('檔名與時間範圍已核對，未比對 EEG 觸發。','Names and bounds checked. EEG triggers unverified.');
+    const stats=box(photoPane,'mmScores');
+    for(const [k,v] of [[T('呈現次數','Presentations'),rows.length],[T('圖片數','Unique images'),used.length],[T('略過事件','Skipped events'),skipped],[T('未使用圖片','Unused images'),unused]]){
+      const card=box(stats,'mmScore');el(card,'span',k);el(card,'b',v)
+    }
+    const row=bar(photoPane),jump=d=>seek((d<0?rows.findLast(r=>r.start<pos-1e-7)||rows[0]:rows.find(r=>r.start>pos+1e-7)||rows.at(-1)).start);
+    btn(row,T('上一張','Previous'),()=>jump(-1),'photo-prev');
+    btn(row,T('下一張','Next'),()=>jump(1),'photo-next');
+    if(photos)btn(row,T('配對表 CSV','Matches CSV'),()=>host.saveCSV([['onset','duration','sample','stim_file','image_id','fs_hz','eeg_markers_checked'],
+      ...rows.map(r=>[r.start,r.duration,r.sample,photos.things?r.name:r.id,r.id,file.fs,checked])],'Image-events'),'photo-csv');
+    if(photos)btn(row,T('移除配對','Remove set'),()=>{if(!busy){freePhotos();render()}},'photo-clear');
+    const card=box(photoPane,'mmCard'),top=bar(card),e=eeg();
+    if(photos&&file.sample)note(card,T('主檔仍為合成 EEG，請勿作研究解讀。','Main EEG is synthetic. Do not interpret this as a recorded response.'));
+    el(top,'strong',T('全場圖片平均波形','All image trials')+' · '+e.name);
+    const result=box(card,'mmBar'),canvas=el(card,'canvas','','mmPrediction');
+    canvas.style.cursor='default';canvas.setAttribute('aria-label',T('圖片事件平均電位','Image event mean voltage'));
+    let avg;
+    function draw(){
+      if(!photoPane.open||!open||!canvas.isConnected)return;
+      const g=ctx(canvas);if(!g)return;
+      if(!avg){
+        try{avg=E.imageERP(e,rows)}catch{canvas.hidden=true;result.textContent=T('取樣率過低或沒有完整時窗。','Low sampling rate or no complete epochs.');return}
+        const {mean,pre,n,overlap}=avg;
+        el(result,'span',n+' / '+rows.length+T(' 個完整時窗，含下一張圖 ',' complete windows, including next image ')+overlap);
+        btn(top,T('波形 CSV','ERP CSV'),()=>host.saveCSV([['ms','mean_uV','channel','n','next_image_in_window'],
+          ...Array.from(mean,(x,i)=>[(i-pre)*1000/e.fs,x,e.name,n,overlap])],'Image-ERP'),'erp-csv')
+      }
+      const {c,w,h}=g,{mean:v,pre}=avg,m=Math.max(.01,...v.map(Math.abs)),X=i=>10+(w-20)*i/(v.length-1),Y=y=>h/2-y*(h-48)/(2*m);
+      c.fillStyle='#20364b';c.fillRect(10,20,X(pre)-10,h-40);
+      line(c,10,Y(0),w-10,Y(0),'#46627d');line(c,X(pre),19,X(pre),h-20,'#faba69');
+      c.beginPath();v.forEach((y,i)=>c.lineTo(X(i),Y(y)));c.strokeStyle=colors[0];c.lineWidth=1.8;c.stroke();
+      text(c,'±'+fmt(m,2)+' µV',w-10,10,'#a6c4db','right');
+      text(c,T('圖片起點','Image onset'),X(pre),10,'#faba69','center');
+      for(const i of [0,pre,v.length-1])text(c,Math.round((i-pre)*1000/e.fs)+' ms',X(i),h-9,'#a6c4db',i===0?'left':i===pre?'center':'right')
+    }
+    photoPane.ontoggle=draw;paintERP=draw;requestAnimationFrame(draw);
+    note(card,T('各次以刺激前 100 ms 校正基線，取至刺激後 400 ms。快速連播時反應會重疊，不能歸因於單張圖片。','Each epoch uses a 100 ms pre-onset baseline and extends 400 ms after onset. Rapid presentations mix responses across images.'))
   }
 
   function addExample(){
@@ -418,7 +539,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   }
   function release(list){for(const c of list)if(c.url)URL.revokeObjectURL(c.url)}
   function clear(){
-    pause();clearMedia();job++;busy=false;release(cues);tracks=[];cues=[];demo=false;cuePage=0;offset=0;filter='all';drag=null
+    pause();freePhotos();clearMedia();job++;busy=false;release(cues);tracks=[];cues=[];demo=false;cuePage=0;offset=0;filter='all';drag=null
   }
   function reset(s,example=false){
     clear();file=s.file;idx=s.idx;
@@ -535,6 +656,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       return toneName(s)+' '+(v==null?'—':fmt(v,s.pcm?4:2)+' '+unitOf(s))
     }).join('    ·    ');
     const now=cues.filter(z=>{const t=pos-(z.link?offset:0);return z.start<=t&&t<z.start+z.duration});
+    if(photos){const cue=photos.rows.findLast(r=>r.start<=pos&&pos<r.start+r.duration);if(cue)now.push(cue)}
     const image=now.filter(v=>v.url||v.shape).sort((x,y)=>x.start-y.start).at(-1);
     const desc=now.map(captionText).join(' · ')||T('此刻沒有提示','No cue at this time');
     if(desc!==caption.textContent)caption.textContent=desc;
@@ -578,13 +700,13 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       const start=X(movie.offset),end=X(M.at(movie.duration,movie));
       c.fillStyle='#c391ff';c.fillRect(start,h-19,end-start,3)
     }
-    for(const v of shown()){
+    for(const v of shown().concat(photos?.rows||[])){
       if(v.start>=right||v.start+v.duration<=left)continue;
       const x=Math.max(0,X(v.start)),end=Math.min(w,X(v.start+v.duration)),y=h-(v.kind==='image'?38:58);
       c.fillStyle=v.kind==='image'?'#674d91':v.kind==='event'?'#316e6a':'#2d5383';c.fillRect(x,y,Math.max(2,end-x-1),18);
       if(end-x>22)text(c,captionText(v).slice(0,56),x+4,y+9,'#f3f6ff','left',11,end-x-8)
     }
-    if(!cues.length)text(c,T('尚無文字或影像標記','No text or image cues'),w/2,h-34,'#839bb6','center');
+    if(!photos&&!cues.length)text(c,T('尚無文字或影像標記','No text or image cues'),w/2,h-34,'#839bb6','center');
     text(c,sec(b-a),w/2,h-10,'#9cc3d5','center')
   }
   function bindWave(){
@@ -840,6 +962,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     input(imports,T('＋ 影片','+ Video'),'video','video/*,.mp4,.webm,.mov');
     input(imports,T('＋ 特徵','+ Feature'),'feature','.csv,.tsv');
     input(imports,T('＋ 圖片','+ Images'),'image','image/png,image/jpeg,image/webp',true);
+    btn(imports,T('圖片事件表','Image events'),()=>{photoPane.open=true;photoPane.scrollIntoView({block:'nearest'})},'photo-open');
     if(demo){
       btn(imports,T('清除示範','Clear demo'),()=>{clear();render()},'clear');
       note(panel,T('合成示範含肌電、樂句與動作提示。加入自己的軌道會清除示範軌，保留目前 EEG。','Synthetic EMG, music and movement cues. Adding a track replaces the examples and keeps the current EEG.'))
@@ -870,6 +993,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     btn(toolsBar,T('讀取主視窗','From EEG'),()=>{const s=host.state();view(s.start,s.span);select(left,right)},'pull');
     btn(toolsBar,T('套用至主視窗','To EEG'),()=>{pause();host.jump(a,Math.max(2,b-a),idx)},'apply');
     note(panel,T('點波形定位，拖曳選取 A–B。每軌獨立刻度。波形視窗上限 60 秒，主視窗依原有範圍調整。','Click to seek or drag to select A–B. Each lane has its own scale. The view spans up to 60 s. Main EEG window limits apply.'));
+    photoTools();
     control=el(panel,'details');control.open=!!alignOpen;
     el(control,'summary',T('軌道與同步','Tracks & sync')+' · '+(tracks.length+Number(!!movie)));align(control);
     details=el(panel,'details');details.open=!!expanded;
@@ -880,7 +1004,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     let width;
     new ResizeObserver(([entry])=>{
       const w=entry.contentRect.width;
-      if(open&&w&&width!==w){width=w;paint();cursor();analyze();plotRedraw?.()}
+      if(open&&w&&width!==w){width=w;paint();cursor();analyze();plotRedraw?.();paintERP?.()}
     }).observe(panel)
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
