@@ -273,8 +273,13 @@ const Charts=(()=>{
       for(let i=0;i<=4;i++)text(c,fmt(high-span*i/4),x+14,y+i*barH/4,'left');
     }
     el.hit=(x,y)=>{
-      for(const p of points) if(Math.hypot(x-cx-r*p.xy[0],y-cy-r*p.xy[1])<(small?12:16))
-        return {text:p.name+'   ·   '+fmt(p.value)+' '+unit,index:p.i};
+      // Resolve overlapping touch targets by distance rather than file order.
+      let p=null,best=small?12:16;
+      for(const q of points){
+        const dist=Math.hypot(x-cx-r*q.xy[0],y-cy-r*q.xy[1]);
+        if(dist<best){best=dist;p=q}
+      }
+      if(p)return {text:p.name+'   ·   '+fmt(p.value)+' '+unit,index:p.i};
     };
   }
 

@@ -62,7 +62,7 @@ function createDesk(host,extension,editExtension){
   const root=el('section',null,'v18');root.id='desk';root.dataset.verbatim='';
   $('overview').before(root);
   const strip=el('div',root,'vstrip'),head=el('div',strip,'vbar'),badge=el('strong',head,'vbadge');
-  badge.textContent='V28';label(el('b',head),'全段鳥瞰','Recording overview');
+  badge.textContent='V29';label(el('b',head),'全段鳥瞰','Recording overview');
   const extent=el('span',head,'vmeta'),tools=el('div',head,'vtools');
   const sky=el('canvas',strip,'vsky'),foot=el('div',strip,'vbar'),
     play=button(foot,'▶','▶',toggle),readout=el('output',foot),seek=el('input',foot,'vseek');
