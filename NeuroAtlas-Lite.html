@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e15">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7lcId+Ikr2TYEhNYCbwgmo3dqnRvM9A8H2rb/GYB5Q=' 'sha256-tfWaWiVCI+Rt1uktpIhjxzERqxvMkg2P+ilcgQZVtK0=' 'sha256-iHzLmAr1O9RmJpNI/1PP/GGrVbEKshtoJb6C7qpOOOM=' 'sha256-HzZYGal1k82l59QUekoBENEQHnT4ou0rrByrjUIQOts=' 'sha256-D5T/kaVDz24CKVCoXkY3W0VKNlLEPUwmNANf/VuJZzI=' 'sha256-uXjhOYRlo3loWfCl91ykJiULGHuY1ROcXQ5KUw6QbxE=' 'sha256-LNZpbVQqRavNRZgGDKLCmFHV9CGtlMDv7qTH5qlOFh8=' 'sha256-QPberroGrWV33WQNOYKOG0/b+QXIuesp4nv6lOFBO+0=' 'sha256-NbpobObwqn+Z5OrgsadZSXiVU8aRlUCCaSyhSa6Rj/k=' 'sha256-C/+/0izERP4A7STQlV7sA+8UeV9I69kZYbZg26vOeoo=' 'sha256-/POE+i7HZV9UM2+Yk2FLOnymm6XmFije8uMtkdQvhJM=' 'sha256-cFM0Cx8O61m2Ni+ly1KT8NUG7WfP2moWuwKi/NDkc8k=' 'sha256-bNMHUMfY+iL3CjQrEZKV12AkFXGUj3kPeQN2jnIpYp4=' 'sha256-RMMM45eRW5RtaJ9eX+KPfr5GuoQQTk1aICAmxKz9OqQ=' 'sha256-o8PMzVKOKGxloS2aSy/XKKcTDbBT3gBcNPSduiBe4Kk=' 'sha256-MqD9kPlX0LVVb6Xtf8U+aQmpi16kF+99938juUuvnqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7lcId+Ikr2TYEhNYCbwgmo3dqnRvM9A8H2rb/GYB5Q=' 'sha256-3CruH7gTs+XVFmpMIdxg5Okm7rJyb/NoIUuaP/fZRJw=' 'sha256-iHzLmAr1O9RmJpNI/1PP/GGrVbEKshtoJb6C7qpOOOM=' 'sha256-HzZYGal1k82l59QUekoBENEQHnT4ou0rrByrjUIQOts=' 'sha256-hkwofskErWQVvUfYdvDN4UeTFikiCUQy1/b92DwifnA=' 'sha256-uXjhOYRlo3loWfCl91ykJiULGHuY1ROcXQ5KUw6QbxE=' 'sha256-LNZpbVQqRavNRZgGDKLCmFHV9CGtlMDv7qTH5qlOFh8=' 'sha256-QPberroGrWV33WQNOYKOG0/b+QXIuesp4nv6lOFBO+0=' 'sha256-NbpobObwqn+Z5OrgsadZSXiVU8aRlUCCaSyhSa6Rj/k=' 'sha256-BGCLUtQK+JYbvD/R35myHqPcNxaZSC0hEth7F8SH15k=' 'sha256-/POE+i7HZV9UM2+Yk2FLOnymm6XmFije8uMtkdQvhJM=' 'sha256-cFM0Cx8O61m2Ni+ly1KT8NUG7WfP2moWuwKi/NDkc8k=' 'sha256-bNMHUMfY+iL3CjQrEZKV12AkFXGUj3kPeQN2jnIpYp4=' 'sha256-H+jF7jjsO9OEl9raRi/eBOUcqDReSvZBrhVbz4gnHIU=' 'sha256-vjS/TgiVRXlKYfeXE685nDd+zENfmrPiye2P75QV9/I=' 'sha256-o8PMzVKOKGxloS2aSy/XKKcTDbBT3gBcNPSduiBe4Kk=' 'sha256-MqD9kPlX0LVVb6Xtf8U+aQmpi16kF+99938juUuvnqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="在裝置上開啟 EDF、BDF 或 CSV 腦波資料，旋轉 3D 頻譜、瀏覽多通道波形與五頻段頭皮圖。內建 19 通道合成示範。" data-description="description">
 <meta name="referrer" content="no-referrer">
 <title data-msg="pageTitle">NeuroAtlas Lite · 腦波圖譜</title>
@@ -626,6 +626,26 @@ html[lang=en] .meta span+span:before{margin-right:9px}
 @media(max-width:880px){.mmSplit{grid-template-columns:minmax(0,1fr)}.mmPanel{padding:12px}.mmPanel .mmBar button{font-size:13px}}
 @media(max-width:650px){.mmStage{grid-template-columns:minmax(0,1fr);gap:6px}.mmMonitor{grid-template-rows:110px;grid-template-columns:40% minmax(0,1fr)}.mmImage span{font-size:46px}.mmCaption{display:grid;align-items:center;padding:8px;font-size:15px}.mmPanel{padding:10px;scroll-margin-top:16px}.mmPanel .mmBar{gap:6px}.mmPanel .mmBar .vseek{flex-basis:100%}.mmCard{padding:9px}.mmPanel .mmBar button{min-height:36px}.mmPanel .mmBar input[type=number]{max-width:80px}.mmPanel .mmBar label{font-size:12px}.mmPanel .mmBar .mmClose{margin-left:0}.mmPanel .mmTag{order:5}}
 .mmPanel .mmRead{font:12px/1.55 var(--mono);color:#bacde0;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+
+/* V57 media, clock alignment and encoding */
+.mmPanel .mmSyncGrid,.mmPanel .mmCurves,.mmPanel .mmScores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.mmPanel .mmCurves{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.mmPanel .mmScores{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mmPanel .mmScore{padding:12px 14px;border-radius:10px;background:#122637;min-width:0;display:grid;gap:4px}
+.mmPanel .mmScore span{font-size:14px;color:#b8cce1}.mmPanel .mmScore b{font:600 20px var(--mono);color:#82ead8}
+.mmPanel .mmSyncGrid label,.mmPanel .mmEncoding label,.mmPanel .mmClock label,.mmPanel details p{font-size:14px;color:#b8cce1}
+.mmPanel textarea{display:block;width:100%;border:1px solid #39516b;color:#e0eaf5;border-radius:8px;padding:10px;background:#0e1925;resize:vertical;font:14px/1.35 var(--mono)}
+.mmPanel .mmReport{color:#ffdaa2}.mmPanel .mmReport strong{color:#9eedde}
+.mmPanel .mmPrediction{height:158px;width:100%;display:block;margin-top:8px}.mmPanel .mmPrediction:first-of-type{cursor:crosshair}
+.mmPanel .mmMonitor:not(.mmHasVideo) .mmVideo,.mmPanel .mmHasVideo .mmImage:has(span){display:none}
+.mmPanel .mmHasVideo{position:relative}.mmPanel .mmVideo{display:grid;min-height:0;background:#020810;place-items:center;position:relative}
+.mmPanel .mmVideo video{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.mmPanel .mmHasVideo .mmImage{position:absolute;top:6px;right:6px;width:26%;height:28%;border:1px solid #80dacd}
+.mmPanel .mmStage:has(video){grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr)}
+.mmPanel .mmVideoRow{font-size:14px}.mmPanel .mmVideoRow>span{margin-right:auto}.mmPanel .mmVideoRow>strong{max-width:100%;overflow-wrap:anywhere}
+.mmPanel .mmClock summary,.mmPanel .mmEncoding summary{font-size:15px;color:#93e5d9;font-weight:600}
+@media(max-width:760px){.mmPanel .mmScores{grid-template-columns:repeat(2,minmax(0,1fr))}.mmPanel .mmSyncGrid,.mmPanel .mmCurves,.mmPanel .mmStage:has(video){grid-template-columns:minmax(0,1fr)}
+.mmPanel .mmStage:has(video) .mmMonitor{grid-template-rows:minmax(140px,45vw) auto;grid-template-columns:1fr}.mmPanel .mmHasVideo .mmCaption{min-height:40px}.mmPanel .mmScore{padding:10px}.mmPanel .mmScore b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -1187,6 +1207,9 @@ const Records = (() => {
     result.format=(bdf?'BDF':'EDF')+(/\+[CD]/.test(code)?'+':'');
     result.excluded=all.filter(x=>!x.annotation&&!channels.includes(x)).map(x=>x.label);
     result.auxiliary=extra.map(track);
+    // Non-voltage sync channels keep their digital counts and never enter EEG analysis.
+    result.sync=all.filter(x=>!x.annotation&&!units(dim[x.i])&&/^(?:STI[ _]?\d*|TTL|TRIG|STATUS|SYNC|PHOTO)/i.test(x.label))
+      .map(ch=>({...track({...ch,scale:1,bias:0}),digital:true}));
     result.slice=(a,b,only)=>channels.map((ch,i)=>only===undefined||i===only?read(ch,a,b):null);
     const tal=all.filter(x=>x.annotation);
     if(tal.length){
@@ -1227,13 +1250,14 @@ const Records = (() => {
     const scale=units(unit);
     check(scale,'badUnits');
     const columns=header.map((s,i)=>({name:s.replace(/\s*[(\[](?:[umµμn]?V)[)\]]$/i,''),i})).filter(x=>x.i!==time&&!/^sample(_?index)?$|^index$/i.test(x.name));
-    const used=columns.filter(x=>!aux(x.name)||mode==='tracks');
-    const extra=mode==='tracks'?[]:columns.filter(x=>/^(?:EMG|[LRHV]?EOG|ECG|EKG|EXG)/.test(key(x.name))).slice(0,16);
+    const isPulse=x=>/^(?:TTL|TRIG|STATUS|SYNC|PHOTO)/i.test(x.name);
+    const used=columns.filter(x=>mode==='tracks'||(!isPulse(x)&&!aux(x.name)));
+    const extra=mode==='tracks'?[]:columns.filter(x=>isPulse(x)||/^(?:EMG|[LRHV]?EOG|ECG|EKG|EXG)/.test(key(x.name))).slice(0,16);
     const names=used.map(x=>x.name);
     meta(names,fs,lines.length);
     const data=names.map(()=>new Float32Array(lines.length));
     const factorFor=x=>units((header[x.i].match(/[(\[]([umµμn]?V)[)\]]$/i)||[])[1]||unit);
-    for(const x of extra){x.data=new Float32Array(lines.length);x.scale=factorFor(x)}
+    for(const x of extra){x.data=new Float32Array(lines.length);x.scale=isPulse(x)?1:factorFor(x)}
     const scales=used.map(x=>mode==='tracks'?factorFor(x):scale);
     let last;
     for(let i=0;i<lines.length;i++){
@@ -1257,8 +1281,9 @@ const Records = (() => {
     }
     const track=(name,x)=>({name,fs,count:x.length,duration:x.length/fs,slice:(a,b)=>x.subarray(a,b)});
     if(mode==='tracks')return data.map((x,i)=>track(names[i],x));
-    const auxiliary=extra.filter(x=>!x.invalid).map(x=>track(x.name,x.data));
-    return {...memory(names,fs,data,'CSV'),auxiliary,excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
+    const sync=extra.filter(x=>!x.invalid&&isPulse(x)).map(x=>({...track(x.name,x.data),digital:true}));
+    const auxiliary=extra.filter(x=>!x.invalid&&!isPulse(x)).map(x=>track(x.name,x.data));
+    return {...memory(names,fs,data,'CSV'),sync,auxiliary,excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
   }
   return {demo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();
@@ -1787,7 +1812,7 @@ function createDesk(host,extension,editExtension){
   const root=el('section',null,'v18');root.id='desk';root.dataset.verbatim='';
   $('overview').before(root);
   const strip=el('div',root,'vstrip'),head=el('div',strip,'vbar'),badge=el('strong',head,'vbadge');
-  badge.textContent='V56';label(el('b',head),'全段鳥瞰','Recording overview');
+  badge.textContent='V57';label(el('b',head),'全段鳥瞰','Recording overview');
   const extent=el('span',head,'vmeta'),tools=el('div',head,'vtools');
   const sky=el('canvas',strip,'vsky'),foot=el('div',strip,'vbar'),
     play=button(foot,'▶','▶',toggle),readout=el('output',foot),seek=el('input',foot,'vseek');
@@ -3001,7 +3026,7 @@ function createDeckUI(api){
   const labelOf={frontal:['額區','Frontal'],central:['中央','Central'],temporal:['顳區','Temporal'],parietal:['頂區','Parietal'],occipital:['枕區','Occipital'],other:['其他','Other']};
   const groupName=r=>T(...(labelOf[r]||labelOf.other));
   const bar=elx(null,'djbar djrow');root.prepend(bar);
-  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V56'),transport=row(bar,'djtransport');
+  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V57'),transport=row(bar,'djtransport');
   for(const [key,z,e] of [['home','儀表板','Dashboard'],['studio','編輯室','Studio'],['perform','演出','Performance']]){
     buttons[key]=button(modes,z,e,()=>switchMode(key));buttons[key].dataset.entry=key
   }
@@ -3942,7 +3967,220 @@ function installBenchmarks(api){
  })
 }
 </script>
-<script>/* V56 | Common time in EEG seconds. Track samples stay on their own clocks. */
+<script>/* V57. Pure clock, event and FIR calculations shared by the desktop and Lite builds. */
+'use strict';
+function createEncoding(M){
+  const finite=Number.isFinite,fail=k=>{throw Error(k)},bound=(x,a,b)=>Math.min(b,Math.max(a,x));
+  function table(source){
+    const lines=source.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(x=>x.trim()&&!x.startsWith('#'));
+    if(lines.length<2)fail('format');
+    const sep=lines[0].includes('\t')?'\t':',';
+    function fields(line){
+      const out=[];let q=false,col='';
+      for(let i=0;i<line.length;i++){
+        if(line[i]==='"'){
+          if(q&&line[i+1]==='"'){col+='"';i++}else q=!q
+        }else if(!q&&line[i]===sep){out.push(col.trim());col=''}
+        else col+=line[i]
+      }
+      if(q)fail('format');out.push(col.trim());return out
+    }
+    const header=fields(lines.shift()).map(v=>v.toLowerCase());
+    if(new Set(header).size!==header.length||header.includes(''))fail('format');
+    return {header,lines,parse:line=>{const values=fields(line);if(values.length!==header.length)fail('format');return values}}
+  }
+  function number(x){
+    if(x==null||!String(x).trim()||!finite(+x))fail('format');return +x
+  }
+  function bids(source){
+    const {header,lines,parse}=table(source),index=k=>header.indexOf(k),a=index('onset'),b=index('duration'),
+      types=['word','text','label','stim_file','trial_type'].map(index).filter(i=>i>=0);
+    if(a<0||b<0||!types.length||lines.length>5000)fail('format');
+    return lines.map(line=>{
+      const v=parse(line),start=number(v[a]),duration=number(v[b]),text=types.map(i=>v[i]).find(x=>x&&x!=='n/a');
+      if(!text||text.length>2000||duration<0||!finite(start+duration))fail('format');
+      return {start,duration:duration||.05,text,kind:'text',link:true,point:duration===0}
+    })
+  }
+  function feature(source,name){
+    const {header,lines,parse}=table(source),t=header.findIndex(x=>/^(time|time_s|time_ms|seconds|t)$/.test(x)),
+      col=header.indexOf('value'),factor=header[t]==='time_ms'?.001:1;
+    if(t<0||col<0||lines.length<3||lines.length>2500000)fail('format');
+    const values=new Float32Array(lines.length),first=number(parse(lines[0])[t])*factor,
+      last=number(parse(lines.at(-1))[t])*factor,fs=(lines.length-1)/(last-first);
+    if(!(fs>=1&&fs<=16384)||Math.abs(first)>86400)fail('format');
+    let prev=-Infinity;
+    lines.forEach((x,i)=>{
+      const v=parse(x),time=number(v[t])*factor;
+      if(time<=prev||Math.abs((time-first)*fs-i)>.05)fail('clock');
+      prev=time;values[i]=number(v[col]);if(!finite(values[i])||Math.abs(values[i])>1e15)fail('format')
+    });
+    return {name,fs,count:values.length,duration:values.length/fs,offset:first,ppm:0,feature:true,slice:(i,j)=>values.subarray(i,j)}
+  }
+  function pairs(source){
+    const {header,lines,parse}=table(source),a=header.indexOf('track_s'),b=header.indexOf('eeg_s'),id=header.indexOf('id');
+    if(a<0||b<0||lines.length>2000)fail('anchors');
+    return lines.map((line,i)=>{const v=parse(line);return {x:number(v[a]),y:number(v[b]),id:id<0?String(i+1):v[id]}})
+  }
+  function matching(left,right){
+    function unique(items){
+      const m=new Map();
+      for(const {id,t} of items){
+        const key=String(id||'').trim();if(!key||!finite(t))continue;
+        m.set(key,m.has(key)?null:t)
+      }
+      return m
+    }
+    const a=unique(left),b=unique(right),out=[];
+    for(const [id,y] of a)if(finite(y)&&finite(b.get(id)))out.push({id,x:b.get(id),y});
+    return out
+  }
+  // Rising edges on recorded sync/TTL channels only. No physiological lag optimization.
+  function edges(s,threshold,gap=.08){
+    if(!finite(threshold)||!(gap>=0)||!s?.count||s.count>20000000)fail('anchors');
+    const out=[];let prev;
+    for(let i=0;i<s.count;i+=65536){
+      const col=s.slice(i,Math.min(s.count,i+65536));
+      for(let j=0;j<col.length;j++){
+        const t=(i+j)/s.fs;
+        if(prev<threshold&&col[j]>=threshold&&(!out.length||t-out.at(-1)>=gap))out.push(t);
+        if(out.length>2000)fail('anchors');
+        prev=col[j]
+      }
+    }
+    return out
+  }
+  function edgePairs(master,other,l,r){
+    const left=edges(master,l),right=edges(other,r);
+    if(left.length!==right.length)fail('pulseCount');
+    return left.map((y,i)=>({id:String(i+1),x:right[i],y}))
+  }
+  function median(v){v.sort((a,b)=>a-b);return .5*(v[v.length>>1]+v[(v.length-1)>>1])}
+  function fitClock(points,tolerance=.025){
+    const v=[...points].sort((a,b)=>a.x-b.x);
+    if(v.length<2||v.length>2000||!(tolerance>0&&tolerance<=1)||new Set(v.map(p=>p.id)).size!==v.length||
+      v.some((p,i)=>!p.id||!finite(p.x+p.y)||(i&&p.x<=v[i-1].x)))fail('anchors');
+    const sample=v.length<=100?v:Array.from({length:100},(_,i)=>v[Math.round(i*(v.length-1)/99)]);
+    const slopes=[];
+    for(let i=0;i<sample.length;++i)for(let j=0;j<i;++j)slopes.push((sample[i].y-sample[j].y)/(sample[i].x-sample[j].x));
+    let slope=median(slopes),offset=median(v.map(p=>p.y-slope*p.x));
+    const err=p=>p.y-(offset+slope*p.x);
+    let good;
+    for(let pass=0;pass<4;pass++){
+      good=v.filter(p=>Math.abs(err(p))<=tolerance+1e-10);
+      if(good.length<Math.max(2,Math.ceil(v.length*.7))||good.at(-1).x-good[0].x<1)fail('agreement');
+      const mx=good.reduce((s,p)=>s+p.x,0)/good.length,my=good.reduce((s,p)=>s+p.y,0)/good.length;
+      slope=good.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0)/good.reduce((s,p)=>s+(p.x-mx)**2,0);
+      offset=my-slope*mx
+    }
+    if(!finite(slope+offset)||Math.abs(slope-1)>.1||Math.abs(offset)>1e8||
+       good.some(p=>Math.abs(err(p))>tolerance+1e-10))fail('agreement');
+    return {offset,ppm:(slope-1)*1e6,n:good.length,total:v.length,
+      span:good.at(-1).x-good[0].x,rmse:Math.sqrt(good.reduce((s,p)=>s+err(p)**2,0)/good.length),
+      max:Math.max(...good.map(p=>Math.abs(err(p)))),points:v.map(p=>({...p,residual:err(p),keep:good.includes(p)}))}
+  }
+  function videoState(track,t){
+    const raw=M.local(t,track),live=raw>=0&&raw<track.duration;
+    return {live,position:bound(raw,0,track.duration),rate:1/(1+(track.ppm||0)/1e6)}
+  }
+  // A row is the mean EEG in a 31.25 ms bin. Lag zero uses that same stimulus bin.
+  function series(e,s,cues,mode,a,b){
+    const hz=32;
+    if(e.fs<hz||b-a>600.00001||b-a<20)fail('length');
+    if(s){a=Math.max(a,s.offset);b=Math.min(b,M.at(s.duration,s));if(s.fs<hz)fail('rate')}
+    const n=Math.floor((b-a)*hz+1e-8);
+    if(n<20*hz)fail('length');
+    const stim=new Float64Array(n),target=new Float64Array(n);
+    function mean(track,l,r){
+      const slice=M.range(track,l,r);
+      if(!slice)fail('coverage');
+      const x=track.slice(...slice);
+      let val=0;for(const sample of x)val+=sample;
+      return val/x.length
+    }
+    for(let j=0;j<n;j++){
+      const l=a+j/hz,r=a+(j+1)/hz;
+      target[j]=mean(e,l,r);
+      if(s)stim[j]=s.pcm?M.rms(s,l,r):mean(s,l,r)
+    }
+    if(!s){
+      for(const c of cues){
+        if(c.kind!=='text')continue;
+        const j=Math.floor((c.start-a)*hz+1e-8);
+        if(j<0||j>=n)continue;
+        stim[j]+=mode==='length'?Array.from(c.text.replace(/\s/g,'')).length:1
+      }
+    }
+    return {stim,target,hz,a}
+  }
+  function correlation(x,y){
+    let sx=0,sy=0;
+    for(let j=0;j<x.length;j++){sx+=x[j];sy+=y[j]}
+    let xx=0,xy=0,yy=0;
+    for(let j=0;j<x.length;j++){
+      const u=x[j]-sx/x.length,v=y[j]-sy/x.length;xx+=u*u;xy+=u*v;yy+=v*v
+    }
+    return xx*yy>0?bound(xy/Math.sqrt(xx*yy),-1,1):null
+  }
+  function solve(H,g){
+    // Cholesky factor of the positive definite penalized Gram matrix.
+    const p=g.length,L=Array.from({length:p},()=>new Float64Array(p)),w=new Float64Array(p);
+    for(let i=0;i<p;i++){
+      for(let j=0;j<=i;j++){
+        let v=H[i][j];for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];
+        L[i][j]=i===j?Math.sqrt(v):v/L[j][j]
+      }
+      let v=g[i];for(let j=0;j<i;j++)v-=L[i][j]*w[j];w[i]=v/L[i][i]
+    }
+    for(let i=p-1;i>=0;i--){
+      let v=w[i];for(let j=i+1;j<p;j++)v-=L[j][i]*w[j];w[i]=v/L[i][i]
+    }
+    return w
+  }
+  function encode({stim:x,target:y,hz,a},lag=16,lambda=.1){
+    const n=x.length,split=Math.floor(n*.7),start=split+lag,p=lag+1,train=split-lag;
+    if(n!==y.length||!Number.isInteger(lag)||lag<1||lag>32||!finite(lambda)||lambda<=0||n<640||n>19200)fail('length');
+    const stats=(v,l,r)=>{
+      let mean=0,q=0;
+      for(let i=l;i<r;i++){const d=v[i]-mean;mean+=d/(i-l+1);q+=(v[i]-mean)*d}
+      if(!finite(q)||q<=1e-24)fail('variation');
+      return [mean,Math.sqrt(q/(r-l))]
+    };
+    const [mu,sd]=stats(x,0,split),[baseline]=stats(y,lag,split);
+    stats(x,split,n);stats(y,start,n);
+    const z=Float64Array.from(x,v=>(v-mu)/sd);
+    const means=new Float64Array(p);
+    for(let j=0;j<p;j++)for(let t=lag;t<split;t++)means[j]+=z[t-j]/train;
+    const H=Array.from({length:p},()=>new Float64Array(p)),g=new Float64Array(p);
+    for(let j=0;j<p;j++){
+      for(let t=lag;t<split;t++){
+        const v=z[t-j]-means[j];
+        g[j]+=v*(y[t]-baseline);
+        for(let k=0;k<=j;k++)H[j][k]+=v*(z[t-k]-means[k])
+      }
+      H[j][j]+=lambda*train
+    }
+    const weights=solve(H,g),pred=new Float64Array(n-start),observed=y.slice(start),control=new Float64Array(n-start);
+    const shift=Math.floor((n-split)/2);
+    let loss=0,baseLoss=0;
+    for(let t=start;t<n;t++){
+      let m=baseline,c=baseline;
+      for(let j=0;j<p;j++){
+        m+=weights[j]*(z[t-j]-means[j]);
+        c+=weights[j]*(z[split+(t-j-split+shift)%(n-split)]-means[j])
+      }
+      pred[t-start]=m;control[t-start]=c;
+      loss+=(m-y[t])**2;baseLoss+=(baseline-y[t])**2
+    }
+    return {a,hz,split,start,train,test:n-start,weights,means,mu,sd,baseline,lambda,observed,pred,control,shift,
+      r:correlation(observed,pred),r2:baseLoss>0?1-loss/baseLoss:null,shifted:correlation(observed,control)}
+  }
+  return {pairs,matching,edges,edgePairs,fitClock,feature,bids,videoState,series,encode}
+}
+if(typeof module!=='undefined')module.exports=createEncoding;
+
+</script>
+<script>/* V57 | Common time in EEG seconds. Track samples stay on their own clocks. */
 'use strict';
 function createMultiCore(S){
   const finite=Number.isFinite;
@@ -4101,6 +4339,246 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     say=t=>{if(msg)msg.textContent=t},
     localTrack=(name,data,fs,extra={})=>({name,fs,count:data.length,duration:data.length/fs,offset:0,ppm:0,slice:(i,j)=>data.subarray(i,j),...extra}),
     toneName=s=>s.demo?T('合成樂句','Synth loop'):s.name;
+
+  // V57 | Browser-local media and stimulus analysis.
+  const E=createEncoding(M);
+  let movie=null,videoStage,videoLine,screen,modelPane,clockPane,latestFit,clockTarget,clockText='',
+    selectedPredictor='music',tolerance=25,lastReport=null,lagBins=16,ridge=.1,plotRedraw;
+  const unitOf=s=>s.pcm?'FS':s.feature?'a.u.':'µV';
+  function dropVideo(){
+    if(!movie)return;
+    const {video,url}=movie;
+    movie=null;
+    video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(url)
+  }
+  function clearMedia(){
+    dropVideo();latestFit=null;clockTarget=null;lastReport=null;clockText='';plotRedraw=null;
+    selectedPredictor='music';tolerance=25
+  }
+  async function loadVideo(f,key){
+    const video=document.createElement('video'),url=URL.createObjectURL(f);
+    video.playsInline=true;video.preload='metadata';video.muted=true;video.volume=.35;
+    try{
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(Error('format')),15000);
+        video.onerror=()=>{clearTimeout(timer);reject(Error('format'))};
+        video.onloadedmetadata=()=>{clearTimeout(timer);resolve()};
+        video.src=url
+      });
+      if(!Number.isFinite(video.duration)||video.duration<=0||video.videoWidth<=0||key!==job)throw Error('format');
+      video.onerror=null;video.onloadedmetadata=null;
+      prepare();dropVideo();movie={video,url,name:f.name,offset:0,ppm:0,duration:video.duration,starting:false,blocked:false};
+      clockTarget=movie;latestFit=null;lastReport=null;render()
+    }catch(error){video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(url);throw error}
+  }
+  function videoFollow(){
+    if(!movie||!videoStage)return;
+    const entry=movie,v=entry.video,state=E.videoState(entry,pos),{live,position,rate}=state;
+    videoStage.hidden=!live;screen.classList.toggle('mmHasVideo',live);
+    if(!live){if(!v.paused)v.pause();videoLine.textContent=T('影片不在這個時間範圍','Outside video interval');return}
+    const d=v.currentTime-position;
+    if(!active){
+      if(!v.paused)v.pause();
+      if(Math.abs(d)>.0005)v.currentTime=position
+    }else{
+      if(Math.abs(d)>.12&&!v.seeking&&v.readyState>=1)v.currentTime=position;
+      if(Math.abs(v.playbackRate-rate)>.0000001)v.playbackRate=rate;
+      if(v.paused&&!entry.starting&&!entry.blocked&&!v.ended){
+        entry.starting=true;
+        const token=engine;
+        v.play().then(()=>{if(movie!==entry||!active)v.pause()}).catch(()=>{
+          if(active&&entry===movie&&token===engine){
+            entry.blocked=true;pause();say(T('影片無法播放。請靜音後重試或換用支援的編碼。','Video playback blocked. Mute it or use a supported codec.'))
+          }
+        }).finally(()=>entry.starting=false)
+      }
+    }
+    videoLine.textContent=T('影片 ','Video ')+sec(position)+' / '+sec(entry.duration)+(v.seeking?T(' · 定位中',' · Seeking'):'')
+  }
+  function movieView(parent){
+    if(!movie)return;
+    videoStage=box(parent,'mmVideo');videoStage.append(movie.video);
+    movie.video.setAttribute('aria-label',movie.name);movie.video.controls=false
+  }
+  function movieControls(p){
+    if(!movie)return;
+    const row=bar(p);row.classList.add('mmVideoRow');
+    el(row,'strong',movie.name);videoLine=el(row,'span');
+    const label=()=>movie.video.muted?T('開啟影片聲音','Enable video sound'):T('影片靜音','Mute video');
+    const sound=btn(row,label(),()=>{movie.video.muted=!movie.video.muted;sound.textContent=label()},'video-sound');
+    btn(row,T('定位起點','Go to start'),()=>seek(movie.offset),'video-home');
+    btn(row,T('移除影片','Remove video'),()=>{pause();dropVideo();lastReport=null;clockTarget=null;render()},'video-remove')
+  }
+  function timingRow(p,s){
+    if(!s)return;
+    const row=bar(p);el(row,'strong',T('影片','Video')+' · '+s.name);
+    num(row,T('偏移 s','Offset s'),s.offset,v=>{s.offset=v;render()},'movie-offset',-1e8,1e8);
+    num(row,T('漂移 ppm','Drift ppm'),s.ppm,v=>{s.ppm=v;render()},'movie-drift',-100000,100000);
+    btn(row,T('起點對齊游標','Start at cursor'),()=>{s.offset=pos;render()},'movie-sync')
+  }
+  function problem(e){
+    const messages={
+      anchors:['請提供至少兩組不重複的共同標記，時間用秒。','Supply two or more distinct pairs in seconds.'],
+      pulseCount:['兩端脈衝數不同，請用成對時間表。','Pulse counts differ. Use a paired table.'],
+      agreement:['標記跨度太短、配對不一致或漂移超過 10%，未套用。','Short anchor span, inconsistent pairs or drift over 10%. Nothing applied.'],
+      length:['請選取 20 至 600 秒的重疊區間，EEG 至少 32 Hz。','Choose 20–600 s of overlap and EEG at 32 Hz or faster.'],
+      rate:['刺激特徵至少需要 32 Hz。','Stimulus features must be sampled at 32 Hz or faster.'],
+      variation:['訓練或測試區段缺少變化，請檢查刺激時間及平坦訊號。','No variation in a training or test segment. Check cue timing and flat signals.'],
+      clock:['請使用等間隔的時間欄。','Use uniformly spaced feature timestamps.'],
+      coverage:['所選區間資料不完整。','Incomplete data in the chosen interval.']
+    };
+    return T(...(messages[e.message]||['請檢查檔案格式與數值。','Check the file format and numeric values.']))
+  }
+  function clockTools(p){
+    const targets=[...(movie?[movie]:[]),...tracks];
+    if(!targets.length){note(p,T('請先加入影片、音樂、特徵或同步訊號。','Add a video, music, feature or signal first.'));return}
+    if(!targets.includes(clockTarget)){clockTarget=targets[0];latestFit=null;lastReport=null}
+    const r=bar(p),who=clockTarget;
+    const choices=targets.map((s,i)=>[i,(i+1)+' · '+toneName(s)]);
+    sel(r,T('校時目標','Target'),choices,targets.indexOf(who),v=>{clockTarget=targets[+v];lastReport=null;latestFit=null;render()},'target');
+    num(r,T('容許誤差 ms','Tolerance ms'),tolerance,v=>{tolerance=v;latestFit=null;render()},'tolerance',.01,1000);
+    note(p,T('兩端至少各有兩次共同事件，建議四次以上並涵蓋整段。可貼表格，或偵測同一串同步脈衝。只用實際觸發器或回錄訊號，請勿以腦波與音樂的相關峰校時。','Use at least two shared events, preferably four or more across the recording. Paste pairs or detect matching sync pulses. Use physical triggers or loopback signals. Neural responses can be delayed.'));
+    const grid=box(p,'mmSyncGrid'),left=box(grid,'mmCard'),right=box(grid,'mmCard');
+    const l=el(left,'label',T('成對時間，單位秒','Paired times in seconds')),area=el(l,'textarea');
+    area.rows=4;area.spellcheck=false;area.dataset.mm='anchors';area.placeholder='eeg_s,track_s,id\n1.5,1,A\n101.51,101,B';
+    area.value=clockText;
+    const buttonRow=bar(left),f=el(buttonRow,'input');f.type='file';f.accept='.csv,.tsv,.txt';f.hidden=true;f.dataset.mm='file-clock';
+    btn(buttonRow,T('讀取時間表','Load pairs'),()=>f.click(),'clock-file');
+    title(right,T('共同脈衝','Shared pulses'));
+    const native=[...(file.sync||[]),...available()],choices2=native.map((s,i)=>[i,s.name+(s.digital?' · counts':' · µV')]);
+    let master=native[Math.max(0,native.findIndex(x=>/trig|sync|ttl|status/i.test(x.name)))],
+      secondary=who===movie?tracks[0]:who,lvl=1,lvl2=1;
+    const z=bar(right);
+    sel(z,T('主檔','Master'),choices2,native.indexOf(master),x=>master=native[+x],'master-pulse');
+    num(z,T('上升閾值','Rising threshold'),lvl,v=>lvl=v,'master-level',-1e9,1e9);
+    if(tracks.length){
+      const z=bar(right);
+      sel(z,T('對照軌','Other'),tracks.map((s,i)=>[i,toneName(s)+' · '+unitOf(s)]),tracks.indexOf(secondary),x=>secondary=tracks[+x],'aux-pulse');
+      num(z,T('上升閾值','Rising threshold'),lvl2,v=>lvl2=v,'aux-level',-1e9,1e9)
+    }
+    const out=box(p,'mmReport');out.setAttribute('role','status');
+    function showFit(fit,applied=false){
+      out.replaceChildren();const row=bar(out);
+      el(row,'strong',applied?T('已校時','Applied'):T('預覽','Preview'));
+      el(row,'span',toneName(who)+' · '+T('偏移 ','Offset ')+sec(fit.offset)+' · '+fmt(fit.ppm,3)+' ppm');
+      el(row,'span',T('採用 ','Used ')+fit.n+' / '+fit.total+' · RMS '+fmt(1000*fit.rmse,3)+' ms · '+T('最大誤差 ','Max ')+fmt(fit.max*1000,3)+' ms');
+      if(!applied)btn(row,T('套用校時','Apply clock'),()=>{
+        if(latestFit!==fit||who!==clockTarget)return;
+        Object.assign(who,{offset:fit.offset,ppm:fit.ppm});lastReport=fit;latestFit=null;render()
+      },'apply-clock').className='vhot';
+      btn(row,T('匯出殘差','Export residuals'),()=>host.saveCSV([['id','eeg_s','track_s','residual_ms','used','offset_s','ppm'],
+        ...fit.points.map(q=>[q.id,q.y,q.x,q.residual*1000,Number(q.keep),fit.offset,fit.ppm])],'Clock'),'clock-csv');
+      if(fit.n<3)note(out,T('兩點可決定直線，沒有多餘的點能檢查誤差。','Two points determine the line. No redundant point remains for verification.'));
+      if(fit.total>fit.n)note(out,T('排除標記 ','Excluded anchors ')+fit.points.filter(x=>!x.keep).map(x=>x.id).join(', '));
+      note(out,T('標記跨度 ','Anchor span ')+sec(fit.span)+T('。範圍外為外推。',' · Times outside the anchors are extrapolated.'))
+    }
+    function estimate(fn){
+      latestFit=null;out.replaceChildren();
+      try{const fit=E.fitClock(fn(),tolerance/1000);latestFit=fit;showFit(fit)}
+      catch(e){out.textContent=problem(e)}
+    }
+    area.oninput=()=>{clockText=area.value;latestFit=null;out.replaceChildren()};
+    btn(buttonRow,T('估計偏移與漂移','Fit clock'),()=>estimate(()=>E.pairs(area.value)),'clock-fit');
+    f.onchange=async()=>{
+      const file=f.files[0];if(!file)return;
+      if(file.size>524288){out.textContent=problem(Error('format'));return}
+      try{const v=await file.text();if(!p.isConnected||clockTarget!==who)return;
+        area.value=clockText=v;estimate(()=>E.pairs(v))}catch{out.textContent=problem(Error('format'))}
+    };
+    if(tracks.length)btn(right,T('偵測並配對脈衝','Detect & match pulses'),()=>estimate(()=>E.edgePairs(master,secondary,lvl,lvl2)),'pulse-fit');
+    else note(right,T('先匯入與影片共用時鐘的脈衝訊號。','Load a pulse track recorded on the video clock.'));
+    const matched=E.matching((file.events||[]).map(c=>({id:c.label,t:c.time})),cues.filter(c=>c.link).map(c=>({id:c.text,t:c.start})));
+    if(matched.length>=2)btn(buttonRow,T('匹配同名標註','Match unique labels'),()=>estimate(()=>matched),'match');
+    if(latestFit)showFit(latestFit);
+    else if(lastReport&&lastReport.offset===who.offset&&lastReport.ppm===who.ppm)showFit(lastReport,true)
+  }
+
+
+  function encodingPanel(p){
+    plotRedraw=null;
+    const predictors=[];
+    if(music())predictors.push(['music',T('音樂強度 · RMS','Music envelope · RMS'),music()]);
+    for(const [i,s] of tracks.entries())if(s.feature)predictors.push(['feature'+i,s.name,s]);
+    if(shown().some(x=>x.kind==='text')){
+      predictors.push(['onset',T('文字起點數','Text onset count'),null],['length',T('起點加權字元數','Characters at onset'),null])
+    }
+    const info=T('使用刺激及其過去的數值預測所選 EEG。以 32 Hz 分箱，前 70% 訓練，後 30% 留作測試。分界處略過一段延遲窗。','Predict the selected EEG from current and past stimulus bins at 32 Hz. Train on the first 70%, then test on the last 30% with a lag buffer at the boundary.');
+    note(p,info);
+    if(!predictors.length){
+      note(p,T('請加入音樂、文字起點，或 time_s,value 的等間隔刺激特徵表。','Add music, timed text or a regular time_s,value feature file.'));return
+    }
+    const row=bar(p),output=box(p,'mmOutput');
+    output.setAttribute('role','status');
+    function invalidate(){output.replaceChildren();plotRedraw=null}
+    if(!predictors.some(x=>x[0]===selectedPredictor))selectedPredictor=predictors[0][0];
+    sel(row,T('刺激','Stimulus'),predictors,selectedPredictor,v=>{selectedPredictor=v;invalidate()},'predictor');
+    sel(row,T('最大延遲','Lag span'),[[8,'250 ms'],[16,'500 ms'],[32,'1,000 ms']],lagBins,v=>{lagBins=+v;invalidate()},'lag-span');
+    sel(row,'Ridge λ',[.01,.1,1,10].map(x=>[x,String(x)]),ridge,v=>{ridge=+v;invalidate()},'ridge');
+    function run(){
+      pause();invalidate();
+      const [mode,name,source]=predictors.find(x=>x[0]===selectedPredictor);
+      try{
+        const signal=eeg(),m=E.encode(E.series(signal,source,shown(),mode,a,b),lagBins,ridge);
+        const {weights:coefficients}=m;
+        const stats=box(output,'mmScores');
+        for(const [title,val] of [[T('測試相關 r','Test r'),fmt(m.r,4)],['R²',fmt(m.r2,4)],[T('錯位對照 r','Shifted r'),fmt(m.shifted,4)],[T('訓練 / 測試點數','Train / test bins'),m.train+' / '+m.test]]){
+          const card=box(stats,'mmScore');el(card,'span',title);el(card,'b',val)
+        }
+        const split=box(output,'mmCurves'),pred=box(split,'mmCard'),coeff=box(split,'mmCard');
+        const h=bar(pred);el(h,'strong',T('測試 EEG','Held-out EEG')+' · '+signal.name).style.color=colors[0];
+        el(h,'span',T('預測值','Prediction')).style.color=colors[1];
+        const graph=el(pred,'canvas','','mmPrediction');
+        el(coeff,'strong',T('刺激延遲權重 · µV / 標準差','Lag weights · µV per SD'));
+        const kernel=el(coeff,'canvas','','mmPrediction');
+        function draw(canvas,values,start,step,unit){
+          const g=ctx(canvas);if(!g)return;
+          const {c,w,h}=g,n=values[0].length,all=values.flatMap(v=>Array.from(v));
+          const lo=Math.min(0,...all),hi=Math.max(0,...all),Y=v=>h-22-(h-46)*(v-lo)/(hi-lo||1);
+          line(c,6,Y(0),w-6,Y(0),'#456076');
+          for(const [j,v] of values.entries()){
+            c.beginPath();
+            for(let i=0;i<n;i++){
+              const x=6+(w-12)*i/(n-1);
+              if(i)c.lineTo(x,Y(v[i]));else c.moveTo(x,Y(v[i]))
+            }
+            c.strokeStyle=colors[j];c.lineWidth=j||values.length===1?1.8:1.1;c.stroke()
+          }
+          text(c,fmt(hi,3)+' µV',6,10);text(c,fmt(lo,3)+' µV',w-6,10,'#b9ccdb','right');
+          text(c,fmt(start,3)+' '+unit,6,h-10);text(c,fmt(start+step*(n-1),3)+' '+unit,w-6,h-10,'#b9ccdb','right')
+        }
+        plotRedraw=()=>{
+          draw(graph,[m.observed,m.pred],m.a+m.start/m.hz,1/m.hz,'s');
+          draw(kernel,[coefficients],0,1000/m.hz,'ms')
+        };
+        plotRedraw();
+        graph.onclick=v=>{const r=graph.getBoundingClientRect();seek(m.a+(m.start+Math.round(lim((v.clientX-r.left)/r.width)*(m.test-1)))/m.hz)};
+        const action=bar(output);
+        btn(action,T('下載測試預測','Export test predictions'),()=>{
+          host.saveCSV([['eeg_s','channel','predictor','observed_uV','predicted_uV','shifted_uV','test_r','test_R2','shift_r','shift_s','lambda','train_bins','test_bins','feature_offset_s','feature_ppm'],
+            ...Array.from(m.pred,(x,i)=>[m.a+(m.start+i)/m.hz,signal.name,name,m.observed[i],x,m.control[i],m.r??'',m.r2??'',m.shifted??'',m.shift/m.hz,m.lambda,m.train,m.test,source?.offset??offset,source?.ppm||0])],'Encoding-test')
+        },'pred-csv');
+        btn(action,T('下載延遲權重','Export lag weights'),()=>host.saveCSV([['lag_ms','weight_uV_per_SD','lag_mean_z','stim_mean','stim_sd','train_mean_uV','lambda','predictor','channel'],
+          ...Array.from(coefficients,(w,i)=>[i*1000/m.hz,w,m.means[i],m.mu,m.sd,m.baseline,m.lambda,name,signal.name])],'Encoding-weights'),'weight-csv');
+        note(output,T('R² 以訓練平均值為基準，負值表示預測更差。錯位對照將測試刺激循環平移半段，僅供參照。改參數後重測屬探索性分析。','R² compares with the training mean. Negative values indicate worse predictions. The control shifts only the test stimulus by half its length. Retuning after inspection is exploratory.'));
+        note(output,T('這是時間反應函數（TRF）。文字起點與字元數描述節奏，不推測語意或因果。請先確認兩端時鐘，至少保留 20 秒重疊資料。','The temporal response function (TRF) models timing, including cue counts or lengths. It cannot establish meaning or causality. Verify clock alignment and retain at least 20 s of overlap.'))
+      }catch(e){output.textContent=problem(e)}
+    }
+    btn(row,T('訓練並測試','Fit & test'),run,'fit').className='vhot';
+    note(p,T('需 20–600 秒。時間戳代表每個分箱的起點。模型使用目前 EEG 通道的原始電位。','Requires 20–600 seconds. Timestamps mark bin starts. Uses raw potentials on the selected EEG channel.'))
+  }
+  function labPanels(){
+    const cOpen=clockPane?.open,mOpen=modelPane?.open;
+    clockPane=el(panel,'details','','mmClock');clockPane.open=!!cOpen;
+    el(clockPane,'summary',T('自動校時 · 共同事件與脈衝','Auto sync · events & pulses'));clockTools(clockPane);
+    modelPane=el(panel,'details','','mmEncoding');modelPane.open=!!mOpen;
+    el(modelPane,'summary',T('神經編碼 · 音樂、文字與刺激特徵','Neural encoding · music, text & stimulus features'));
+    modelPane.ontoggle=()=>{if(modelPane.open)plotRedraw?.()};
+    const inside=box(modelPane,'mmModel');encodingPanel(inside)
+  }
+  function refreshEncoding(){
+    const node=modelPane?.querySelector('.mmModel');if(node){node.replaceChildren();encodingPanel(node)}
+  }
+
   function addExample(){
     const n=Math.min(120,file.duration);
     let seed=89;
@@ -4122,7 +4600,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   }
   function release(list){for(const c of list)if(c.url)URL.revokeObjectURL(c.url)}
   function clear(){
-    pause();job++;busy=false;release(cues);tracks=[];cues=[];demo=false;cuePage=0;offset=0;filter='all';drag=null
+    pause();clearMedia();job++;busy=false;release(cues);tracks=[];cues=[];demo=false;cuePage=0;offset=0;filter='all';drag=null
   }
   function reset(s,example=false){
     clear();file=s.file;idx=s.idx;
@@ -4165,7 +4643,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     return audio
   }
   function pause(){
-    engine++;active=false;cancelAnimationFrame(raf);
+    engine++;active=false;cancelAnimationFrame(raf);if(movie)movie.video.pause();
     if(source){try{source.stop()}catch{}source.disconnect();gain.disconnect();source=gain=null}
     if(play)play.textContent=T('▶ 播放','▶ Play')
   }
@@ -4190,7 +4668,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
         source.stop(origin+end)
       }else{clock=()=>performance.now()/1000;origin=clock()-pos}
     }catch{pause();say(T('音訊無法播放，音量設為 0 可靜音檢視。','Audio unavailable. Set volume to zero for silent playback.'));return}
-    active=true;play.textContent=T('Ⅱ 暫停','Ⅱ Pause');frame()
+    if(movie)movie.blocked=false;active=true;play.textContent=T('Ⅱ 暫停','Ⅱ Pause');frame()
   }
   function frame(){
     if(!active)return;
@@ -4212,11 +4690,12 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   }
   function select(x,y){
     pause();a=lim(Math.min(x,y),0,file.duration);b=lim(Math.max(x,y),0,file.duration);
-    inA.value=fmt(a,6);inB.value=fmt(b,6);pos=a;follow();cursor();analyze()
+    inA.value=fmt(a,6);inB.value=fmt(b,6);pos=a;follow();cursor();analyze();refreshEncoding()
   }
   function captionText(c){return c.zh?T(c.zh,c.text):c.text}
   function cursor(){
     if(!open||!head)return;
+    videoFollow();
     const m=ctx(head);if(!m)return;
     const {c,w,h}=m;c.clearRect(0,0,w,h);
     const X=t=>(t-left)/(right-left)*w;
@@ -4235,7 +4714,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     stamp=performance.now();
     sampleLine.textContent=visible().map(s=>{
       const i=Math.floor(M.local(pos,s)*s.fs+1e-8),v=i>=0&&i<s.count?s.slice(i,i+1)[0]:null;
-      return toneName(s)+' '+(v==null?'—':fmt(v,s.pcm?4:2)+(s.pcm?' FS':' µV'))
+      return toneName(s)+' '+(v==null?'—':fmt(v,s.pcm?4:2)+' '+unitOf(s))
     }).join('    ·    ');
     const now=cues.filter(z=>{const t=pos-(z.link?offset:0);return z.start<=t&&t<z.start+z.duration});
     const image=now.filter(v=>v.url||v.shape).sort((x,y)=>x.start-y.start).at(-1);
@@ -4261,7 +4740,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       text(c,sec(left+(right-left)*i/steps),lim(x,6,w-6),10,'#9aadc3',i===0?'left':i===steps?'right':'center',11,w/steps)
     }
     data.forEach((s,i)=>{
-      const y=22+72*i,color=colors[i],{low,high,peak}=M.envelope(s,left,right,w),unit=s.pcm?'FS':'µV';
+      const y=22+72*i,color=colors[i],{low,high,peak}=M.envelope(s,left,right,w),unit=unitOf(s);
       c.fillStyle=i%2?'#16293b65':'#0c1c2860';c.fillRect(0,y,w,71);
       const desc=(i?'':'EEG · ')+toneName(s),label=fmt(s.fs,2)+' Hz · ±'+fmt(peak,3)+' '+unit;
       text(c,desc,8,y+11,color,'left',12,w*.49-6);
@@ -4277,6 +4756,10 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       c.strokeStyle=color;c.lineWidth=1;c.stroke();
       if(last<0)text(c,T('未重疊','No overlap'),w/2,mid,'#a4b9ce','center')
     });
+    if(movie){
+      const start=X(movie.offset),end=X(M.at(movie.duration,movie));
+      c.fillStyle='#c391ff';c.fillRect(start,h-19,end-start,3)
+    }
     for(const v of shown()){
       if(v.start>=right||v.start+v.duration<=left)continue;
       const x=Math.max(0,X(v.start)),end=Math.min(w,X(v.start+v.duration)),y=h-(v.kind==='image'?38:58);
@@ -4342,7 +4825,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     }
     const all=shown(),e=eeg(),rows=M.features(e,tracks,a,b,band,all);
     btn(h,T('匯出對齊 CSV','Export aligned CSV'),()=>{
-      const header=['start_s','end_s','channel','band','EEG_power_uV2',...tracks.flatMap(s=>[s.name+'_RMS_'+(s.pcm?'FS':'uV'),s.name+'_offset_s',s.name+'_drift_ppm']),'flat_tracks','cues'];
+      const header=['start_s','end_s','channel','band','EEG_power_uV2',...tracks.flatMap(s=>[s.name+'_RMS_'+(s.pcm?'FS':s.feature?'au':'uV'),s.name+'_offset_s',s.name+'_drift_ppm']),'flat_tracks','cues'];
       host.saveCSV([header,...rows.map(r=>[r.t,r.t+2,e.name,bandName(),r.p??'',...tracks.flatMap((s,i)=>[r.v[i]??'',s.offset,s.ppm||0]),r.flat.join(" | "),r.cues])],'Multimodal')
     },'csv');
     const flat=rows.filter(r=>r.flat.length);
@@ -4371,7 +4854,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
         const {r,n}=M.correlate(rows,k,lag),v=bar(p);
         el(v,'strong',toneName(s)).style.color=colors[k+1];el(v,'span','Pearson r = '+fmt(r,3)+' · n = '+n);
         const col=rows.map(row=>row.v[k]).filter(Number.isFinite);
-        if(col.length)el(v,'span','RMS '+fmt(col.reduce((a,b)=>a+b)/col.length,4)+(s.pcm?' FS':' µV'))
+        if(col.length)el(v,'span','RMS '+fmt(col.reduce((a,b)=>a+b)/col.length,4)+' '+unitOf(s))
       }
       note(p,T('僅比較完整重疊窗，少於 4 對或無變異時不計相關。相關性不代表因果。','Complete overlaps only. Correlation requires 4 varying pairs. Association does not imply causation.'))
     }
@@ -4397,6 +4880,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
 
   const available=()=>[...(file.auxiliary||[]),...file.names.map((_,i)=>M.row(file,i))];
   function prepare(){
+    latestFit=null;lastReport=null;
     if(demo){tracks=[];cues=[];offset=0;demo=false;filter='all';cuePage=0}
   }
   function append(s){
@@ -4414,7 +4898,14 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     say(T('在本機讀取中…','Reading locally…'));
     try{
       const f=files[0],size=files.reduce((v,f)=>v+f.size,0);
-      if(files.length>100||size>({signal:128,sound:64,text:2,image:48})[type]*1048576)throw Error('size');
+      if(files.length>100||size>({signal:128,sound:64,text:4,image:48,video:4096,feature:64})[type]*1048576)throw Error('size');
+      if(type==='video'){await loadVideo(f,key);return}
+      if(type==='feature'){
+        const ext=E.feature(await f.text(),f.name);
+        if(key!==job)return;
+        if(!demo&&tracks.filter(v=>!v.pcm).length>=5)throw Error('room');
+        prepare();tracks.push(ext);selectedPredictor='feature'+(tracks.length-1);render();return
+      }
       if(type==='signal'){
         const list=/\.(?:edf|bdf)$/i.test(f.name)?Records.edf(await f.arrayBuffer(),'tracks'):
           Records.csv(Records.rows(await f.text()),rate,units,'tracks');
@@ -4439,8 +4930,8 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       if(type==='text'){
         const data=await f.text();
         if(/\.(srt|vtt)$/i.test(f.name)&&!data.includes('-->'))throw Error('cue');
-        if(/\.(csv|tsv)$/i.test(f.name)&&!/^onset[,\t]duration[,\t]/i.test(data.trim()))throw Error('header');
-        stage.push(...M.subtitles(data,t-(demo?0:offset),step).map(c=>({...c,link:true})))
+        const timed=/\.(csv|tsv)$/i.test(f.name);
+        stage.push(...(timed?E.bids(data):M.subtitles(data,t-(demo?0:offset),step).map(c=>({...c,link:true}))))
       }
       if(type==='image'){
         for(const [i,img] of files.entries()){
@@ -4454,7 +4945,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       }
       if(key!==job){release(stage);return}
       if(stage.length+(demo?0:cues.length)>5000)throw Error('size');
-      prepare();cues.push(...stage);cuePage=0;render()
+      prepare();cues.push(...stage);cuePage=0;if(type==='text'&&!music())selectedPredictor='onset';render()
     }catch(e){
       release(stage);
       if(key===job)say(e.message==='size'?T('檔案、影像或事件數量過大，請分段載入。','File, image or cue limit reached. Use a smaller selection.'):
@@ -4472,6 +4963,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     sel(r,T('單位','Units'),['uV','mV','V','nV'].map(x=>[x,x]),units,v=>units=v,'unit');
     note(p,T('訊號用 EDF、BDF 或等間隔 CSV / TSV，第一筆對齊 0 秒。音訊用 WAV、MP3 等瀏覽器支援的格式。正偏移表示該軌較晚開始，漂移修正以 ppm 表示。','Signals accept EDF, BDF or regular CSV / TSV. Sample one maps to 0 s. Use WAV, MP3 or other supported audio. A positive offset delays a track. Drift adjustment is in ppm.'));
     note(p,T('文字可用 SRT、VTT、onset,duration,text 表格或每行一句 TXT。圖片可多選 PNG、JPEG、WebP。純文字與圖片從游標依序排列。','Use SRT, VTT, onset,duration,text tables or one line per TXT cue. Select PNG, JPEG or WebP images. Plain lines and images run in order from the cursor.'));
+    note(p,T('影片限本機可解碼檔案，預設靜音。BIDS 事件表可用 onset、duration、word。特徵表用 time_s,value 等間隔資料，時間以秒表示，首筆為預設偏移。','Local video starts muted. BIDS event tables can use onset, duration and word. Regular time_s,value features use seconds and start at the first timestamp.'));
     const y=bar(p);
     num(y,T('每則秒數','Seconds per cue'),addStep,v=>addStep=v,'step',.001,86400);
     num(y,T('字幕偏移 s','Subtitle offset s'),offset,v=>{offset=v;render()},'subtitle-offset');
@@ -4486,13 +4978,13 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       btn(h,'‹',()=>{cuePage--;render()}).disabled=!cuePage;
       el(h,'span',(cuePage+1)+' / '+Math.ceil(cues.length/10));
       btn(h,'›',()=>{cuePage++;render()}).disabled=(cuePage+1)*10>=cues.length;
-      btn(h,T('匯出標記 CSV','Export cues CSV'),()=>host.saveCSV([['onset','duration','text'],...shown().map(c=>[c.start,c.duration,captionText(c)])],'Cues'),'cue-csv');
+      btn(h,T('匯出標記 CSV','Export cues CSV'),()=>host.saveCSV([['onset','duration','text'],...shown().map(c=>[c.start,c.point?0:c.duration,captionText(c)])],'Cues'),'cue-csv');
       const rows=box(p,'mmRows');
       for(const c of [...cues].sort((a,b)=>a.start+(a.link?offset:0)-b.start-(b.link?offset:0)).slice(cuePage*10,cuePage*10+10)){
         const tr=bar(rows),start=c.start+(c.link?offset:0);
         const button=btn(tr,'▶ '+captionText(c).slice(0,45),()=>seek(start));button.disabled=start>=file.duration||start+c.duration<=0;
         num(tr,T('起點 s','Onset s'),start,v=>{c.start=v-(c.link?offset:0);render()},'cue-start',-1e8,1e8);
-        num(tr,T('長度 s','Length s'),c.duration,v=>{c.duration=v;render()},'cue-length',.001,1e8);
+        num(tr,T('長度 s','Length s'),c.duration,v=>{c.duration=v;c.point=false;render()},'cue-length',.001,1e8);
         btn(tr,T('移除','Remove'),()=>{release([c]);cues.splice(cues.indexOf(c),1);render()})
       }
     }
@@ -4510,7 +5002,8 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       btn(tr,T('起點對齊游標','Start at cursor'),()=>{s.offset=pos;render()},'sync');
       btn(tr,T('移除','Remove'),()=>{tracks.splice(i,1);render()},'remove')
     }
-    if(!tracks.length)note(p,T('可加入同檔通道，或從上方匯入其他訊號。','Add a channel from this recording or import signals above.'))
+    timingRow(p,movie);
+    if(!tracks.length&&!movie)note(p,T('可加入同檔通道，或從上方匯入其他訊號。','Add a channel from this recording or import signals above.'))
   }
 
   function render(){
@@ -4526,11 +5019,13 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     input(imports,T('＋ 肌電 / 訊號','+ EMG / signal'),'signal','.edf,.bdf,.tsv,.csv');
     input(imports,T('＋ 音樂','+ Music'),'sound','audio/*,.wav,.mp3,.ogg,.flac,.m4a');
     input(imports,T('＋ 文字','+ Text'),'text','.srt,.vtt,.csv,.tsv,.txt');
+    input(imports,T('＋ 影片','+ Video'),'video','video/*,.mp4,.webm,.mov');
+    input(imports,T('＋ 特徵','+ Feature'),'feature','.csv,.tsv');
     input(imports,T('＋ 圖片','+ Images'),'image','image/png,image/jpeg,image/webp',true);
     if(demo){
       btn(imports,T('清除示範','Clear demo'),()=>{clear();render()},'clear');
       note(panel,T('合成示範含肌電、樂句與動作提示。加入自己的軌道會清除示範軌，保留目前 EEG。','Synthetic EMG, music and movement cues. Adding a track replaces the examples and keeps the current EEG.'))
-    }else if(file.sample&&file.duration===120&&!tracks.length&&!cues.length){
+    }else if(file.sample&&file.duration===120&&!tracks.length&&!cues.length&&!movie){
       btn(imports,T('試用示範','Try demo'),()=>{reset(host.state(),true);render()},'example')
     }
     msg=el(panel,'div','','mmMsg');msg.setAttribute('role','status');
@@ -4538,7 +5033,8 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     wave=el(stack,'canvas');head=el(stack,'canvas');head.tabIndex=0;
     head.setAttribute('aria-label',T('時間軸。左右移動一個取樣點，空白鍵播放','Timeline. Arrow keys step one sample. Space toggles playback.'));
     bindWave();
-    const monitor=box(stage,'mmMonitor');pic=box(monitor,'mmImage');caption=box(monitor,'mmCaption');
+    screen=box(stage,'mmMonitor');movieView(screen);pic=box(screen,'mmImage');caption=box(screen,'mmCaption');
+    movieControls(panel);
     sampleLine=el(panel,'div','','mmRead');
     const trans=bar(panel);play=btn(trans,T('▶ 播放','▶ Play'),()=>active?pause():start(),'play');play.className='vhot';
     btn(trans,T('▶ 選段','▶ Selection'),()=>{seek(a);if(b>a)start(b)},'play-ab');
@@ -4557,16 +5053,16 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     btn(toolsBar,T('套用至主視窗','To EEG'),()=>{pause();host.jump(a,Math.max(2,b-a),idx)},'apply');
     note(panel,T('點波形定位，拖曳選取 A–B。每軌獨立刻度。波形視窗上限 60 秒，主視窗依原有範圍調整。','Click to seek or drag to select A–B. Each lane has its own scale. The view spans up to 60 s. Main EEG window limits apply.'));
     control=el(panel,'details');control.open=!!alignOpen;
-    el(control,'summary',T('軌道與同步','Tracks & sync')+' · '+tracks.length);align(control);
+    el(control,'summary',T('軌道與同步','Tracks & sync')+' · '+(tracks.length+Number(!!movie)));align(control);
     details=el(panel,'details');details.open=!!expanded;
     el(details,'summary',T('加入同檔通道、匯入設定與編輯提示','Add a channel, import settings & edit cues')+' · '+cues.length);
-    tools(details);metrics=box(panel,'mmMetrics');paint();cursor();analyze()
+    tools(details);labPanels();metrics=box(panel,'mmMetrics');paint();cursor();analyze()
   }
   if(typeof ResizeObserver!=='undefined'){
     let width;
     new ResizeObserver(([entry])=>{
       const w=entry.contentRect.width;
-      if(open&&w&&width!==w){width=w;paint();cursor();analyze()}
+      if(open&&w&&width!==w){width=w;paint();cursor();analyze();plotRedraw?.()}
     }).observe(panel)
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});

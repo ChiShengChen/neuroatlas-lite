@@ -50,3 +50,11 @@
 !/V56.md
 !/research/Multimodal-Sources.csv
 !/research/replay_multimodal.py
+
+!/docs/encoding.js
+!/tests/encoding.test.js
+!/V57.md
+!/research/Encoding-Sources.csv
+!/research/v57.py
+!/research/cnd.py
+!/research/Encoding-results.json

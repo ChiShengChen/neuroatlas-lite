@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const R=require('../docs/reader.js'),S=require('../docs/signal.js');
 const directory=path.join(__dirname,'../docs/');
 const read=name=>fs.readFileSync(path.join(directory,name),'utf8');
-const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','multimodal.js','sessions.js','app.js'];
+const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','multimodal.js','sessions.js','app.js'];
 const bundle='NeuroAtlas-Lite.html';
 
 test('release contains only public viewer files and the offline copy',()=>{
@@ -21,11 +21,11 @@ test('release contains only public viewer files and the offline copy',()=>{
     assert.doesNotMatch(text,/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|indexedDB|localStorage|sessionStorage|serviceWorker|postMessage|RTCPeerConnection)\b/);
     assert.doesNotMatch(text,/(?:https?:\/\/(?!www\.w3\.org\/)|(?:src|href)\s*=\s*["']\/\/|\.onnx\b|\.wasm\b|\.safetensors\b|\.weights\b|sourceMappingURL=|-----BEGIN .*PRIVATE KEY|github_pat_|gh[pors]_|appgprj_)/i);
     if(name.endsWith('.html')){
-      for(const rule of ["default-src 'none'","connect-src 'none'","base-uri 'none'","form-action 'none'","object-src 'none'"])
+      for(const rule of ["default-src 'none'","connect-src 'none'","media-src blob:","base-uri 'none'","form-action 'none'","object-src 'none'"])
         assert.ok(text.includes(rule),rule);
     }
   }
-  assert.ok(bytes<750000);
+  assert.ok(bytes<795000);
 });
 
 test('offline viewer matches the sources, with all scripts pinned and no sidecar dependencies',async()=>{
