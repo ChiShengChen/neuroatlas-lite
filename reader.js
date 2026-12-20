@@ -162,6 +162,9 @@ const Records = (() => {
     result.format=(bdf?'BDF':'EDF')+(/\+[CD]/.test(code)?'+':'');
     result.excluded=all.filter(x=>!x.annotation&&!channels.includes(x)).map(x=>x.label);
     result.auxiliary=extra.map(track);
+    // Non-voltage sync channels keep their digital counts and never enter EEG analysis.
+    result.sync=all.filter(x=>!x.annotation&&!units(dim[x.i])&&/^(?:STI[ _]?\d*|TTL|TRIG|STATUS|SYNC|PHOTO)/i.test(x.label))
+      .map(ch=>({...track({...ch,scale:1,bias:0}),digital:true}));
     result.slice=(a,b,only)=>channels.map((ch,i)=>only===undefined||i===only?read(ch,a,b):null);
     const tal=all.filter(x=>x.annotation);
     if(tal.length){
@@ -202,13 +205,14 @@ const Records = (() => {
     const scale=units(unit);
     check(scale,'badUnits');
     const columns=header.map((s,i)=>({name:s.replace(/\s*[(\[](?:[umµμn]?V)[)\]]$/i,''),i})).filter(x=>x.i!==time&&!/^sample(_?index)?$|^index$/i.test(x.name));
-    const used=columns.filter(x=>!aux(x.name)||mode==='tracks');
-    const extra=mode==='tracks'?[]:columns.filter(x=>/^(?:EMG|[LRHV]?EOG|ECG|EKG|EXG)/.test(key(x.name))).slice(0,16);
+    const isPulse=x=>/^(?:TTL|TRIG|STATUS|SYNC|PHOTO)/i.test(x.name);
+    const used=columns.filter(x=>mode==='tracks'||(!isPulse(x)&&!aux(x.name)));
+    const extra=mode==='tracks'?[]:columns.filter(x=>isPulse(x)||/^(?:EMG|[LRHV]?EOG|ECG|EKG|EXG)/.test(key(x.name))).slice(0,16);
     const names=used.map(x=>x.name);
     meta(names,fs,lines.length);
     const data=names.map(()=>new Float32Array(lines.length));
     const factorFor=x=>units((header[x.i].match(/[(\[]([umµμn]?V)[)\]]$/i)||[])[1]||unit);
-    for(const x of extra){x.data=new Float32Array(lines.length);x.scale=factorFor(x)}
+    for(const x of extra){x.data=new Float32Array(lines.length);x.scale=isPulse(x)?1:factorFor(x)}
     const scales=used.map(x=>mode==='tracks'?factorFor(x):scale);
     let last;
     for(let i=0;i<lines.length;i++){
@@ -232,8 +236,9 @@ const Records = (() => {
     }
     const track=(name,x)=>({name,fs,count:x.length,duration:x.length/fs,slice:(a,b)=>x.subarray(a,b)});
     if(mode==='tracks')return data.map((x,i)=>track(names[i],x));
-    const auxiliary=extra.filter(x=>!x.invalid).map(x=>track(x.name,x.data));
-    return {...memory(names,fs,data,'CSV'),auxiliary,excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
+    const sync=extra.filter(x=>!x.invalid&&isPulse(x)).map(x=>({...track(x.name,x.data),digital:true}));
+    const auxiliary=extra.filter(x=>!x.invalid&&!isPulse(x)).map(x=>track(x.name,x.data));
+    return {...memory(names,fs,data,'CSV'),sync,auxiliary,excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
   }
   return {demo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();
