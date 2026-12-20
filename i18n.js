@@ -110,7 +110,7 @@ const I18n=(()=>{
     pickTitle: ["開啟本機腦波檔案", "Open a local EEG file"],
     pick: ["選擇檔案或拖曳到此處", "Choose a file or drop it here"],
     pickNotice: ["僅供研究與教學，無法提供診斷。請使用有權處理的去識別化資料。檔案只在此裝置分析。", "For research and teaching only. Use de-identified recordings you have permission to process. Analysis stays on this device. This viewer cannot diagnose medical conditions."],
-    pickLimits: ["支援連續型 EDF / BDF（最多 256 MiB），文字檔最多 48 MiB。CSV 第一列為通道名稱，可加 time 或 time_ms 欄。", "Continuous EDF and BDF files can be up to 256 MiB. Text files can be up to 48 MiB. Start a CSV with channel names and an optional time or time_ms column."],
+    pickLimits: ["支援連續型 EDF / BDF（最多 352 MiB），文字檔最多 48 MiB。CSV 第一列為通道名稱，可加 time 或 time_ms 欄。", "Continuous EDF and BDF files can be up to 352 MiB. Text files can be up to 48 MiB. Start a CSV with channel names and an optional time or time_ms column."],
     loadDemo: ["載入合成範例", "Load synthetic demo"],
     privacyTitle: ["資料隱私與使用限制", "Privacy and limitations"],
     unsupported: ["請選取 EDF、BDF、CSV 或 TSV。其他格式可先轉換為 EDF。", "Choose an EDF, BDF, CSV or TSV file. Convert other formats to EDF first."],

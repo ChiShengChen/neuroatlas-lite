@@ -160,6 +160,8 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
 
   // V57 | Browser-local media and stimulus analysis.
   const E=createEncoding(M);
+  const vision=createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fmt,pause,
+    openPhotos:()=>{photoPane.open=true;photoPane.scrollIntoView({block:'start'})}});
   let movie=null,videoStage,videoLine,screen,modelPane,clockPane,latestFit,clockTarget,clockText='',
     selectedPredictor='music',tolerance=25,lastReport=null,lagBins=16,ridge=.1,plotRedraw;
   const unitOf=s=>s.pcm?'FS':s.feature?'a.u.':'µV';
@@ -539,7 +541,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   }
   function release(list){for(const c of list)if(c.url)URL.revokeObjectURL(c.url)}
   function clear(){
-    pause();freePhotos();clearMedia();job++;busy=false;release(cues);tracks=[];cues=[];demo=false;cuePage=0;offset=0;filter='all';drag=null
+    vision.reset();pause();freePhotos();clearMedia();job++;busy=false;release(cues);tracks=[];cues=[];demo=false;cuePage=0;offset=0;filter='all';drag=null
   }
   function reset(s,example=false){
     clear();file=s.file;idx=s.idx;
@@ -571,7 +573,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   }
   function close(){
     if(!open)return;
-    pause();job++;busy=false;open=false;panel.hidden=true;trigger.setAttribute('aria-expanded','false')
+    vision.cancel();pause();job++;busy=false;open=false;panel.hidden=true;trigger.setAttribute('aria-expanded','false')
   }
   function translate(){
     trigger.textContent=T('多模態','Multimodal');trigger.setAttribute('aria-expanded',String(open));
@@ -963,6 +965,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     input(imports,T('＋ 特徵','+ Feature'),'feature','.csv,.tsv');
     input(imports,T('＋ 圖片','+ Images'),'image','image/png,image/jpeg,image/webp',true);
     btn(imports,T('圖片事件表','Image events'),()=>{photoPane.open=true;photoPane.scrollIntoView({block:'nearest'})},'photo-open');
+    btn(imports,T('視覺解碼','Visual decoding'),vision.reveal,'vision-open').className='vhot';
     if(demo){
       btn(imports,T('清除示範','Clear demo'),()=>{clear();render()},'clear');
       note(panel,T('合成示範含肌電、樂句與動作提示。加入自己的軌道會清除示範軌，保留目前 EEG。','Synthetic EMG, music and movement cues. Adding a track replaces the examples and keeps the current EEG.'))
@@ -970,6 +973,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
       btn(imports,T('試用示範','Try demo'),()=>{reset(host.state(),true);render()},'example')
     }
     msg=el(panel,'div','','mmMsg');msg.setAttribute('role','status');
+    vision.attach(panel,file,photos);
     const stage=box(panel,'mmStage'),stack=box(stage,'mmStack');
     wave=el(stack,'canvas');head=el(stack,'canvas');head.tabIndex=0;
     head.setAttribute('aria-label',T('時間軸。左右移動一個取樣點，空白鍵播放','Timeline. Arrow keys step one sample. Space toggles playback.'));
@@ -1004,13 +1008,17 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     let width;
     new ResizeObserver(([entry])=>{
       const w=entry.contentRect.width;
-      if(open&&w&&width!==w){width=w;paint();cursor();analyze();plotRedraw?.();paintERP?.()}
+      if(open&&w&&width!==w){width=w;paint();cursor();analyze();plotRedraw?.();paintERP?.();vision.resize()}
     }).observe(panel)
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   window.addEventListener('pagehide',pause);
   document.addEventListener('click',e=>{if(open&&!panel.contains(e.target)&&!trigger.contains(e.target))pause()},true);
-  window.addEventListener('hashchange',()=>{if(location.hash==='#multi')launch();else close()});
-  if(location.hash==='#multi')setTimeout(launch,0);
+  function goVision(){launch();if(open)vision.reveal()}
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#vision')goVision();else if(location.hash==='#multi')launch();else close()
+  });
+  if(location.hash==='#vision')setTimeout(goVision,0);
+  else if(location.hash==='#multi')setTimeout(launch,0);
   return {translate,update,pause,close}
 }
