@@ -616,3 +616,23 @@ html[lang=en] .meta span+span:before{margin-right:9px}
 @media(max-width:880px){.mmSplit{grid-template-columns:minmax(0,1fr)}.mmPanel{padding:12px}.mmPanel .mmBar button{font-size:13px}}
 @media(max-width:650px){.mmStage{grid-template-columns:minmax(0,1fr);gap:6px}.mmMonitor{grid-template-rows:110px;grid-template-columns:40% minmax(0,1fr)}.mmImage span{font-size:46px}.mmCaption{display:grid;align-items:center;padding:8px;font-size:15px}.mmPanel{padding:10px;scroll-margin-top:16px}.mmPanel .mmBar{gap:6px}.mmPanel .mmBar .vseek{flex-basis:100%}.mmCard{padding:9px}.mmPanel .mmBar button{min-height:36px}.mmPanel .mmBar input[type=number]{max-width:80px}.mmPanel .mmBar label{font-size:12px}.mmPanel .mmBar .mmClose{margin-left:0}.mmPanel .mmTag{order:5}}
 .mmPanel .mmRead{font:12px/1.55 var(--mono);color:#bacde0;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+
+/* V57 media, clock alignment and encoding */
+.mmPanel .mmSyncGrid,.mmPanel .mmCurves,.mmPanel .mmScores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.mmPanel .mmCurves{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.mmPanel .mmScores{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mmPanel .mmScore{padding:12px 14px;border-radius:10px;background:#122637;min-width:0;display:grid;gap:4px}
+.mmPanel .mmScore span{font-size:14px;color:#b8cce1}.mmPanel .mmScore b{font:600 20px var(--mono);color:#82ead8}
+.mmPanel .mmSyncGrid label,.mmPanel .mmEncoding label,.mmPanel .mmClock label,.mmPanel details p{font-size:14px;color:#b8cce1}
+.mmPanel textarea{display:block;width:100%;border:1px solid #39516b;color:#e0eaf5;border-radius:8px;padding:10px;background:#0e1925;resize:vertical;font:14px/1.35 var(--mono)}
+.mmPanel .mmReport{color:#ffdaa2}.mmPanel .mmReport strong{color:#9eedde}
+.mmPanel .mmPrediction{height:158px;width:100%;display:block;margin-top:8px}.mmPanel .mmPrediction:first-of-type{cursor:crosshair}
+.mmPanel .mmMonitor:not(.mmHasVideo) .mmVideo,.mmPanel .mmHasVideo .mmImage:has(span){display:none}
+.mmPanel .mmHasVideo{position:relative}.mmPanel .mmVideo{display:grid;min-height:0;background:#020810;place-items:center;position:relative}
+.mmPanel .mmVideo video{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.mmPanel .mmHasVideo .mmImage{position:absolute;top:6px;right:6px;width:26%;height:28%;border:1px solid #80dacd}
+.mmPanel .mmStage:has(video){grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr)}
+.mmPanel .mmVideoRow{font-size:14px}.mmPanel .mmVideoRow>span{margin-right:auto}.mmPanel .mmVideoRow>strong{max-width:100%;overflow-wrap:anywhere}
+.mmPanel .mmClock summary,.mmPanel .mmEncoding summary{font-size:15px;color:#93e5d9;font-weight:600}
+@media(max-width:760px){.mmPanel .mmScores{grid-template-columns:repeat(2,minmax(0,1fr))}.mmPanel .mmSyncGrid,.mmPanel .mmCurves,.mmPanel .mmStage:has(video){grid-template-columns:minmax(0,1fr)}
+.mmPanel .mmStage:has(video) .mmMonitor{grid-template-rows:minmax(140px,45vw) auto;grid-template-columns:1fr}.mmPanel .mmHasVideo .mmCaption{min-height:40px}.mmPanel .mmScore{padding:10px}.mmPanel .mmScore b{font-size:17px}}

@@ -2,6 +2,16 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+## V57 · 影片、校時與神經編碼 / Video, sync and encoding
+
+[開啟多模態](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi) · [資料格式、校時與驗證](V57.md)
+
+加入本機影片，使用共同事件或同步脈衝估計時間差與時鐘漂移。以音樂強度、文字起點或匯入的刺激特徵預測 EEG，檢查保留時段的預測與錯位對照。
+
+[Open Multimodal](https://chishengchen.github.io/neuroatlas-lite/?lang=en#multi) · [Inputs, timing and validation](V57.md#english)
+
+Play a local clip, estimate clock offset and drift from shared markers or pulses, and model EEG responses to music intensity, timed text or imported features. Compare held-out predictions against a time-shifted control.
+
 ## V56 · 多模態對照 / Multimodal comparison
 
 [開啟多模態對照](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi) · [使用指南與公開資料驗證](V56.md)
