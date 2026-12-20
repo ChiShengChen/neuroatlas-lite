@@ -53,7 +53,7 @@ test('dashboard, studio and performance entry points and script ordering',()=>{
  const d=path.join(__dirname,'../docs/'),read=f=>readFileSync(path.join(d,f),'utf8'),doc=read('index.html'),ui=read('dj.js');
  for(const k of ['decks','roll','scopes','dj-model','dj'])assert.ok(doc.indexOf('"'+k+'.js"')>0&&doc.indexOf('"'+k+'.js"')<doc.indexOf('"app.js"'));
  for(const s of ['儀表板','Dashboard','編輯室','Studio','演出','Performance','鋼琴卷軸','Piano roll','展開九圖','Show all nine'])assert.ok(ui.includes(s));
- assert.match(read('desk.js'),/badge.textContent='V55'/);
+ assert.match(read('desk.js'),/badge.textContent='V56'/);
  assert.match(read('app.js'),/#studio/);assert.match(read('app.js'),/#performance/);
  if(!readdirSync(d).includes('edit.js'))assert.doesNotMatch(ui,/secondFile|mix-engine|createEditUI|\bIC[A-Z]\w+|[.]equalize[(]/)
 });
