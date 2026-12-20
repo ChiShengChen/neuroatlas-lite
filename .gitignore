@@ -122,3 +122,9 @@
 !/docs/bci-ui.js
 !/tests/bci.test.js
 !/V75.md
+
+# V81 timeline
+!/docs/tracks.js
+!/docs/tracks-ui.js
+!/tests/tracks.test.js
+!/V81.md

@@ -6,6 +6,14 @@
 
 Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
 
+## V81　多軌編輯室
+
+[直接開啟](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#tracks) · [操作指南](V81.md) · [English](V81.md#english)
+
+第一次從儀表板進入會載入選窗的前四軌，從雙軌編輯室進入則沿用當前 A、B 的來源片段。按 **＋ 新增軌道** 逐軌加入，或在 **來源 → 加入同檔通道** 一次補齊。點軌名修改來源、分組與偏移。原有 A、B 場景仍在雙軌編輯室開啟。
+
+[Open multitrack studio](https://chishengchen.github.io/neuroatlas-lite/?lang=en#tracks) · On first use, the dashboard starts with up to four tracks from the selected window. Starting in Studio brings in the current A and B source clips. Choose **＋ Add track** or **Sources → Add matching file** to bring in all remaining channels. Click a track name to edit the source, group and offset. Existing two-deck scenes still open in Studio.
+
 ## V67–V75　腦機介面工作站
 
 [即時監看](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#bci)　·　[資料與場次](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#datasets)　·　[模型與泛化](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#transfer)　·　[圖片與重建](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#retrieval)　·　[閉環實驗](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#feedback)

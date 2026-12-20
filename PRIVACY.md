@@ -16,6 +16,8 @@ V66 僅在按下連接並選取序列埠後讀取樣本。切換分頁至背景�
 
 V67–V75 的串列埠及 BLE UART 僅在使用者選取來源後接收資料。背景分頁會停止接收。工作站切頁、切換語言或關閉時會清除這一輪的工作資料。訊號 CSV 最多保留最近 180,000 筆有效樣本。索引、實驗 JSON 與 CSV 可能含受試者代碼、刺激順序和訊號，匯出後請妥善保存。
 
+多軌編輯室關閉後仍在此頁記憶體保留工作內容。使用「專案 → 清空工作階段」或重新整理可清除多軌內容。專案 JSON 含來源指紋、軌名、分組與標記，無原始波形或媒體。比較 JSON 含所選軌道資訊，混音 CSV 含實際訊號。分享前請檢查識別資訊。
+
 ## Privacy
 
 NeuroAtlas Lite processes the selected recording in browser memory. The viewer does not upload the file, its name, channels, annotations or results. It does not save recordings in site storage. It uses no third-party fonts, analytics, ads or remote models. Language switching changes the interface and the website’s language parameter. A shared link contains no recording data.
@@ -31,3 +33,5 @@ Batch JSON and channel CSV can contain filenames, file hashes and participant or
 V66 reads samples only after you choose a serial port. Switching tabs, changing sources, leaving the ranking panel or disconnecting stops reception. Models, thumbnails and ranks are processed in memory. Keep exported subject features and ranking CSVs private.
 
 V67–V75 reads serial or BLE UART only after device selection. A background tab stops receiving. Changing workspace panels or languages, or closing the workspace, resets its run. The CSV contains up to the latest 180,000 valid samples. Protect exported signals, stimulus sequences, case codes and filenames.
+
+The multitrack session stays in page memory after closing its dialog. Choose Project → Clear session or refresh the page to clear it. Project JSON contains source fingerprints, names, groups and markers. It omits recordings. Comparison JSON includes track metadata. Mixed CSV contains signals. Check all exports for identifiers before sharing.

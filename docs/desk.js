@@ -62,7 +62,7 @@ function createDesk(host,extension,editExtension){
   const root=el('section',null,'v18');root.id='desk';root.dataset.verbatim='';
   $('overview').before(root);
   const strip=el('div',root,'vstrip'),head=el('div',strip,'vbar'),badge=el('strong',head,'vbadge');
-  badge.textContent='V75';label(el('b',head),'全段鳥瞰','Recording overview');
+  badge.textContent='V81';label(el('b',head),'全段鳥瞰','Recording overview');
   const extent=el('span',head,'vmeta'),tools=el('div',head,'vtools');
   const sky=el('canvas',strip,'vsky'),foot=el('div',strip,'vbar'),
     play=button(foot,'▶','▶',toggle),readout=el('output',foot),seek=el('input',foot,'vseek');
@@ -293,6 +293,8 @@ function createDesk(host,extension,editExtension){
   dj=createDeckUI({root,el,ctx,text,line,dot,ramp,teal,pal,txt,bg,T,fmt,lim,at,host,point,now:()=>sec,stop,render,quiet:()=>studio?.quiet(),state:()=>st},editExtension);
   sessions=createSessions({root,host,T,show,stop,dj});
   multi=createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,quiet:()=>studio?.quiet()});
+  createTrackStudio({root,host,T,readDecks:dj.readDecks,
+    halt(){stop();dj.halt();studio?.quiet();host.pause();sessions.close();multi.close()}});
   root.addEventListener('click',e=>{
     if(e.target.closest('[data-entry]'))sessions.close();
     if(e.target.closest('[data-entry],[data-action="lab"],.djgroup button'))multi.close();
