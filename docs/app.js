@@ -311,7 +311,7 @@ async function read(f){
   try{
     if(!['csv','tsv','txt','edf','bdf'].includes(ext))throw I18n.problem('unsupported');
     const isBinary=ext==='edf'||ext==='bdf';
-    if(f.size>(isBinary?256:48)*1048576)throw I18n.problem('tooLarge');
+    if(f.size>(isBinary?352:48)*1048576)throw I18n.problem('tooLarge');
     const value=isBinary?await f.arrayBuffer():await f.text();
     if(token!==loadId)return;
     if(isBinary){

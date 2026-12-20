@@ -2,6 +2,18 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+## V59–V62 視覺解碼與動態頭皮圖
+
+[開啟視覺解碼](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#vision) · [使用說明、方法與限制](V62.md)
+
+可直接播放 10 人平均頭皮電位，或載入自己的 THINGS-EEG2 測試場次 BDF 與事件表。200 張已見圖片的同人辨識率從單次 2.53% 升到重複平均 11.80%。保留新人及新圖時，四類分類為 29.79%（機率 25%，置換 p = 0.062），證據仍有限。
+
+## V59–V62 Visual decoding and scalp dynamics
+
+[Open visual decoding](https://chishengchen.github.io/neuroatlas-lite/?lang=en#vision) · [Guide, methods and limitations](V62.md#english)
+
+Play the ten-person average or load a matching THINGS-EEG2 test BDF and events table. Within-person retrieval of familiar images reached 2.53% on individual trials and 11.80% after averaging repeats. Holding out both people and images yielded inconclusive four-class evidence (29.79%, chance 25%, permutation p = 0.062).
+
 ## V58 圖片事件與誘發電位
 
 [開啟多模態](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#multi) · [資料與結果](V58.md)
@@ -104,7 +116,7 @@ Figures use precomputed public EEG studies. Lite contains no cleaning model.
 
 ## 開啟自己的檔案
 
-- 只使用有權處理、已去識別化的資料。按「開啟檔案」或拖入連續型 EDF、EDF+、BDF、BDF+（上限 256 MiB）或 CSV、TSV（上限 48 MiB）。
+- 只使用有權處理、已去識別化的資料。按「開啟檔案」或拖入連續型 EDF、EDF+、BDF、BDF+（上限 352 MiB）或 CSV、TSV（上限 48 MiB）。
 - 文字表格第一列放通道名稱，例如 `time_ms,Fp1,Fp2,O1,O2`。時間以 `time` 表示秒、`time_ms` 表示毫秒。沒有時間欄時，手動填入取樣率。電壓欄應使用同一單位。
 - 需要至少 2 秒連續、等間距訊號，1–128 個可用通道，取樣率 16–4096 Hz。檔案大小上限不保證每部裝置都能處理，手機記憶體不足時請先縮短片段。
 - 切換通道、時間窗、平均參考與濾波，觀察波形及頻帶功率。頭皮圖依可辨識的標準電極名稱近似定位，顏色是插值結果。低取樣率會限制可用頻率。匯出可選圖表 PNG、頻帶統計 CSV 或選取通道的功率譜 CSV。
@@ -192,7 +204,7 @@ The viewer defaults to Traditional Chinese for Chinese browser locales and Engli
 
 Select **Open file** or drop a recording onto the viewer. Use only de-identified data that you have permission to process.
 
-- Continuous EDF, EDF+, BDF and BDF+ files can be up to 256 MiB. CSV and TSV files can be up to 48 MiB.
+- Continuous EDF, EDF+, BDF and BDF+ files can be up to 352 MiB. CSV and TSV files can be up to 48 MiB.
 - Start a text file with channel names. Include an optional `time` column in seconds or `time_ms` in milliseconds. Otherwise enter the sampling rate. All voltage columns should use the same unit.
 - Use at least 2 seconds of evenly sampled data with 1–128 usable channels at 16–4096 Hz. On memory-constrained devices, try a shorter segment.
 - Select a channel and time window, adjust the reference and filters, and inspect the waveforms, spectrum and maps. Scalp maps interpolate between approximate electrode positions. The sampling rate limits the available frequency range.

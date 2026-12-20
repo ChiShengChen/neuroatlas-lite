@@ -10,7 +10,7 @@ export function assemble(){
   let html=read('index.html')
     .replace(/<a id="offline"[^>]*>[\s\S]*?<\/a>/,'<span class="offlineInfo" data-msg="offlineInfo">本機離線版</span>')
     .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>');
-  for(const name of ['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','multimodal.js','sessions.js','app.js']){
+  for(const name of ['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','vision-reference.js','vision.js','vision-ui.js','multimodal.js','sessions.js','app.js']){
     const script=read(name);
     if(/<\/script/i.test(script))throw Error('Unexpected HTML in '+name);
     hashes.push("'sha256-"+createHash('sha256').update(script).digest('base64')+"'");
