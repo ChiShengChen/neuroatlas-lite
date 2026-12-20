@@ -161,7 +161,7 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   // V57 | Browser-local media and stimulus analysis.
   const E=createEncoding(M);
   const vision=createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fmt,pause,
-    openPhotos:()=>{photoPane.open=true;photoPane.scrollIntoView({block:'start'})}});
+    seek,openPhotos:()=>{photoPane.open=true;photoPane.scrollIntoView({block:'start'})}});
   let movie=null,videoStage,videoLine,screen,modelPane,clockPane,latestFit,clockTarget,clockText='',
     selectedPredictor='music',tolerance=25,lastReport=null,lagBins=16,ridge=.1,plotRedraw;
   const unitOf=s=>s.pcm?'FS':s.feature?'a.u.':'µV';
@@ -965,7 +965,8 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
     input(imports,T('＋ 特徵','+ Feature'),'feature','.csv,.tsv');
     input(imports,T('＋ 圖片','+ Images'),'image','image/png,image/jpeg,image/webp',true);
     btn(imports,T('圖片事件表','Image events'),()=>{photoPane.open=true;photoPane.scrollIntoView({block:'nearest'})},'photo-open');
-    btn(imports,T('視覺解碼','Visual decoding'),vision.reveal,'vision-open').className='vhot';
+    btn(imports,T('視覺解碼','Visual decoding'),vision.reveal,'vision-open');
+    btn(imports,T('模型與排名','Models & ranking'),vision.decode,'decode-open').className='vhot';
     if(demo){
       btn(imports,T('清除示範','Clear demo'),()=>{clear();render()},'clear');
       note(panel,T('合成示範含肌電、樂句與動作提示。加入自己的軌道會清除示範軌，保留目前 EEG。','Synthetic EMG, music and movement cues. Adding a track replaces the examples and keeps the current EEG.'))
@@ -1014,11 +1015,11 @@ function createMultimodal({root,host,T,stop,dj,sessions,ctx,text,line,lim,fmt,qu
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   window.addEventListener('pagehide',pause);
   document.addEventListener('click',e=>{if(open&&!panel.contains(e.target)&&!trigger.contains(e.target))pause()},true);
-  function goVision(){launch();if(open)vision.reveal()}
+  function goVision(){launch();if(open){if(location.hash==='#decode')vision.decode();else vision.reveal()}}
   window.addEventListener('hashchange',()=>{
-    if(location.hash==='#vision')goVision();else if(location.hash==='#multi')launch();else close()
+    if(location.hash==='#decode'||location.hash==='#vision')goVision();else if(location.hash==='#multi')launch();else close()
   });
-  if(location.hash==='#vision')setTimeout(goVision,0);
+  if(location.hash==='#decode'||location.hash==='#vision')setTimeout(goVision,0);
   else if(location.hash==='#multi')setTimeout(launch,0);
   return {translate,update,pause,close}
 }
