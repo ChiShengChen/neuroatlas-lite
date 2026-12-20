@@ -58,7 +58,7 @@ function createDeckUI(api){
   const labelOf={frontal:['額區','Frontal'],central:['中央','Central'],temporal:['顳區','Temporal'],parietal:['頂區','Parietal'],occipital:['枕區','Occipital'],other:['其他','Other']};
   const groupName=r=>T(...(labelOf[r]||labelOf.other));
   const bar=elx(null,'djbar djrow');root.prepend(bar);
-  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V45'),transport=row(bar,'djtransport');
+  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V55'),transport=row(bar,'djtransport');
   for(const [key,z,e] of [['home','儀表板','Dashboard'],['studio','編輯室','Studio'],['perform','演出','Performance']]){
     buttons[key]=button(modes,z,e,()=>switchMode(key));buttons[key].dataset.entry=key
   }

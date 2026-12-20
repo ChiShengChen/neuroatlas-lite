@@ -34,3 +34,13 @@
 !/docs/sessions.js
 !/tests/cohort.test.js
 !/Lite-Sources.csv
+
+!/docs/benchmark.js
+!/docs/budget.js
+!/tests/budget.test.js
+!/V55.md
+!/research/
+!/research/replay.py
+!/research/evidence.json
+!/research/Sources.csv
+!/research/README.md

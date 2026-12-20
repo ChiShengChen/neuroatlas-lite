@@ -219,7 +219,9 @@ function createSessions({root,host,T,show,stop,dj},extend){
     stats(p,[['EDF',42],['MNE · Welch','42 / 42'],['EEGLAB · CAR','42 / 42']]);
     note(p,T('EEGMMIDB 36 份、EEGMAT 6 份。前 10 秒與 MNE 及 EEGLAB 的平均參考最大差異低於 0.001 µV。','36 EEGMMIDB and 6 EEGMAT files. Across the first 10 s the average-reference error against MNE and EEGLAB was below 0.001 µV.'))
   });
+  installBenchmarks(api);
   render();
+  if(location.hash==='#evidence')setTimeout(()=>switchTo('evidence55'),0);
   if(location.hash==='#lab')setTimeout(()=>switchTo(page),0);
   return {update,translate:render,close:()=>{if(open)switchTo('')}}
 }

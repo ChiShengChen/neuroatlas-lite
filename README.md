@@ -2,6 +2,14 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+## V55 · 實驗結果 / Results
+
+[清理與保真度](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#evidence) · [Open study figures](https://chishengchen.github.io/neuroatlas-lite/?lang=en#evidence) · [中英文指南 / Guide](V55.md) · [重播與來源 / Public research replay](research/README.md)
+
+圖表來自預先計算的公開 EEG。Lite 未包含清理模型。
+
+Figures use precomputed public EEG studies. Lite contains no cleaning model.
+
 ## 繁體中文說明
 
 [直接試用](https://chishengchen.github.io/neuroatlas-lite/) · [圖表導覽](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#guide) · [版本比較](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#versions) · [備用網站](https://neuroatlas-lite.deftshrew3.chatgpt.site/?lang=zh-Hant)
