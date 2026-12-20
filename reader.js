@@ -92,7 +92,7 @@ const Records = (() => {
       return [v.time,timed?v.duration:'',timed?v.time+v.duration:'',v.label];
     })];
   }
-  function edf(buffer) {
+  function edf(buffer,mode) {
     const v = new DataView(buffer);
     const ascii=(i,n)=>new TextDecoder('latin1').decode(new Uint8Array(buffer,i,n)).replace(/\0/g,'').trim();
     check(v.byteLength>=256,'headerShort');
@@ -119,7 +119,7 @@ const Records = (() => {
     let nr=number(236,8);
     if(nr===-1)nr=(v.byteLength-first)/bytes;
     check(Number.isInteger(nr)&&nr>0&&first+nr*bytes===v.byteLength,'truncated');
-    const candidates=all.filter(x=>!x.annotation&&!aux(x.label));
+    const candidates=all.filter(x=>!x.annotation&&(mode==='tracks'||!aux(x.label)));
     const voltage=candidates.filter(({i})=>units(dim[i]));
     check(voltage.length,'noVoltage');
     const priority=voltage.filter(x=>xy(x.label)||/^EEG/i.test(x.label));
@@ -127,19 +127,22 @@ const Records = (() => {
     for (const {n} of priority.length?priority:voltage) groups.set(n,(groups.get(n)||0)+1);
     const m=[...groups].sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0];
     const channels=voltage.filter(x=>x.n===m);
-    for(const ch of channels){
+    const extra=[];
+    for(const ch of all){
+      if(!channels.includes(ch)){
+        const j=ch.i;
+        if(ch.annotation||!units(dim[j])||![p0[j],p1[j],d0[j],d1[j]].every(Number.isFinite)||
+           p0[j]===p1[j]||d1[j]<=d0[j]||ch.n/seconds>65536)continue;
+        extra.push(ch);
+      }
       const i=ch.i;
       check([p0[i],p1[i],d0[i],d1[i]].every(Number.isFinite)&&p0[i]!==p1[i]&&d1[i]>d0[i],
         'calibration',ch.label);
       ch.scale=(p1[i]-p0[i])*units(dim[i])/(d1[i]-d0[i]);
       ch.bias=p0[i]*units(dim[i])-d0[i]*ch.scale;
     }
-    const result=meta(channels.map(x=>x.label),m/seconds,nr*m);
-    result.format=(bdf?'BDF':'EDF')+(/\+[CD]/.test(code)?'+':'');
-    result.excluded=all.filter(x=>!x.annotation&&!channels.includes(x)).map(x=>x.label);
-    // Read only the requested interval, retaining the EDF buffer without expanding it.
-    result.slice=(a,b,only)=>channels.map(({byte,scale,bias},channelIndex)=>{
-      if(only!==undefined&&only!==channelIndex)return null;
+    // Channel-local clocks. Decode only the requested interval, including 24-bit BDF.
+    function read({byte,scale,bias,n:m},a,b){
       const col=new Float32Array(b-a);
       let z=0;
       for(let k=a;k<b;){
@@ -152,7 +155,14 @@ const Records = (() => {
         k+=end;
       }
       return col;
-    });
+    }
+    const track=ch=>({name:ch.label,fs:ch.n/seconds,count:nr*ch.n,duration:nr*seconds,slice:(a,b)=>read(ch,a,b)});
+    if(mode==='tracks')return [...channels,...extra].map(track);
+    const result=meta(channels.map(x=>x.label),m/seconds,nr*m);
+    result.format=(bdf?'BDF':'EDF')+(/\+[CD]/.test(code)?'+':'');
+    result.excluded=all.filter(x=>!x.annotation&&!channels.includes(x)).map(x=>x.label);
+    result.auxiliary=extra.map(track);
+    result.slice=(a,b,only)=>channels.map((ch,i)=>only===undefined||i===only?read(ch,a,b):null);
     const tal=all.filter(x=>x.annotation);
     if(tal.length){
       const utf8=new TextDecoder();
@@ -186,15 +196,20 @@ const Records = (() => {
     if(time>=0)check(Number.isFinite(fs)&&fs>=15.999&&fs<=4096.1,'badTime');
     return {lines,split,header,time,factor,fs:fs&&Math.round(fs*1000)/1000};
   }
-  function csv(table,fs,unit='uV'){
+  function csv(table,fs,unit='uV',mode){
     const {lines,split,header,time,factor}=table;
     fs=table.fs||Number(fs);
     const scale=units(unit);
     check(scale,'badUnits');
-    const used=header.map((s,i)=>({name:s.replace(/\s*[(\[](?:[umµμn]?V)[)\]]$/i,''),i})).filter(x=>x.i!==time&&!aux(x.name)&&!/^sample(_?index)?$|^index$/i.test(x.name));
+    const columns=header.map((s,i)=>({name:s.replace(/\s*[(\[](?:[umµμn]?V)[)\]]$/i,''),i})).filter(x=>x.i!==time&&!/^sample(_?index)?$|^index$/i.test(x.name));
+    const used=columns.filter(x=>!aux(x.name)||mode==='tracks');
+    const extra=mode==='tracks'?[]:columns.filter(x=>/^(?:EMG|[LRHV]?EOG|ECG|EKG|EXG)/.test(key(x.name))).slice(0,16);
     const names=used.map(x=>x.name);
     meta(names,fs,lines.length);
     const data=names.map(()=>new Float32Array(lines.length));
+    const factorFor=x=>units((header[x.i].match(/[(\[]([umµμn]?V)[)\]]$/i)||[])[1]||unit);
+    for(const x of extra){x.data=new Float32Array(lines.length);x.scale=factorFor(x)}
+    const scales=used.map(x=>mode==='tracks'?factorFor(x):scale);
     let last;
     for(let i=0;i<lines.length;i++){
       const fields=split(lines[i]), num=j=>fields[j]?Number(fields[j]):NaN;
@@ -205,12 +220,20 @@ const Records = (() => {
         last=t;
       }
       for(let j=0;j<used.length;j++){
-        const value=num(used[j].i)*scale;
+        const value=num(used[j].i)*scales[j];
         check(Number.isFinite(value)&&Math.abs(value)<1e15,'rowMissing',i+2,names[j]);
         data[j][i]=value;
       }
+      for(const x of extra){
+        const v=num(x.i)*x.scale;
+        if(!Number.isFinite(v)||Math.abs(v)>=1e15)x.invalid=true;
+        else x.data[i]=v;
+      }
     }
-    return {...memory(names,fs,data,'CSV'),excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
+    const track=(name,x)=>({name,fs,count:x.length,duration:x.length/fs,slice:(a,b)=>x.subarray(a,b)});
+    if(mode==='tracks')return data.map((x,i)=>track(names[i],x));
+    const auxiliary=extra.filter(x=>!x.invalid).map(x=>track(x.name,x.data));
+    return {...memory(names,fs,data,'CSV'),auxiliary,excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
   }
   return {demo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();

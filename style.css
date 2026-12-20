@@ -590,3 +590,29 @@ html[lang=en] .meta span+span:before{margin-right:9px}
 .v18 .session label{min-width:0}
 .v18 .session button:disabled{opacity:.55}
 @media(max-width:550px){.session .lbody{padding:10px}.session .lstats{grid-template-columns:1fr 1fr}.session .lnav button{flex:1 1 auto}.session .lnav{gap:5px;padding:9px}.session td,.session th{padding:8px}.lstats strong{font-size:15px}.session .lr{gap:.4rem}}
+
+/* V56 · Multimodal comparison */
+.mmPanel{margin:12px 0;padding:16px 18px;border:1px solid #30515a;border-radius:16px;scroll-margin-top:82px;background:#0e1925;color:#d7e6f3;min-width:0;overflow-wrap:anywhere}
+.mmPanel[hidden],.mmPanel [hidden]{display:none!important}
+.mmPanel b{font-size:18px;letter-spacing:.02em}.mmPanel h3{font-size:16px;color:#e2f0fc;margin:0 auto 0 0}
+.mmPanel p,.mmBar>span{font-size:13px;line-height:1.55;color:#9db3c8;margin:4px 0}
+.mmPanel p{margin:7px 0 10px}.mmPanel .mmTag{border:1px solid #285b56;border-radius:6px;color:#8ce4d2;padding:2px 7px}.mmPanel .mmWarm,.mmMsg{color:#ffd690}
+.mmBar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:7px 0;min-width:0}.mmBar>*{min-width:0;max-width:100%}.mmPanel>.mmBar:first-child{margin-top:0}
+.mmPanel .mmBar button{white-space:normal;overflow-wrap:anywhere;min-height:34px}.mmPanel .mmBar .mmClose{margin-left:auto}
+.mmPanel label{min-width:0}.mmPanel label select{max-width:min(100%,240px);text-overflow:ellipsis}.mmPanel label input[type=range]{max-width:98px}
+.mmPanel .mmBar input[type=number]{max-width:92px;font-variant-numeric:tabular-nums}.mmPanel output{font-size:13px}.mmMsg:not(:empty){margin:10px 0}
+.mmStage,.mmSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,23%);gap:12px;margin:12px 0}
+.mmStage>*,.mmCard{border:1px solid #273d50;background:#0a1420;min-width:0;overflow:hidden;border-radius:12px}
+.mmStack{position:relative;min-height:140px}.mmStack canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.mmStack canvas:focus-visible{outline:2px solid #4ce8d2;outline-offset:-3px}
+.mmMonitor{display:grid;grid-template-rows:minmax(100px,1fr) auto;text-align:center}
+.mmImage{display:grid;place-items:center;position:relative;background:radial-gradient(ellipse at center,#243750,#0a1420 80%)}
+.mmImage span{font-size:68px;line-height:1;color:#f9dfaa}.mmImage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mmCaption{background:#16273b;padding:14px 10px;overflow:auto;max-height:120px;font-size:16px;font-weight:600}
+.mmPanel details{border-top:1px solid #273d50;padding:9px 0}.mmPanel summary{cursor:pointer;font-size:14px;color:#bed6e8}.mmPanel summary:hover{color:#55dec7}
+.mmMetrics{border-top:1px solid #273d50;padding-top:5px}.mmSplit{grid-template-columns:1fr 1fr;margin-bottom:0}.mmCard{padding:12px 14px}
+.mmChart{display:block;width:100%;height:124px;cursor:crosshair}.mmRows{max-height:235px;overflow:auto;margin:8px 0;padding-right:4px}
+.mmRows .mmBar{border-top:1px solid #243448;padding:7px 0;margin:0}.mmRows .mmBar span:last-child{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:880px){.mmSplit{grid-template-columns:minmax(0,1fr)}.mmPanel{padding:12px}.mmPanel .mmBar button{font-size:13px}}
+@media(max-width:650px){.mmStage{grid-template-columns:minmax(0,1fr);gap:6px}.mmMonitor{grid-template-rows:110px;grid-template-columns:40% minmax(0,1fr)}.mmImage span{font-size:46px}.mmCaption{display:grid;align-items:center;padding:8px;font-size:15px}.mmPanel{padding:10px;scroll-margin-top:16px}.mmPanel .mmBar{gap:6px}.mmPanel .mmBar .vseek{flex-basis:100%}.mmCard{padding:9px}.mmPanel .mmBar button{min-height:36px}.mmPanel .mmBar input[type=number]{max-width:80px}.mmPanel .mmBar label{font-size:12px}.mmPanel .mmBar .mmClose{margin-left:0}.mmPanel .mmTag{order:5}}
+.mmPanel .mmRead{font:12px/1.55 var(--mono);color:#bacde0;font-variant-numeric:tabular-nums;white-space:pre-wrap}
