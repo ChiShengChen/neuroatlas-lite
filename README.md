@@ -2,6 +2,18 @@
 
 **[繁體中文](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant) · [English](https://chishengchen.github.io/neuroatlas-lite/?lang=en)**　|　[中文說明](#繁體中文說明) · [English guide](#english-guide) · [Privacy / 資料隱私](PRIVACY.md)
 
+## V63–V66　腦波與圖片排名
+
+[開啟模型比較與回放](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#decode) · [使用方式、實驗、串流格式](V66.md)
+
+支援 EEGNet、Riemannian MDM、EEG → CLIP 和原有餘弦範本。用公開資料看排名或在本機訓練，逐筆檢視前五張候選圖，也能連接相容的 100 Hz 序列資料流。10 人同人實驗中，單次以 EEGNet 最高（2.88%），同圖合併以餘弦範本最高（11.80%）。兩者都是 200 選 1。
+
+## V63–V66　EEG image ranking
+
+[Open models and playback](https://chishengchen.github.io/neuroatlas-lite/?lang=en#decode) · [Guide, experiments and serial protocol](V66.md#english)
+
+Compare compact EEGNet, Riemannian MDM, EEG → CLIP and cosine templates. Inspect the public rankings, train locally, replay predictions or read a compatible 100 Hz serial stream. Across ten people in a within-person task, EEGNet led on single trials (2.88%) and cosine templates led on repeats (11.80%). Both tasks had 200 candidates.
+
 ## V59–V62 視覺解碼與動態頭皮圖
 
 [開啟視覺解碼](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#vision) · [使用說明、方法與限制](V62.md)

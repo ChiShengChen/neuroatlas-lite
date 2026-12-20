@@ -1,10 +1,10 @@
 
-function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fmt,pause,openPhotos}){
+function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fmt,pause,seek,openPhotos}){
   const V=VisualEEG,ref=VisionReference,pct=x=>Number.isFinite(x)?(100*x).toFixed(2)+'%':'—',noop=()=>{};
   let pane,body,record,plan,page='reference',local,cohort,redraw=noop,halt=noop,serial=0;
   const groups=()=>[T('動物','Animals'),T('食物','Food'),T('交通工具','Vehicles'),T('穿戴','Clothing')];
   const avg=(rows,key)=>rows.reduce((a,r)=>a+r[key],0)/rows.length;
-  function cancel(){serial++;halt();redraw=noop}
+  function cancel(){serial++;halt();halt=noop;redraw=noop}
   function reset(){cancel();local=null;cohort=null;page='reference';plan=null;record=null}
   function attach(parent,file,photos){
     const expanded=pane?.open;
@@ -15,7 +15,7 @@ function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fm
       page=photos||(expanded&&!file.sample)?'local':'reference'
     }
     pane=el(parent,'details','','v62');pane.open=!!expanded;
-    el(pane,'summary',T('視覺解碼與動態頭皮圖','Visual decoding & scalp dynamics')+' · V62');
+    el(pane,'summary',T('視覺解碼與動態頭皮圖','Visual decoding & scalp dynamics')+' · V66');
     body=box(pane,'v62body');
     const attached=pane;
     pane.ontoggle=()=>{
@@ -25,6 +25,7 @@ function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fm
     };
     if(pane.open)render()
   }
+  function decode(){if(!pane)return;page='decode';pane.open=true;render();pane.scrollIntoView({block:'start'})}
   function reveal(){
     if(!pane)return;pane.open=true;if(!body.firstChild)render();pane.scrollIntoView({block:'start'})
   }
@@ -188,7 +189,7 @@ function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fm
     };
     function compute(source){
       if(!source)return;
-      pause();halt();const token=++serial,iter=V.extract(record,source,Records);
+      pause();halt();const token=++serial,iter=V.extract(record,source,Records,!!source.checked&&!record.sample);
       run.disabled=pick.disabled=true;
       function tick(){
         if(token!==serial)return;
@@ -200,7 +201,7 @@ function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fm
           try{matched=V.within(p)}catch{}
           if(p.complete)try{assoc=V.rsa(p,V.unpack(ref.clip))}catch{}
           delete p.trials;
-          local={p,matched,assoc,things:source.things,checked:source.checked,tsv:source!==plan};
+          local={p,matched,assoc,eligible:!!(p.complete&&source.checked&&p.epochs.length&&matched?.ids.length===200),things:source.things,checked:source.checked,tsv:source!==plan};
           render()
         }catch{
           run.disabled=!plan;pick.disabled=!!record.sample;
@@ -212,6 +213,7 @@ function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fm
     if(!local)return;
     const {p,matched,assoc,checked,tsv}=local;
     state.textContent=(tsv?T('僅用事件表','Events only'):T('圖片配對','Matched images'))+' · '+p.n+T(' 個有效時窗，',' valid epochs, ')+p.posterior+T(' 個後側電極',' posterior sensors')+' · '+(checked?checked+T(' 個 EEG 標記一致',' EEG markers matched'):T('未核對觸發','Triggers unverified'));
+    if(local.eligible)btn(bar(body),T('訓練模型與回放排名','Train models & replay'),decode,'vision-train').className='vhot';
     if(record.sample)note(body,T('合成 EEG 僅供測試。','Synthetic EEG for practice only.'));
     if(matched){
       const {post,pre,ids}=matched,grid=box(body,'mmScores');
@@ -275,11 +277,13 @@ function createVisionDesk({T,el,box,bar,btn,note,sel,host,E,ctx,text,line,lim,fm
   function render(){
     cancel();body.replaceChildren();
     const nav=bar(body);
-    for(const [key,label] of [['reference',T('公開實驗','Public study')],['local',T('目前 EEG','Current EEG')],['cohort',T('跨人驗證','Across people')]]){
+    for(const [key,label] of [['decode',T('模型與排名','Models & ranking')],['reference',T('公開實驗','Public study')],['local',T('目前 EEG','Current EEG')],['cohort',T('跨人驗證','Across people')]]){
       const button=btn(nav,label,()=>{page=key;render()},'vision-'+key);
       button.setAttribute('aria-pressed',String(page===key));if(page===key)button.className='vhot'
     }
-    if(page==='reference')benchmark();else if(page==='local')analysis();else compare()
+    if(page==='decode')halt=mountDecodeLab({body,local,plan,T,el,box,bar,btn,sel,note,pct,host,pause,names:E.testNames,seek,
+      goLocal:()=>{page='local';render()}});
+    else if(page==='reference')benchmark();else if(page==='local')analysis();else compare()
   }
-  return {attach,reveal,cancel,reset,resize:()=>redraw()}
+  return {attach,reveal,decode,cancel,reset,resize:()=>redraw()}
 }

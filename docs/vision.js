@@ -20,14 +20,14 @@ const VisualEEG=(()=>{
     return d.map(v=>v/q)
   }
   // 80 ms pre-baseline and six 20 ms bins. Center each bin across posterior sensors.
-  function bins(x,edges,start,baseStart){
+  function bins(x,edges,start,baseStart,step=2){
     const avg=(a,b)=>{let s=0;for(let i=edges[a];i<edges[b];i++)s+=x[i];return s/(edges[b]-edges[a])};
     const base=avg(baseStart,baseStart+8);
-    return make(6,j=>avg(start+2*j,start+2*j+2)-base)
+    return make(12/step,j=>avg(start+step*j,start+step*j+step)-base)
   }
   function project(cols){
-    const out=zeros(cols.length*6);
-    for(let j=0;j<6;j++){
+    const out=zeros(cols.length*cols[0].length);
+    for(let j=0;j<cols[0].length;j++){
       let center=0;
       for(const c of cols)center+=c[j]/cols.length;
       for(let k=0;k<cols.length;k++)out[j*cols.length+k]=cols[k][j]-center
@@ -36,7 +36,8 @@ const VisualEEG=(()=>{
   }
   // Baseline for evoked potentials and positive-latency decoding is [-80,0) ms.
   // Use a generator so that long recordings can yield to the interface.
-  function* extract(file,plan,R){
+  function* extract(file,plan,R,decode=false){
+    const epochs=[];
     const {rows,things}=plan,fs=file.fs;
     if(!rows.length||rows.length>5000||!finite(fs)||fs<100||fs>4096)fail('rate');
     const keys=file.names.map(n=>R.key(n)),map=file.names.map((n,i)=>({i,name:n,xy:R.xy(n)})).filter(c=>c.xy);
@@ -74,6 +75,10 @@ const VisualEEG=(()=>{
         // Image windows straddling the half boundary never enter either split.
         const half=end<=mid?0:start>=mid?1:-1;
         const post=posterior.map(k=>bins(seg[k],edges,26,12));
+        if(decode&&things&&posterior.length===17&&half!==-1){
+          const window=(t,b)=>project(posterior.map(k=>bins(seg[k],edges,t,b,1)));
+          epochs.push({y:id-1,t:s/fs,half,x:window(26,12),pre:window(8,0)})
+        }
         samples.push({id,half,post:project(post),pre:project(posterior.map(k=>bins(seg[k],edges,8,0)))})
       }
       if(i%48===0)yield (i+1)/rows.length
@@ -90,7 +95,7 @@ const VisualEEG=(()=>{
       return ordered.map(id=>{const a=table.get(id);return a?a.v.map(v=>v/a.n):null})
     }
     const frames=make(50,j=>scalp.map(v=>v[j]/n));
-    return {n,frames,names:map.map(x=>x.name),posterior:posterior.length,ordered,
+    return {n,epochs,frames,names:map.map(x=>x.name),posterior:posterior.length,ordered,
       complete:things&&ordered.length===200&&posterior.length===17,
       first:pool('post',0),second:pool('post',1),preFirst:pool('pre',0),preSecond:pool('pre',1),
       post:pool('post'),pre:pool('pre'),trials:samples.filter(x=>x.half===1),gap:samples.filter(x=>x.half<0).length}

@@ -314,7 +314,7 @@ function createEncoding(M){
     return {rows,n:valid.length,median:valid.length?median(valid):null,
       wins:finite(fit.r)?valid.filter(r=>r<fit.r).length:null}
   }
-  return {imagePlan,imageERP,shifts,pairs,matching,edges,edgePairs,fitClock,feature,bids,videoState,series,encode}
+  return {testNames,imagePlan,imageERP,shifts,pairs,matching,edges,edgePairs,fitClock,feature,bids,videoState,series,encode}
 }
 if(typeof module!=='undefined')module.exports=createEncoding;
 
