@@ -497,7 +497,7 @@ function showEdition(){
   head.append(header);
   const features=[
     [tx('localFiltering'),true],[tx('basicCharts'),true],[tx('fiveMaps'),true],
-    [tx('motion'),true],[tx('basicExport'),true],[tx('studio'),false],[tx('brain'),false],
+    [tx('motion'),true],[tx('basicExport'),true],[tx('decks28'),true],[tx('monitor28'),true],[tx('advanced28'),false],[tx('studio'),false],[tx('brain'),false],
     [tx('coupling'),false],[tx('cleaning'),false]
   ];
   for(const [label,included] of features){
@@ -599,6 +599,7 @@ $$('.language').forEach(b=>b.onclick=changeLanguage);
 renderLabels();
 $$('canvas').forEach(bindCanvas);
 const desk=createDesk({
+  channel:selectChannel,redraw:draw,
   state:()=>({file,idx,band,start,span,tab,mode,opts,samples,spec}),pause,download,saveCSV,load,notify,
   point(k){},
   jump(t,d,i){
@@ -619,4 +620,5 @@ load(Records.demo());
 if(location.hash==='#guide')showGuide();
 else if(location.hash==='#versions')showEdition();
 else if(location.hash==='#privacy')showPrivacy();
+if(location.hash==='#studio'||location.hash==='#performance')desk.dj.switchMode(location.hash==='#studio'?'studio':'perform');
 })();

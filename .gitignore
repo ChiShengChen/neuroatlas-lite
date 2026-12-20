@@ -21,3 +21,12 @@
 !/tests/core.test.js
 !/tests/release.test.js
 !/tests/language.test.js
+!/docs/decks.js
+!/docs/roll.js
+!/docs/scopes.js
+!/docs/dj-model.js
+!/docs/dj.js
+!/tests/dj-model.test.js
+!/tests/decks.test.js
+!/tests/roll.test.js
+!/tests/scopes.test.js

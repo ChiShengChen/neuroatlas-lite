@@ -179,6 +179,9 @@ const I18n=(()=>{
     cleaning: ["獨立成分分類與整段清理", "Independent component classification and whole-recording cleanup"],
     yes: ["支援", "Yes"],
     motion: ["全段鳥瞰、同步游標、蝴蝶圖、五頻段回放與展示模式", "Recording overview, linked cursor, butterfly plot, five-band playback and presentation"],
+    decks28: ["雙軌、循環、定位鍵、演出與場景","Dual decks, loops, cues, performance and scenes"],
+    monitor28: ["混音監聽、九種監測圖、鋼琴卷軸與 MIDI","Monitor mixer, nine scopes, piano roll and MIDI"],
+    advanced28: ["第二檔案、分軌等化、成分混音、效果鏈、時頻編輯與 XY 控制","Second file, channel EQ, IC mix, rack, spectral editor and XY controls"],
     studio: ["事件編輯、A/B 比較、研究圖表、串流與專案報告", "Event editing, A/B comparisons, research plots, streaming and project reports"],
 
     privateText: ["完整版為獨立的私人研究版本。Lite 的分析都在瀏覽器內執行，無需帳號。", "The full edition is a separate, private research tool. Lite runs entirely in your browser and requires no account."],
