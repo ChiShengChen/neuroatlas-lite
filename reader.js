@@ -13,7 +13,9 @@ const Records = (() => {
     CP2:[.21,.225],CP4:[.425,.22],CP6:[.64,.24],TP8:[.86,.27],
     P7:[-.75,.52],P5:[-.56,.47], P3:[-.38,.445],P1:[-.19,.465], PZ:[0,.465], P2:[.19,.465],P4:[.38,.445],P6:[.56,.47], P8:[.75,.52],
     PO7:[-.52,.745],PO3:[-.25,.68],POZ:[0,.7],PO4:[.25,.68],PO8:[.52,.745],
-    O1:[-.31,.855],OZ:[0,.92], O2:[.31,.855]
+    O1:[-.31,.855],OZ:[0,.92], O2:[.31,.855],
+    // Schematic outer ring. T9/T10 lie beyond T7/T8, Iz behind Oz.
+    T9:[-.988,0],T10:[.988,0],IZ:[0,.994]
   };
   function key(label) {
     let s = label.toUpperCase().replace(/^EEG[\s:_-]*/,'').replace(/\s+/g,'').replace(/[-_](REF|AVG|LE|A1|A2|M1|M2|AR|CAR|RE)$/,'').replace(/\.+$/,'');
@@ -68,6 +70,28 @@ const Records = (() => {
   }
 
   const units = u => ({'uv':1,'mv':1e3,'v':1e6,'nv':.001})[u.toLowerCase().replace(/[µμ]/g,'u').trim()];
+  // EDF+/BDF+ time-annotated lists use U+0015 between onset and
+  // duration. A missing duration and a recorded zero are different.
+  function readTAL(entry,origin,rec){
+    const [when,...notes]=entry.split('\x14');
+    const [onset,span]=when.split('\x15');
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(onset))return;
+    const time=Number(onset)-origin;
+    if(!Number.isFinite(time)||time<0||time>=rec.duration)return;
+    const duration=span&&/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(span)?Number(span):NaN;
+    const timed=Number.isFinite(duration)&&Number.isFinite(time+duration);
+    for(const label of notes){
+      if(rec.events.length>=5000)break;
+      if(label)rec.events.push({time,label:label.slice(0,120),...(timed?{duration}:{})});
+    }
+  }
+  const eventSpan=v=>Number.isFinite(v.duration)?' · '+v.duration+' s':'';
+  function annotations(events){
+    return [['onset','duration','end','label'],...events.map(v=>{
+      const timed=Number.isFinite(v.duration);
+      return [v.time,timed?v.duration:'',timed?v.time+v.duration:'',v.label];
+    })];
+  }
   function edf(buffer) {
     const v = new DataView(buffer);
     const ascii=(i,n)=>new TextDecoder('latin1').decode(new Uint8Array(buffer,i,n)).replace(/\0/g,'').trim();
@@ -138,9 +162,8 @@ const Records = (() => {
           const str=utf8.decode(new Uint8Array(buffer,first+rec*bytes+byte,n*width));
           if(!rec && byte===tal[0].byte) origin=parseFloat(str)||0;
           for(const entry of str.split('\0')){
-            const [when,...notes]=entry.split('\x14');
-            const time=parseFloat(when)-origin;
-            for(const label of notes) if(label&&Number.isFinite(time)&&time>=0&&time<result.duration)result.events.push({time,label:label.slice(0,120)});
+            if(result.events.length>=5000)break;
+            readTAL(entry,origin,result);
           }
         }
       }
@@ -189,6 +212,6 @@ const Records = (() => {
     }
     return {...memory(names,fs,data,'CSV'),excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
   }
-  return {demo,edf,rows,csv,key,xy};
+  return {demo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();
 if(typeof module!=='undefined')module.exports=Records;

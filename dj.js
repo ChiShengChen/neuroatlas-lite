@@ -58,7 +58,7 @@ function createDeckUI(api){
   const labelOf={frontal:['額區','Frontal'],central:['中央','Central'],temporal:['顳區','Temporal'],parietal:['頂區','Parietal'],occipital:['枕區','Occipital'],other:['其他','Other']};
   const groupName=r=>T(...(labelOf[r]||labelOf.other));
   const bar=elx(null,'djbar djrow');root.prepend(bar);
-  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V28'),transport=row(bar,'djtransport');
+  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V29'),transport=row(bar,'djtransport');
   for(const [key,z,e] of [['home','儀表板','Dashboard'],['studio','編輯室','Studio'],['perform','演出','Performance']]){
     buttons[key]=button(modes,z,e,()=>switchMode(key));buttons[key].dataset.entry=key
   }
@@ -152,8 +152,10 @@ function createDeckUI(api){
   }
   function refreshEvents(d,keep=false){
     const prev=keep?d.event.value:'',clip=d.clip;
+    // Keep onsets as jump targets. Also draw spans beginning before this deck.
+    d.spans=clip.events?.filter(v=>v.duration>0&&v.time<d.start+d.duration&&v.time+v.duration>d.start)||[];
     d.events=clip.events?.filter(e=>e.time>=d.start&&e.time<d.start+d.duration)||[];
-    options(d.event,[['',T('事件定位','Event')],...d.events.map((v,i)=>[String(i),stamp(v.time)+' '+(clip.sample?T(v.label,typeof AtlasLocale!=='undefined'?AtlasLocale.english(v.label):v.label):v.label)])],prev);
+    options(d.event,[['',T('事件定位','Event')],...d.events.map((v,i)=>[String(i),stamp(v.time)+' '+(clip.sample?T(v.label,typeof AtlasLocale!=='undefined'?AtlasLocale.english(v.label):v.label):v.label)+Records.eventSpan(v)])],prev);
     d.event.disabled=!d.events.length;resetBuffer(d)
   }
   function resetBuffer(d){d.cached=null;d.isDirty=true}
@@ -326,6 +328,11 @@ function createDeckUI(api){
         for(const t of d.peaks)if(xx(t)-prev>2){line(C,xx(t),3,xx(t),h-margin,'#7896ba66');prev=xx(t)}
       }
       line(C,0,y,w,y,'#516677');graph({c:C},0,1,w,h-margin,d.x,d.peak,grad);
+      for(const v of d.spans){
+        const left=xx(Math.max(0,v.time-d.start)),right=xx(Math.min(d.duration,v.time+v.duration-d.start));
+        C.fillStyle=trackColors[d.k]+'b0';
+        C.fillRect(left,7,Math.max(1,right-left-1),3);
+      }
       for(const v of d.events){const x=xx(v.time-d.start);line(C,x,0,x,h-margin,'#fff8');dot(C,x,4,3,'white')}
       d.cues.forEach((t,i)=>{if(t!=null){const x=xx(t);line(C,x,0,x,h-margin,pal[i],1.6);
         C.fillStyle=pal[i];C.fillRect(x,0,15,14);text(C,i+1,x+7,7,bg,'center',11)}})

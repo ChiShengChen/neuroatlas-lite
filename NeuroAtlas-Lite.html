@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090e15">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z2ll93hku4nMJ32lmbCf5NVBTOec/8gHoinX/cv2Am8=' 'sha256-brc+DTMXjbOIUlWFGxxtNLShrkS/Vu6VSeHGm3HBvv0=' 'sha256-iHzLmAr1O9RmJpNI/1PP/GGrVbEKshtoJb6C7qpOOOM=' 'sha256-fm9qECd8fUKY6n2DddKSnClpotZ/eSrcTQaCR4k8XNg=' 'sha256-G2PgVhZ0Uo3Gxe+nZ2yqOhjaB2JcalEMivOp5ceg8Z0=' 'sha256-uXjhOYRlo3loWfCl91ykJiULGHuY1ROcXQ5KUw6QbxE=' 'sha256-LNZpbVQqRavNRZgGDKLCmFHV9CGtlMDv7qTH5qlOFh8=' 'sha256-QPberroGrWV33WQNOYKOG0/b+QXIuesp4nv6lOFBO+0=' 'sha256-NbpobObwqn+Z5OrgsadZSXiVU8aRlUCCaSyhSa6Rj/k=' 'sha256-ekMwdoqLzaA/Rh0VcxKh8Q0roZwBlWFo2TaKl6qcJgs=' 'sha256-dyX40n/ASeQCNcbFFK94YyGGrFK+eZqS7H6+CBdhjm8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7lcId+Ikr2TYEhNYCbwgmo3dqnRvM9A8H2rb/GYB5Q=' 'sha256-N/xvjhGxilrAq9Svjgnzn/KXUCHJ9btBZuRLOwS2pIA=' 'sha256-iHzLmAr1O9RmJpNI/1PP/GGrVbEKshtoJb6C7qpOOOM=' 'sha256-HzZYGal1k82l59QUekoBENEQHnT4ou0rrByrjUIQOts=' 'sha256-OM9TJGOckZT4XkbaS1ORP/Igz0oIS8V2Ylb53OCJXx4=' 'sha256-uXjhOYRlo3loWfCl91ykJiULGHuY1ROcXQ5KUw6QbxE=' 'sha256-LNZpbVQqRavNRZgGDKLCmFHV9CGtlMDv7qTH5qlOFh8=' 'sha256-QPberroGrWV33WQNOYKOG0/b+QXIuesp4nv6lOFBO+0=' 'sha256-NbpobObwqn+Z5OrgsadZSXiVU8aRlUCCaSyhSa6Rj/k=' 'sha256-DC/avUNSZIDREikm9vrF8e/cTs2KG2WI+NpwpnZfrqQ=' 'sha256-MqD9kPlX0LVVb6Xtf8U+aQmpi16kF+99938juUuvnqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="在裝置上開啟 EDF、BDF 或 CSV 腦波資料，旋轉 3D 頻譜、瀏覽多通道波形與五頻段頭皮圖。內建 19 通道合成示範。" data-description="description">
 <meta name="referrer" content="no-referrer">
 <title data-msg="pageTitle">NeuroAtlas Lite · 腦波圖譜</title>
@@ -841,6 +841,7 @@ const I18n=(()=>{
     wavesExport: ["多通道波形 · µV", "Waveforms · µV"],
     trendExport: ["頻段功率趨勢 · %", "Band power over time · %"],
     exportInfo: ["{0} · {1} 至 {2} 秒。匯出內容可能包含通道名稱與波形。分享前請檢查是否含個人資訊。", "{0} · {1} to {2} s. Exports may contain channel names and waveforms. Check for personal information before sharing."],
+    annotationCsv: ["全部標註與時長 · CSV", "All annotations and durations · CSV"],
     bandsCsv: ["所有通道頻段功率  ·  CSV", "Band power for all channels · CSV"],
     psdCsv: ["選取通道功率譜  ·  CSV", "Selected channel PSD · CSV"],
     restore: ["還原大小", "Restore size"],
@@ -982,7 +983,9 @@ const Records = (() => {
     CP2:[.21,.225],CP4:[.425,.22],CP6:[.64,.24],TP8:[.86,.27],
     P7:[-.75,.52],P5:[-.56,.47], P3:[-.38,.445],P1:[-.19,.465], PZ:[0,.465], P2:[.19,.465],P4:[.38,.445],P6:[.56,.47], P8:[.75,.52],
     PO7:[-.52,.745],PO3:[-.25,.68],POZ:[0,.7],PO4:[.25,.68],PO8:[.52,.745],
-    O1:[-.31,.855],OZ:[0,.92], O2:[.31,.855]
+    O1:[-.31,.855],OZ:[0,.92], O2:[.31,.855],
+    // Schematic outer ring. T9/T10 lie beyond T7/T8, Iz behind Oz.
+    T9:[-.988,0],T10:[.988,0],IZ:[0,.994]
   };
   function key(label) {
     let s = label.toUpperCase().replace(/^EEG[\s:_-]*/,'').replace(/\s+/g,'').replace(/[-_](REF|AVG|LE|A1|A2|M1|M2|AR|CAR|RE)$/,'').replace(/\.+$/,'');
@@ -1037,6 +1040,28 @@ const Records = (() => {
   }
 
   const units = u => ({'uv':1,'mv':1e3,'v':1e6,'nv':.001})[u.toLowerCase().replace(/[µμ]/g,'u').trim()];
+  // EDF+/BDF+ time-annotated lists use U+0015 between onset and
+  // duration. A missing duration and a recorded zero are different.
+  function readTAL(entry,origin,rec){
+    const [when,...notes]=entry.split('\x14');
+    const [onset,span]=when.split('\x15');
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(onset))return;
+    const time=Number(onset)-origin;
+    if(!Number.isFinite(time)||time<0||time>=rec.duration)return;
+    const duration=span&&/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(span)?Number(span):NaN;
+    const timed=Number.isFinite(duration)&&Number.isFinite(time+duration);
+    for(const label of notes){
+      if(rec.events.length>=5000)break;
+      if(label)rec.events.push({time,label:label.slice(0,120),...(timed?{duration}:{})});
+    }
+  }
+  const eventSpan=v=>Number.isFinite(v.duration)?' · '+v.duration+' s':'';
+  function annotations(events){
+    return [['onset','duration','end','label'],...events.map(v=>{
+      const timed=Number.isFinite(v.duration);
+      return [v.time,timed?v.duration:'',timed?v.time+v.duration:'',v.label];
+    })];
+  }
   function edf(buffer) {
     const v = new DataView(buffer);
     const ascii=(i,n)=>new TextDecoder('latin1').decode(new Uint8Array(buffer,i,n)).replace(/\0/g,'').trim();
@@ -1107,9 +1132,8 @@ const Records = (() => {
           const str=utf8.decode(new Uint8Array(buffer,first+rec*bytes+byte,n*width));
           if(!rec && byte===tal[0].byte) origin=parseFloat(str)||0;
           for(const entry of str.split('\0')){
-            const [when,...notes]=entry.split('\x14');
-            const time=parseFloat(when)-origin;
-            for(const label of notes) if(label&&Number.isFinite(time)&&time>=0&&time<result.duration)result.events.push({time,label:label.slice(0,120)});
+            if(result.events.length>=5000)break;
+            readTAL(entry,origin,result);
           }
         }
       }
@@ -1158,7 +1182,7 @@ const Records = (() => {
     }
     return {...memory(names,fs,data,'CSV'),excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
   }
-  return {demo,edf,rows,csv,key,xy};
+  return {demo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();
 if(typeof module!=='undefined')module.exports=Records;
 </script><script>/* All spectra use calibrated microvolts, Hz and a common sample clock. */
@@ -1554,8 +1578,13 @@ const Charts=(()=>{
       for(let i=0;i<=4;i++)text(c,fmt(high-span*i/4),x+14,y+i*barH/4,'left');
     }
     el.hit=(x,y)=>{
-      for(const p of points) if(Math.hypot(x-cx-r*p.xy[0],y-cy-r*p.xy[1])<(small?12:16))
-        return {text:p.name+'   ·   '+fmt(p.value)+' '+unit,index:p.i};
+      // Resolve overlapping touch targets by distance rather than file order.
+      let p=null,best=small?12:16;
+      for(const q of points){
+        const dist=Math.hypot(x-cx-r*q.xy[0],y-cy-r*q.xy[1]);
+        if(dist<best){best=dist;p=q}
+      }
+      if(p)return {text:p.name+'   ·   '+fmt(p.value)+' '+unit,index:p.i};
     };
   }
 
@@ -1680,7 +1709,7 @@ function createDesk(host,extension,editExtension){
   const root=el('section',null,'v18');root.id='desk';root.dataset.verbatim='';
   $('overview').before(root);
   const strip=el('div',root,'vstrip'),head=el('div',strip,'vbar'),badge=el('strong',head,'vbadge');
-  badge.textContent='V28';label(el('b',head),'全段鳥瞰','Recording overview');
+  badge.textContent='V29';label(el('b',head),'全段鳥瞰','Recording overview');
   const extent=el('span',head,'vmeta'),tools=el('div',head,'vtools');
   const sky=el('canvas',strip,'vsky'),foot=el('div',strip,'vbar'),
     play=button(foot,'▶','▶',toggle),readout=el('output',foot),seek=el('input',foot,'vseek');
@@ -2887,7 +2916,7 @@ function createDeckUI(api){
   const labelOf={frontal:['額區','Frontal'],central:['中央','Central'],temporal:['顳區','Temporal'],parietal:['頂區','Parietal'],occipital:['枕區','Occipital'],other:['其他','Other']};
   const groupName=r=>T(...(labelOf[r]||labelOf.other));
   const bar=elx(null,'djbar djrow');root.prepend(bar);
-  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V28'),transport=row(bar,'djtransport');
+  const modes=elx(bar,'djgroup'),buttons={},brand=assign(elx(bar,'djbrand','span'),'V29'),transport=row(bar,'djtransport');
   for(const [key,z,e] of [['home','儀表板','Dashboard'],['studio','編輯室','Studio'],['perform','演出','Performance']]){
     buttons[key]=button(modes,z,e,()=>switchMode(key));buttons[key].dataset.entry=key
   }
@@ -2981,8 +3010,10 @@ function createDeckUI(api){
   }
   function refreshEvents(d,keep=false){
     const prev=keep?d.event.value:'',clip=d.clip;
+    // Keep onsets as jump targets. Also draw spans beginning before this deck.
+    d.spans=clip.events?.filter(v=>v.duration>0&&v.time<d.start+d.duration&&v.time+v.duration>d.start)||[];
     d.events=clip.events?.filter(e=>e.time>=d.start&&e.time<d.start+d.duration)||[];
-    options(d.event,[['',T('事件定位','Event')],...d.events.map((v,i)=>[String(i),stamp(v.time)+' '+(clip.sample?T(v.label,typeof AtlasLocale!=='undefined'?AtlasLocale.english(v.label):v.label):v.label)])],prev);
+    options(d.event,[['',T('事件定位','Event')],...d.events.map((v,i)=>[String(i),stamp(v.time)+' '+(clip.sample?T(v.label,typeof AtlasLocale!=='undefined'?AtlasLocale.english(v.label):v.label):v.label)+Records.eventSpan(v)])],prev);
     d.event.disabled=!d.events.length;resetBuffer(d)
   }
   function resetBuffer(d){d.cached=null;d.isDirty=true}
@@ -3155,6 +3186,11 @@ function createDeckUI(api){
         for(const t of d.peaks)if(xx(t)-prev>2){line(C,xx(t),3,xx(t),h-margin,'#7896ba66');prev=xx(t)}
       }
       line(C,0,y,w,y,'#516677');graph({c:C},0,1,w,h-margin,d.x,d.peak,grad);
+      for(const v of d.spans){
+        const left=xx(Math.max(0,v.time-d.start)),right=xx(Math.min(d.duration,v.time+v.duration-d.start));
+        C.fillStyle=trackColors[d.k]+'b0';
+        C.fillRect(left,7,Math.max(1,right-left-1),3);
+      }
       for(const v of d.events){const x=xx(v.time-d.start);line(C,x,0,x,h-margin,'#fff8');dot(C,x,4,3,'white')}
       d.cues.forEach((t,i)=>{if(t!=null){const x=xx(t);line(C,x,0,x,h-margin,pal[i],1.6);
         C.fillStyle=pal[i];C.fillRect(x,0,15,14);text(C,i+1,x+7,7,bg,'center',11)}})
@@ -3872,7 +3908,7 @@ $('recInfo').onclick=()=>{
     paragraph(tx('included',file.names.length,file.names.join(tx('listSeparator')))),
     paragraph(tx('excluded',file.excluded.join(tx('listSeparator'))||tx('none'))),paragraph(filterLine()));
   if(file.events.length){
-    const select=make('select');choices(select,file.events.map((v,i)=>[i,clock(v.time)+'  '+v.label]),0);
+    const select=make('select');choices(select,file.events.map((v,i)=>[i,clock(v.time)+'  '+v.label+Records.eventSpan(v)]),0);
     select.style.width='100%';d.append(paragraph(tx('annotations')),select,btn(tx('jump'),()=>{start=file.events[+select.value].time;close();analyze()}));
   }
   d.append(btn(file.sample?tx('restartDemo'):tx('closeFile'),()=>{loadId++;load(Records.demo())}));
@@ -3926,6 +3962,7 @@ $('export').onclick=()=>{
   }[tab];
   d.append(paragraph(tx('exportInfo',file.names[idx],start.toFixed(2),(start+span).toFixed(2))));
   for(const [id,title] of items)d.append(btn(title+'  ·  PNG',()=>png(id,title)));
+  if(file.events.length)d.append(btn(tx('annotationCsv'),()=>saveCSV(Records.annotations(file.events),'annotations')));
   d.append(btn(tx('bandsCsv'),()=>{
     const cols=bands.map(b=>b[1]);
     saveCSV([['channel','start_s','end_s','fs_Hz','filter','peak_Hz',...cols.map(c=>c+'_uV2'),...cols.map(c=>c+'_pct')],
