@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const R=require('../docs/reader.js'),S=require('../docs/signal.js');
 const directory=path.join(__dirname,'../docs/');
 const read=name=>fs.readFileSync(path.join(directory,name),'utf8');
-const scripts=['i18n.js','reader.js','signal.js','charts.js','app.js'];
+const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','app.js'];
 const bundle='NeuroAtlas-Lite.html';
 
 test('release contains only public viewer files and the offline copy',()=>{

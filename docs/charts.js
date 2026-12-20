@@ -24,6 +24,7 @@ const Charts=(()=>{
     const g=ctx.createLinearGradient(x,y,X,Y);p.forEach((v,i)=>g.addColorStop(i/(p.length-1),v));return g;
   };
   function init(el){
+    el.atlasAxis=null;if(el.timeGuide)el.timeGuide.hidden=true;
     const {width:w,height:h}=el.getBoundingClientRect();
     const scale=Math.min(2,window.devicePixelRatio||1,7800/Math.max(1,h),Math.sqrt(13000000/Math.max(1,w*h)));
     if(el.width!==Math.round(w*scale)||el.height!==Math.round(h*scale)){
@@ -137,6 +138,7 @@ const Charts=(()=>{
       }
       if(!pick)return;
       const {r,k}=pick;
+      el.dispatchEvent(new CustomEvent('atlasframe',{bubbles:true,detail:start+times[r]}));
       return clock(start+times[r])+'   ·   '+fmt(pick.hz)+' Hz\n'+fmt(Signal.db(pick.value))+' dB re 1 µV²/Hz';
     };
   }
@@ -151,6 +153,7 @@ const Charts=(()=>{
   }
   function heat(el,s,start){
     const {c,w,h}=init(el),W=w-79,H=h-54,L=47,T=20;
+    el.atlasAxis=[L,32,start+s.times[0],start+s.times.at(-1)];
     const v=s.frames,n=v.length,b=v[0].length;
     const [lo,hi]=s.range;
     const nx=n,ny=b;
@@ -175,6 +178,7 @@ const Charts=(()=>{
   }
   function linePlot(el,s,start,trend=false){
     const {c,w,h}=init(el),L=45,W=w-76,H=h-58,T=24;
+    if(trend)el.atlasAxis=[L,31,start+s.times[0],start+s.times.at(-1)];
     const data=trend?s.frames.map(row=>Signal.integrate(row,s.df).rel):[...s.p].map(x=>[Signal.db(x)]);
     const [lo,hi]=trend?[0,100]:bounds(data.slice(1).flat(),0,1);
     const X=i=>L+W*i/(data.length-1),Y=v=>T+H-H*clamp((v-lo)/(hi-lo));

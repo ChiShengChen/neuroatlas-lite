@@ -10,6 +10,12 @@
 
 用瀏覽器檢視腦波。開啟頁面就能旋轉 3D 頻譜瀑布圖、回放多通道波形，或在頭皮圖上點選電極。預設資料由程式合成，共 19 通道、256 Hz、120 秒。無需登入或安裝套件。
 
+## V18 動態檢視
+
+1. 在全段鳥瞰點選時間、拖曳選窗或用滾輪放大。五列依序標示頻段，明暗代表各通道平均相對功率。原始記錄每格取中央 2 秒，最多 200 格。圖上列出實際間隔，長檔可能略過短暫變化。
+2. 按 **動態檢視**。白線是所選通道，青線是全域場強，即同一時間各通道電位的母體標準差。移動時間滑桿可同步檢視波形和五個頻帶的頭皮分布。以 2 秒窗計算相對功率，接近邊界時移至窗內。
+3. 按 **展示模式** 隱藏其他圖表，按 Esc 返回。單檔離線版具備相同功能。
+
 ## 先試三段訊號
 
 在「導覽」中選擇片段，儀表板會切到對應的通道、時間窗和圖表。這些主峰是合成訊號的示範值。
@@ -49,6 +55,12 @@ node --test tests/*.test.js
 [GitHub Pages](https://chishengchen.github.io/neuroatlas-lite/) 從 [`gh-pages` 分支根目錄](https://github.com/ChiShengChen/neuroatlas-lite/tree/gh-pages) 發布。更新時先在 `main` 產生離線版並通過測試，再將 `docs/` 內通過檢查的 8 個檔案同步到發布分支根目錄，保留 `.nojekyll`。可在 [Actions](https://github.com/ChiShengChen/neuroatlas-lite/actions) 確認部署結果。
 
 ## English guide
+
+### V18 motion tools
+
+1. Click the recording overview to seek, drag to select an interval or scroll over it to zoom. Each band shows mean relative power across channels. The overview samples the central two seconds of up to 200 bins of raw data. The displayed stride can exceed two seconds, so brief changes can be missed.
+2. Choose **Motion**. The selected trace is white. The teal curve is global field power, the population standard deviation of simultaneous sensor values. Move the linked slider to review the waveforms and five scalp maps. Maps use two seconds of data, clamped to the selection.
+3. Use **Present** to focus on these panels. Press Esc to return. The offline viewer supports the same controls.
 
 [Open the viewer](https://chishengchen.github.io/neuroatlas-lite/?lang=en) · [Take the tour](https://chishengchen.github.io/neuroatlas-lite/?lang=en#guide) · [Compare editions](https://chishengchen.github.io/neuroatlas-lite/?lang=en#versions) · [Mirror](https://neuroatlas-lite.deftshrew3.chatgpt.site/?lang=en)
 
