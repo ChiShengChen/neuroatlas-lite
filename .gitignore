@@ -30,3 +30,7 @@
 !/tests/decks.test.js
 !/tests/roll.test.js
 !/tests/scopes.test.js
+!/docs/cohort.js
+!/docs/sessions.js
+!/tests/cohort.test.js
+!/Lite-Sources.csv

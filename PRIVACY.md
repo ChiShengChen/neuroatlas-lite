@@ -10,6 +10,8 @@ NeuroAtlas Lite 在瀏覽器記憶體內處理你選取的檔案。檢視器不�
 
 自行匯出的場景 JSON 含通道名稱、定位時間和設定。音符、MIDI 與雙聲道 CSV 也可能反映記錄內容。關閉頁面不會刪除已下載的檔案。
 
+批次來源 JSON 與通道 CSV 含檔名與檔案雜湊，可能包含受試者或條件代號。事件 SVG 包含曲線與原始標籤。匯出後請妥善保存。
+
 ## Privacy
 
 NeuroAtlas Lite processes the selected recording in browser memory. The viewer does not upload the file, its name, channels, annotations or results. It does not save recordings in site storage. It uses no third-party fonts, analytics, ads or remote models. Language switching changes the interface and the website’s language parameter. A shared link contains no recording data.
@@ -19,3 +21,5 @@ When you open the website or download a copy, the host may receive connection de
 Reloading restores the demo. Exports, screenshots and backups remain wherever you saved them. Check names, waveforms, annotations and cloud sync settings before sharing.
 
 Scene JSON contains channel labels, cue positions and settings. Notes, MIDI and stereo CSV files may reflect recording content. Closing the viewer leaves downloaded files in place.
+
+Batch JSON and channel CSV can contain filenames, file hashes and participant or condition codes. Event SVGs include waveform data and source labels. Keep these exports private.
