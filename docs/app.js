@@ -568,7 +568,7 @@ function renderLabels(){
   bands.forEach(([,name],i)=>$('map'+i).setAttribute('aria-label',tx('mapLabel',name)));
 }
 function describeRecord(){
-  $('fname').textContent=file.sample?tx('demoName'):tx('local');
+  $('fname').textContent=file.sample?tx(file.miDemo?'miDemo':'demoName'):tx('local');
   $('recInfo').title=tx(file.sample?'demoInfo':'localInfo');
   $('badge').textContent=file.sample?tx('demo'):file.format;
   $('count').textContent=file.names.length===1?tx('channelOne'):tx('channelCount',file.names.length);
@@ -617,8 +617,10 @@ const desk=createDesk({
     start=clamp(d?t:t-span/2,0,maxStart());analyze()
   }
 });
-load(Records.demo());
-if(location.hash==='#guide')showGuide();
+const cebra=createCebraUI({state:()=>({file,start,span,opts}),saveCSV,pause,load,button:btn});
+load(location.hash==='#cebra'?Records.miDemo():Records.demo());
+if(location.hash==='#cebra')cebra.open();
+else if(location.hash==='#guide')showGuide();
 else if(location.hash==='#versions')showEdition();
 else if(location.hash==='#privacy')showPrivacy();
 if(location.hash==='#studio'||location.hash==='#performance')desk.dj.switchMode(location.hash==='#studio'?'studio':'perform');

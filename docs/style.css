@@ -736,7 +736,7 @@ html[lang=en] .meta span+span:before{margin-right:9px}
 #na75 .bwarn{color:#ffc17b}
 #na75 .blinks{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
 #na75 .blinks b{color:var(--sea)}
-#na75entry{color:#70ebd5;background:#163339;border:1px solid #377671;border-radius:7px;padding:7px 12px;font-size:14px;cursor:pointer}
+#na75entry,#cebraEntry{color:#70ebd5;background:#163339;border:1px solid #377671;border-radius:7px;padding:7px 12px;font-size:14px;cursor:pointer}
 @media(max-width:790px){#na75 .bgrid{grid-template-columns:1fr}#na75 .bpage{padding:12px}#na75 .bcard{padding:12px}#na75 .bhead{padding:10px}#na75 .bnav{flex-wrap:nowrap;overflow:auto;padding:3px 0}#na75 .bnav button{flex-shrink:0}#na75 .bmetrics{grid-template-columns:repeat(2,1fr)}#na75 .bpage>*{min-width:0}#na75 .bhead b{font-size:16px}#na75 .bthumb{max-width:46%}}
 #na75 .bcue img{display:block;max-width:100%;height:245px;object-fit:contain}
 #na75 .bpage{grid-template-columns:minmax(0,1fr)}
@@ -847,3 +847,21 @@ html[lang=en] .meta span+span:before{margin-right:9px}
  #tr81 .trPosition{font-size:12px}
  #tr81 .trMessage{font-size:11px;flex:1}
 }
+#cebra{--sea:#60ebd2;--muted:#b0c1d4;--edge:#283948;color:#f1f7fe;background:#0a121c;border:1px solid #304456;border-radius:17px;width:min(1320px,97vw);max-width:97vw;max-height:94dvh;padding:0;overflow:auto}
+#cebra::backdrop{background:#040b14ce}
+#cebra :is(button,select,input[type=number]){font-size:14px;min-height:36px;height:auto;border:1px solid #365066;border-radius:8px;padding:6px 12px;background:#142333;color:#e2efff;max-width:100%}
+#cebra input[type=number]{width:84px}#cebra button:disabled{opacity:.45}
+#cebra button.hot{background:#193e3e;color:var(--sea);border-color:#41847b}#cebra button[aria-pressed=false]{opacity:.42}
+#cebra .cHead{position:sticky;top:0;z-index:2;display:flex;gap:9px;align-items:center;padding:12px 22px;background:#0d1824;border-bottom:1px solid var(--edge)}
+#cebra .cHead b{font-size:19px;color:var(--sea);margin-right:auto}
+#cebra .cPage{padding:18px 22px 24px;display:grid;gap:14px}
+#cebra .cForm,#cebra .cBar,#cebra .cLabels{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#cebra .cForm label{display:grid;gap:4px;font-size:13px;color:var(--muted)}#cebra .cLabels{font-size:14px}
+#cebra .cGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+#cebra .cCard{min-width:0;display:grid;gap:10px;align-content:start;background:#101c29;border:1px solid var(--edge);border-radius:12px;padding:14px}
+#cebra canvas{display:block;width:100%;border-radius:8px}#cebraSphere{touch-action:pan-y;cursor:grab}
+#cebra h3{font-size:16px;margin:0}#cebra p{margin:4px 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}#cebra .cSmall{font-size:14px}
+#cebra input[type=range]{flex:1;min-width:100px}#cebra .cStatus{color:#ffcb90;font-size:14px}#cebra a{color:var(--sea)}
+#cebra .cReport{display:grid;gap:4px;font-size:14px}#cebra .cReport div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:6px 0;color:var(--muted)}
+#cebra .cReport b{color:#e8f4ff;text-align:right;font-weight:600}
+@media(max-width:790px){#cebra .cGrid{grid-template-columns:minmax(0,1fr)}#cebra .cPage{padding:12px}}

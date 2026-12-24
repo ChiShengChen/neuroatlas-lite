@@ -18,6 +18,7 @@ const I18n=(()=>{
     open: ["開啟檔案", "Open file"],
     recordInfo: ["檢視記錄資訊", "View recording details"],
     demoName: ["靜息態腦波", "Resting EEG"],
+    miDemo: ["運動想像合成範例", "Synthetic motor imagery"],
     demo: ["合成範例", "Synthetic"],
     channel: ["通道", "Channel"],
     channelSelect: ["分析通道", "Analysis channel"],
