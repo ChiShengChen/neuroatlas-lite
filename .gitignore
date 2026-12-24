@@ -145,6 +145,8 @@
 !/docs/cebra-ui.js
 !/tests/cebra.test.js
 !/tests/cebra_reference.py
+!/docs/trial.js
+!/tests/trial.test.js
 
 # Representation comparison
 !/COMPARE.md

@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const R=require('../docs/reader.js'),S=require('../docs/signal.js');
 const directory=path.join(__dirname,'../docs/');
 const read=name=>fs.readFileSync(path.join(directory,name),'utf8');
-const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','vision-reference.js','vision.js','vision-net.js','vision-decode.js','vision-study.js','vision-stream.js','vision-lab.js','vision-ui.js','multimodal.js','sessions.js','tracks.js','tracks-ui.js','cebra.js','cebra-ui.js','compare-umap.js','compare.js','compare-ui.js','align.js','align-ui.js','app.js','bci-core.js','bci-study.js','bci-ui.js'];
+const scripts=['i18n.js','reader.js','signal.js','charts.js','desk.js','decks.js','roll.js','scopes.js','dj-model.js','dj.js','cohort.js','budget.js','benchmark.js','encoding.js','vision-reference.js','vision.js','vision-net.js','vision-decode.js','vision-study.js','vision-stream.js','vision-lab.js','vision-ui.js','multimodal.js','sessions.js','tracks.js','tracks-ui.js','cebra.js','trial.js','cebra-ui.js','compare-umap.js','compare.js','compare-ui.js','align.js','align-ui.js','app.js','bci-core.js','bci-study.js','bci-ui.js'];
 const bundle='NeuroAtlas-Lite.html';
 
 test('release contains only public viewer files and the offline copy',()=>{
@@ -31,14 +31,14 @@ test('release contains only public viewer files and the offline copy',()=>{
   assert.ok(bci<70000);
   const tracks=scripts.filter(n=>n.startsWith('tracks')).reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
   assert.ok(tracks<57000);
-  const cebra=scripts.filter(n=>n.startsWith('cebra')).reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
-  assert.ok(cebra<40000);
+  const cebra=scripts.filter(n=>n.startsWith('cebra')||n==='trial.js').reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
+  assert.ok(cebra<48000);
   const compare=scripts.filter(n=>n.startsWith('compare')).reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
   assert.ok(compare<50000);
   const align=scripts.filter(n=>n.startsWith('align')).reduce((n,file)=>n+Buffer.byteLength(read(file)),0);
   assert.ok(align<33000);
   assert.ok(bytes-2*vision-2*bci-2*tracks-2*cebra-2*compare-2*align<850000);
-  assert.ok(bytes<1572864);
+  assert.ok(bytes<1703936);
 });
 
 test('offline viewer matches the sources, with all scripts pinned and no sidecar dependencies',async()=>{

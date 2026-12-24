@@ -270,7 +270,7 @@ const Records = (() => {
         return v;
       });
     });
-    return {...memory(names,fs,data,'DEMO'),name:'運動想像合成範例',sample:true,miDemo:true,events};
+    return {...memory(names,fs,data,'DEMO'),name:'運動想像合成範例',sample:true,miDemo:true,events,trial:{start:-1.5,cue:1.25,end:4,rest:4.5}};
   }
   return {demo,miDemo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();

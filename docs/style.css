@@ -859,7 +859,7 @@ html[lang=en] .meta span+span:before{margin-right:9px}
 :is(#cebra,#repCompare,#crossAlign) .cForm label{display:grid;gap:4px;font-size:13px;color:var(--muted)}:is(#cebra,#repCompare,#crossAlign) .cLabels{font-size:14px}
 :is(#cebra,#repCompare,#crossAlign) .cGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
 :is(#cebra,#repCompare,#crossAlign) .cCard{min-width:0;display:grid;gap:10px;align-content:start;background:#101c29;border:1px solid var(--edge);border-radius:12px;padding:14px}
-:is(#cebra,#repCompare,#crossAlign) canvas{display:block;width:100%;border-radius:8px}#cebraSphere{touch-action:pan-y;cursor:grab}
+:is(#cebra,#repCompare,#crossAlign) canvas{display:block;width:100%;border-radius:8px}#cebraSphere{touch-action:pan-y;cursor:grab}#cebraTrial{touch-action:pan-y;cursor:ew-resize}#cebraStamp{min-width:58px;font-variant-numeric:tabular-nums}
 :is(#cebra,#repCompare,#crossAlign) h3{font-size:16px;margin:0}:is(#cebra,#repCompare,#crossAlign) p{margin:4px 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}:is(#cebra,#repCompare,#crossAlign) .cSmall{font-size:14px}
 :is(#cebra,#repCompare,#crossAlign) input[type=range]{flex:1;min-width:100px}:is(#cebra,#repCompare,#crossAlign) .cStatus{color:#ffcb90;font-size:14px}:is(#cebra,#repCompare,#crossAlign) a{color:var(--sea)}
 :is(#cebra,#repCompare,#crossAlign) .cReport{display:grid;gap:4px;font-size:14px}:is(#cebra,#repCompare,#crossAlign) .cReport div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:6px 0;color:var(--muted)}
