@@ -145,3 +145,11 @@
 !/docs/cebra-ui.js
 !/tests/cebra.test.js
 !/tests/cebra_reference.py
+
+# Representation comparison
+!/COMPARE.md
+!/docs/compare-umap.js
+!/docs/compare.js
+!/docs/compare-ui.js
+!/tests/compare.test.js
+!/tests/compare_reference.py

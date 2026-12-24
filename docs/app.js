@@ -618,8 +618,10 @@ const desk=createDesk({
   }
 });
 const cebra=createCebraUI({state:()=>({file,start,span,opts}),saveCSV,pause,load,button:btn});
-load(location.hash==='#cebra'?Records.miDemo():Records.demo());
+const compare=createCompareUI({state:()=>({file,start,span,opts}),saveCSV,pause,load,button:btn,cebra});
+load(['#cebra','#compare'].includes(location.hash)?Records.miDemo():Records.demo());
 if(location.hash==='#cebra')cebra.open();
+else if(location.hash==='#compare')compare.open();
 else if(location.hash==='#guide')showGuide();
 else if(location.hash==='#versions')showEdition();
 else if(location.hash==='#privacy')showPrivacy();
