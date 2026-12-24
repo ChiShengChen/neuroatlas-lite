@@ -736,7 +736,7 @@ html[lang=en] .meta span+span:before{margin-right:9px}
 #na75 .bwarn{color:#ffc17b}
 #na75 .blinks{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
 #na75 .blinks b{color:var(--sea)}
-#na75entry,#cebraEntry,#compareEntry{color:#70ebd5;background:#163339;border:1px solid #377671;border-radius:7px;padding:7px 12px;font-size:14px;cursor:pointer}
+#na75entry,#cebraEntry,#compareEntry,#alignEntry{color:#70ebd5;background:#163339;border:1px solid #377671;border-radius:7px;padding:7px 12px;font-size:14px;cursor:pointer}
 @media(max-width:790px){#na75 .bgrid{grid-template-columns:1fr}#na75 .bpage{padding:12px}#na75 .bcard{padding:12px}#na75 .bhead{padding:10px}#na75 .bnav{flex-wrap:nowrap;overflow:auto;padding:3px 0}#na75 .bnav button{flex-shrink:0}#na75 .bmetrics{grid-template-columns:repeat(2,1fr)}#na75 .bpage>*{min-width:0}#na75 .bhead b{font-size:16px}#na75 .bthumb{max-width:46%}}
 #na75 .bcue img{display:block;max-width:100%;height:245px;object-fit:contain}
 #na75 .bpage{grid-template-columns:minmax(0,1fr)}
@@ -847,25 +847,26 @@ html[lang=en] .meta span+span:before{margin-right:9px}
  #tr81 .trPosition{font-size:12px}
  #tr81 .trMessage{font-size:11px;flex:1}
 }
-:is(#cebra,#repCompare){--sea:#60ebd2;--muted:#b0c1d4;--edge:#283948;color:#f1f7fe;background:#0a121c;border:1px solid #304456;border-radius:17px;width:min(1320px,97vw);max-width:97vw;max-height:94dvh;padding:0;overflow:auto}
-:is(#cebra,#repCompare)::backdrop{background:#040b14ce}
-:is(#cebra,#repCompare) :is(button,select,input[type=number]){font-size:14px;min-height:36px;height:auto;border:1px solid #365066;border-radius:8px;padding:6px 12px;background:#142333;color:#e2efff;max-width:100%}
-:is(#cebra,#repCompare) input[type=number]{width:84px}:is(#cebra,#repCompare) button:disabled{opacity:.45}
-:is(#cebra,#repCompare) button.hot{background:#193e3e;color:var(--sea);border-color:#41847b}:is(#cebra,#repCompare) button[aria-pressed=false]{opacity:.42}
-:is(#cebra,#repCompare) .cHead{position:sticky;top:0;z-index:2;display:flex;gap:9px;align-items:center;padding:12px 22px;background:#0d1824;border-bottom:1px solid var(--edge)}
-:is(#cebra,#repCompare) .cHead b{font-size:19px;color:var(--sea);margin-right:auto}
-:is(#cebra,#repCompare) .cPage{padding:18px 22px 24px;display:grid;gap:14px}
-:is(#cebra,#repCompare) .cForm,:is(#cebra,#repCompare) .cBar,:is(#cebra,#repCompare) .cLabels{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-:is(#cebra,#repCompare) .cForm label{display:grid;gap:4px;font-size:13px;color:var(--muted)}:is(#cebra,#repCompare) .cLabels{font-size:14px}
-:is(#cebra,#repCompare) .cGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
-:is(#cebra,#repCompare) .cCard{min-width:0;display:grid;gap:10px;align-content:start;background:#101c29;border:1px solid var(--edge);border-radius:12px;padding:14px}
-:is(#cebra,#repCompare) canvas{display:block;width:100%;border-radius:8px}#cebraSphere{touch-action:pan-y;cursor:grab}
-:is(#cebra,#repCompare) h3{font-size:16px;margin:0}:is(#cebra,#repCompare) p{margin:4px 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}:is(#cebra,#repCompare) .cSmall{font-size:14px}
-:is(#cebra,#repCompare) input[type=range]{flex:1;min-width:100px}:is(#cebra,#repCompare) .cStatus{color:#ffcb90;font-size:14px}:is(#cebra,#repCompare) a{color:var(--sea)}
-:is(#cebra,#repCompare) .cReport{display:grid;gap:4px;font-size:14px}:is(#cebra,#repCompare) .cReport div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:6px 0;color:var(--muted)}
-:is(#cebra,#repCompare) .cReport b{color:#e8f4ff;text-align:right;font-weight:600}
-@media(max-width:790px){:is(#cebra,#repCompare) .cGrid{grid-template-columns:minmax(0,1fr)}:is(#cebra,#repCompare) .cPage{padding:12px}}
-#repCompare .cMaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}#repCompare canvas{height:230px;touch-action:pan-y;cursor:grab}
-#repCompare .cTable{overflow:auto}#repCompare table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
-#repCompare :is(th,td){padding:8px 10px;text-align:right;border-bottom:1px solid var(--edge)}#repCompare :is(th,td):first-child{text-align:left}#repCompare th{color:var(--muted);font-weight:500}
-#repCompare .cMeter{background:linear-gradient(90deg,#1d4747 var(--v),transparent var(--v))}
+:is(#cebra,#repCompare,#crossAlign){--sea:#60ebd2;--muted:#b0c1d4;--edge:#283948;color:#f1f7fe;background:#0a121c;border:1px solid #304456;border-radius:17px;width:min(1320px,97vw);max-width:97vw;max-height:94dvh;padding:0;overflow:auto}
+:is(#cebra,#repCompare,#crossAlign)::backdrop{background:#040b14ce}
+:is(#cebra,#repCompare,#crossAlign) :is(button,select,input[type=number]){font-size:14px;min-height:36px;height:auto;border:1px solid #365066;border-radius:8px;padding:6px 12px;background:#142333;color:#e2efff;max-width:100%}
+:is(#cebra,#repCompare,#crossAlign) input[type=number]{width:84px}:is(#cebra,#repCompare,#crossAlign) button:disabled{opacity:.45}
+:is(#cebra,#repCompare,#crossAlign) button.hot{background:#193e3e;color:var(--sea);border-color:#41847b}:is(#cebra,#repCompare,#crossAlign) button[aria-pressed=false]{opacity:.42}
+:is(#cebra,#repCompare,#crossAlign) .cHead{position:sticky;top:0;z-index:2;display:flex;gap:9px;align-items:center;padding:12px 22px;background:#0d1824;border-bottom:1px solid var(--edge)}
+:is(#cebra,#repCompare,#crossAlign) .cHead b{font-size:19px;color:var(--sea);margin-right:auto}
+:is(#cebra,#repCompare,#crossAlign) .cPage{padding:18px 22px 24px;display:grid;gap:14px}
+:is(#cebra,#repCompare,#crossAlign) .cForm,:is(#cebra,#repCompare,#crossAlign) .cBar,:is(#cebra,#repCompare,#crossAlign) .cLabels{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+:is(#cebra,#repCompare,#crossAlign) .cForm label{display:grid;gap:4px;font-size:13px;color:var(--muted)}:is(#cebra,#repCompare,#crossAlign) .cLabels{font-size:14px}
+:is(#cebra,#repCompare,#crossAlign) .cGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+:is(#cebra,#repCompare,#crossAlign) .cCard{min-width:0;display:grid;gap:10px;align-content:start;background:#101c29;border:1px solid var(--edge);border-radius:12px;padding:14px}
+:is(#cebra,#repCompare,#crossAlign) canvas{display:block;width:100%;border-radius:8px}#cebraSphere{touch-action:pan-y;cursor:grab}
+:is(#cebra,#repCompare,#crossAlign) h3{font-size:16px;margin:0}:is(#cebra,#repCompare,#crossAlign) p{margin:4px 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}:is(#cebra,#repCompare,#crossAlign) .cSmall{font-size:14px}
+:is(#cebra,#repCompare,#crossAlign) input[type=range]{flex:1;min-width:100px}:is(#cebra,#repCompare,#crossAlign) .cStatus{color:#ffcb90;font-size:14px}:is(#cebra,#repCompare,#crossAlign) a{color:var(--sea)}
+:is(#cebra,#repCompare,#crossAlign) .cReport{display:grid;gap:4px;font-size:14px}:is(#cebra,#repCompare,#crossAlign) .cReport div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:6px 0;color:var(--muted)}
+:is(#cebra,#repCompare,#crossAlign) .cReport b{color:#e8f4ff;text-align:right;font-weight:600}
+@media(max-width:790px){:is(#cebra,#repCompare,#crossAlign) .cGrid{grid-template-columns:minmax(0,1fr)}:is(#cebra,#repCompare,#crossAlign) .cPage{padding:12px}}
+:is(#repCompare,#crossAlign) .cMaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}:is(#repCompare,#crossAlign) canvas{height:230px;touch-action:pan-y;cursor:grab}
+:is(#repCompare,#crossAlign) .cTable{overflow:auto}:is(#repCompare,#crossAlign) table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+:is(#repCompare,#crossAlign) :is(th,td){padding:8px 10px;text-align:right;border-bottom:1px solid var(--edge)}:is(#repCompare,#crossAlign) :is(th,td):first-child{text-align:left}:is(#repCompare,#crossAlign) th{color:var(--muted);font-weight:500}
+:is(#repCompare,#crossAlign) .cMeter{background:linear-gradient(90deg,#1d4747 var(--v),transparent var(--v))}
+#crossAlign input[type=text]{font-size:14px;min-height:36px;width:120px;border:1px solid #365066;border-radius:8px;padding:6px 10px;background:#142333;color:#e2efff}#crossAlign td.own{color:var(--muted)}

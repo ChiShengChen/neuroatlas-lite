@@ -6,6 +6,14 @@
 
 Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
 
+## 跨人對齊 / Cross-subject alignment
+
+[開啟合成範例](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#align) · [Open the synthetic demo](https://chishengchen.github.io/neuroatlas-lite/?lang=en#align) · [方法與 9 人 IV-2a 結果 / Methods and results](ALIGN.md)
+
+一次載入多人的 EDF／BDF 檔，用其他人訓練、測試沒看過的人，比較不對齊、EA、RA 與 RPA，並以「只用本人校正試次」對照。
+
+Load EDF/BDF files from several people, train on all but one and test on the person left out. Compares no alignment, EA, RA and RPA with a control that uses only that person's own calibration trials.
+
 ## 表徵比較 / Compare representations
 
 [開啟合成範例](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#compare) · [Open the synthetic demo](https://chishengchen.github.io/neuroatlas-lite/?lang=en#compare) · [規則與 IV-2a 結果 / Rules and results](COMPARE.md)

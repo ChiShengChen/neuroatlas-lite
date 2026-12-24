@@ -153,3 +153,10 @@
 !/docs/compare-ui.js
 !/tests/compare.test.js
 !/tests/compare_reference.py
+
+# Cross-subject alignment
+!/ALIGN.md
+!/docs/align.js
+!/docs/align-ui.js
+!/tests/align.test.js
+!/tests/align_reference.py
