@@ -6,6 +6,14 @@
 
 Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
 
+## 表徵比較 / Compare representations
+
+[開啟合成範例](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#compare) · [Open the synthetic demo](https://chishengchen.github.io/neuroatlas-lite/?lang=en#compare) · [規則與 IV-2a 結果 / Rules and results](COMPARE.md)
+
+以相同試次、留出分組和分類器，比較頻帶功率、黎曼切空間、PCA、UMAP 與 CEBRA-Time。
+
+Score band power, Riemannian tangent space, PCA, UMAP and CEBRA-Time on the same trials, held-out folds and classifier.
+
 ## CEBRA-Time 球面嵌入 / Spherical embedding
 
 [開啟合成範例](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#cebra) · [Open the synthetic demo](https://chishengchen.github.io/neuroatlas-lite/?lang=en#cebra) · [方法與限制 / Method and limits](CEBRA.md)

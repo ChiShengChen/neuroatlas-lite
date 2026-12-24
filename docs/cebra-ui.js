@@ -275,5 +275,6 @@ function createCebraUI({state,saveCSV,pause,load,button}){
  pop.addEventListener('close',()=>{if(running)stop(T('已停止','Stopped'))});
  window.addEventListener('resize',()=>{if(pop.open){paint();chart()}});
  new MutationObserver(()=>{if(pop.open){if(!running)message='';render();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- return {open};
+ function prepare(settings,s){const own=cfg;cfg=settings;try{return collect(s)}finally{cfg=own}}
+ return {open,prepare,groups,defaults};
 }
