@@ -205,7 +205,14 @@ function createCebra(){
    }
    return {z,dims,group:chosen.map(p=>p[1]),time:chosen.map(p=>p[2]/fs)};
   }
-  return {step,embed,net,history,steps,points:all.length,channels};
+  function project(rows,stride=1){
+   if(rows.length!==channels)throw RangeError('rows');
+   const n=rows[0].length,starts=[];for(let t=0;t+FIELD<=n;t+=stride)starts.push(t);
+   const x=new Float32Array(starts.length*width);
+   starts.forEach((a,i)=>{for(let t=0;t<FIELD;t++)for(let c=0;c<channels;c++)x[i*width+t*channels+c]=(rows[c][a+t]-mean[c])*sd[c]});
+   return forward(net,x,starts.length).z;
+  }
+  return {step,embed,project,net,history,steps,points:all.length,channels};
  }
 
  function readout(embedding,labels,{k=15,reps=199,limit=1500,seed=7}={}){
