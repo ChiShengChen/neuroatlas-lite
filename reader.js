@@ -240,6 +240,38 @@ const Records = (() => {
     const auxiliary=extra.filter(x=>!x.invalid&&!isPulse(x)).map(x=>track(x.name,x.data));
     return {...memory(names,fs,data,'CSV'),sync,auxiliary,excluded:header.filter((_,i)=>i!==time&&!used.some(x=>x.i===i))};
   }
-  return {demo,edf,rows,csv,key,xy,eventSpan,annotations};
+  // Four imagery classes with class-specific, partial 11/21 Hz suppression.
+  // The class effect is planted, so this only checks the workflow.
+  function miDemo(){
+    const names='Fz FC3 FC1 FCz FC2 FC4 C5 C3 C1 Cz C2 C4 C6 CP3 CP1 CPz CP2 CP4 P1 Pz P2 POz'.split(' ');
+    const fs=128,trials=48,every=6,n=trials*every*fs,tau=2*Math.PI;
+    let seed=2024;
+    const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const labels=['left hand','right hand','feet','tongue'],order=[];
+    for(let b=0;b<trials/4;b++){const q=labels.slice();for(let i=3;i>0;i--){const j=Math.floor(random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}order.push(...q)}
+    const events=order.map((label,i)=>({label,time:i*every+1.5,duration:4}));
+    const centre=[[-4,0],[4,0],[0,0],[0,-2]];
+    const place=name=>[/^[A-Z]*Z$/i.test(name)?0:(d=>d%2?-(d+1):d)(+name.match(/\d/)[0]),{F:3,FC:1.5,C:0,CP:-1.5,P:-3,PO:-4}[name.replace(/[z\d]/gi,'').toUpperCase()]];
+    const osc=centre.map((_,k)=>{
+      let phase=k,amp=1;
+      return Float32Array.from({length:n},(_,i)=>{
+        const t=i/fs,e=Math.min(trials-1,Math.floor(t/every)),dt=t-events[e].time,on=dt>.3&&dt<4;
+        const target=on&&labels.indexOf(order[e])===[1,0,2,3][k]?.25:1;
+        amp+=(target-amp)*.03;phase+=tau*(11+.4*(k-1.5)+1.6*(random()-.5))/fs;
+        return amp*(9*Math.cos(phase)+3.5*Math.cos(2*phase));
+      });
+    });
+    const data=names.map(name=>{
+      const [x,y]=place(name),gain=centre.map(([a,b])=>Math.exp(-((x-a)**2+(y-b)**2)/7));
+      let brown=0;
+      return Float32Array.from({length:n},(_,i)=>{
+        brown=.95*brown+2.2*(random()-.5);let v=brown+4*(random()-.5);
+        for(let k=0;k<4;k++)v+=gain[k]*osc[k][i];
+        return v;
+      });
+    });
+    return {...memory(names,fs,data,'DEMO'),name:'運動想像合成範例',sample:true,miDemo:true,events};
+  }
+  return {demo,miDemo,edf,rows,csv,key,xy,eventSpan,annotations};
 })();
 if(typeof module!=='undefined')module.exports=Records;
