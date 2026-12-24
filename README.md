@@ -6,6 +6,14 @@
 
 Explore a synthetic 19-channel EEG in your browser. Click any screenshot for the full image. Use **EN** in the app to switch languages.
 
+## CEBRA-Time 球面嵌入 / Spherical embedding
+
+[開啟合成範例](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#cebra) · [Open the synthetic demo](https://chishengchen.github.io/neuroatlas-lite/?lang=en#cebra) · [方法與限制 / Method and limits](CEBRA.md)
+
+在瀏覽器內以時間對比學習訓練編碼器，把多通道腦波映到球面。載入自己的檔案後，按 **CEBRA-Time** 開啟。
+
+Train a time-contrastive encoder in the browser and view multichannel EEG on a sphere. For your own recording, open the file and click **CEBRA-Time**.
+
 ## V81 多軌編輯室 / Multitrack studio
 
 [開啟多軌編輯室](https://chishengchen.github.io/neuroatlas-lite/?lang=zh-Hant#tracks) · [操作指南](V81.md) · [Open multitrack studio](https://chishengchen.github.io/neuroatlas-lite/?lang=en#tracks) · [Guide](V81.md#english)

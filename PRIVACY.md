@@ -16,6 +16,10 @@ V66 僅在按下連接並選取序列埠後讀取樣本。切換分頁至背景�
 
 V67–V75 的串列埠及 BLE UART 僅在使用者選取來源後接收資料。背景分頁會停止接收。工作站切頁、切換語言或關閉時會清除這一輪的工作資料。訊號 CSV 最多保留最近 180,000 筆有效樣本。索引、實驗 JSON 與 CSV 可能含受試者代碼、刺激順序和訊號，匯出後請妥善保存。
 
+CEBRA-Time 的訓練與結果只留在此頁記憶體，重新整理即清除。匯出的嵌入 CSV 含事件標籤與記錄時間，分享前請檢查。
+
+CEBRA-Time trains and keeps results in page memory only. Reloading clears them. The embedding CSV includes event labels and recording times, so review it before sharing.
+
 多軌編輯室關閉後仍在此頁記憶體保留工作內容。使用「專案 → 清空工作階段」或重新整理可清除多軌內容。專案 JSON 含來源指紋、軌名、分組與標記，無原始波形或媒體。比較 JSON 含所選軌道資訊，混音 CSV 含實際訊號。分享前請檢查識別資訊。
 
 ## Privacy
