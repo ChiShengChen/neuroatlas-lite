@@ -138,3 +138,10 @@
 !/screenshots/v81/pearson.jpg
 !/screenshots/v81/project.jpg
 !/screenshots/v81/six-tracks.jpg
+
+# CEBRA-Time
+!/CEBRA.md
+!/docs/cebra.js
+!/docs/cebra-ui.js
+!/tests/cebra.test.js
+!/tests/cebra_reference.py
