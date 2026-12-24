@@ -12,6 +12,7 @@ function createCebraUI({state,saveCSV,pause,load,button}){
  const entry=button('CEBRA-Time',()=>open());entry.id='cebraEntry';entry.dataset.verbatim='';
  (document.querySelector('.djbar')||document.querySelector('main')).append(entry);
  let cfg,record=null,ticket=0,running=false,result=null,meta=null,losses=[],message='',color='label',hidden=new Set(),at=null;
+ let playing=0,speed=1,plan='recorded',own={...Trial.IV2A},tick=()=>{};
  let view={yaw:.6,pitch:.35},paint=()=>{},chart=()=>{},sync=()=>{};
 
  function groups(rec){
@@ -25,7 +26,8 @@ function createCebraUI({state,saveCSV,pause,load,button}){
   return {scope:g.length?'events':'window',labels:new Set(chosen),from:0,to:4,band:'broad',notch:0,offset:64,units:16,batch:256,steps:1000,temperature:1,exclude:false};
  }
  function stop(text=''){ticket++;running=false;message=text;sync()}
- function reset(){stop();result=null;meta=null;losses=[];hidden=new Set();at=null}
+ function halt(){cancelAnimationFrame(playing);playing=0}
+ function reset(){halt();stop();result=null;meta=null;losses=[];hidden=new Set();at=null}
  function filters(){
   if(cfg.band==='follow')return {};
   const [hp,lp]=cfg.band==='mi'?[8,30]:[1,40];
@@ -65,14 +67,14 @@ function createCebraUI({state,saveCSV,pause,load,button}){
   return {segments,fs,found,names};
  }
  function start(){
-  pause();stop();result=null;losses=[];at=null;hidden=new Set();
+  pause();halt();stop();result=null;losses=[];at=null;hidden=new Set();
   const s=state(),mine=ticket;let input;
   try{
    input=collect(s);
    const offset=Math.max(1,Math.round(cfg.offset*input.fs/1000));
    const options={fs:input.fs,units:cfg.units,batch:cfg.batch,steps:cfg.steps,temperature:cfg.temperature,offset,exclude:cfg.exclude&&cfg.scope==='events',seed:1};
    const labels=cfg.scope==='events'?input.segments.map(v=>v.label):null;
-   meta={...options,offsetMs:1000*offset/input.fs,labels,classes:labels?[...new Set(labels)]:[],starts:input.segments.map(v=>v.start),
+   meta={...options,offsetMs:1000*offset/input.fs,labels,classes:labels?[...new Set(labels)]:[],starts:input.segments.map(v=>v.start),length:Math.max(...input.segments.map(v=>v.rows[0].length))/input.fs,
     from:cfg.scope==='events'?cfg.from:0,found:input.found,channels:input.names.length,available:s.file.names.length,name:s.file.name,sample:!!s.file.sample,
     band:cfg.band==='follow'?'signal settings':cfg.band==='mi'?'8-30 Hz':'1-40 Hz',notch:cfg.band==='follow'?s.opts.notch:cfg.notch};
    const payload=[input.segments.map(v=>({rows:v.rows})),options,labels];
@@ -140,7 +142,9 @@ function createCebraUI({state,saveCSV,pause,load,button}){
   g.lineWidth=.7;
   for(let k=1;k<shown.length;k++){
    const a=shown[k-1],b=shown[k];if(group[a[0]]!==group[b[0]])continue;
-   g.globalAlpha=(at===null?.28:.07)*((a[3]+b[3])/2>0?1:.35);g.strokeStyle=tint(b[0]);
+   // At a chosen moment, the last half second stays visible as a trail.
+   const recent=at!==null&&time[b[0]]<=at+.05&&time[b[0]]>at-.5;
+   g.lineWidth=recent?1.3:.7;g.globalAlpha=(at===null?.28:recent?.2+.6*(1-(at-time[b[0]])/.5):.04)*((a[3]+b[3])/2>0?1:.35);g.strokeStyle=tint(b[0]);
    g.beginPath();g.moveTo(a[1],a[2]);g.lineTo(b[1],b[2]);g.stroke();
   }
   shown.sort((a,b)=>a[3]-b[3]);
@@ -150,6 +154,18 @@ function createCebraUI({state,saveCSV,pause,load,button}){
   }
   g.globalAlpha=1;
  }
+ // Phases of one trial, in seconds from the selected event.
+ function schedule(){
+  if((meta?!meta.labels:cfg.scope!=='events'))return {origin:0,beep:null,phases:[]};
+  if(plan==='recorded')return Trial.recorded(record.events,meta?meta.classes:[...cfg.labels]);
+  try{return Trial.protocol(plan==='iv2a'?Trial.IV2A:own)}catch{return {origin:0,beep:null,phases:[]}}
+ }
+ const interval=()=>meta?[meta.from,meta.from+(result?.maxTime||meta.length)]:cfg.scope==='events'?[cfg.from,cfg.to]:[0,Math.min(state().span,record.duration-state().start)];
+ function course(canvas){
+  const s=schedule(),f=fit(canvas,Trial.HEIGHT(s.phases.length));if(!f)return;const [from,to]=interval();
+  Trial.draw(f.g,f.w,f.h,{plan:s,from,to,at:at===null||!result?null:meta.from+at,names:{fixation:T('注視十字','Fixation cross'),cue:T('提示','Cue'),imagery:T('運動想像','Motor imagery'),break:T('休息','Break'),event:T('事件','Event'),beep:T('提示音','Beep')}});
+ }
+ const arrow=name=>/^(?:.*\D)?769$|left|左/i.test(name)?'←':/^(?:.*\D)?770$|right|右/i.test(name)?'→':/^(?:.*\D)?771$|feet|foot|腳/i.test(name)?'↓':/^(?:.*\D)?772$|tongue|舌/i.test(name)?'↑':'●';
  function curve(canvas){
   const f=fit(canvas,190);if(!f)return;const {g,w,h}=f;
   if(!losses.length){g.fillStyle='#b0c1d4';g.fillText('InfoNCE',14,20);return}
@@ -163,7 +179,7 @@ function createCebraUI({state,saveCSV,pause,load,button}){
  }
  function open(){
   const s=state();if(!s.file)return;pause();
-  if(s.file!==record){reset();record=s.file;cfg=defaults(record)}
+  if(s.file!==record){reset();record=s.file;cfg=defaults(record);plan=record.trial?'own':'recorded';own={...(record.trial||Trial.IV2A)}}
   render();if(!pop.open)pop.showModal();paint();chart();
  }
  function render(){
@@ -204,9 +220,40 @@ function createCebraUI({state,saveCSV,pause,load,button}){
   const grid=el(page,'div','','cGrid'),left=el(grid,'div','','cCard'),right=el(grid,'div','','cCard');
   const tools=el(left,'div','','cBar'),mode=el(tools,'select');mode.setAttribute('aria-label',T('著色','Color by'));
   const canvas=el(left,'canvas');canvas.id='cebraSphere';canvas.tabIndex=0;canvas.setAttribute('aria-label',T('球面嵌入，拖曳或用方向鍵旋轉','Spherical embedding. Drag or use arrow keys to rotate'));
-  const legend=el(left,'div','','cLabels'),timeline=el(left,'div','','cBar');
-  const all=act(timeline,T('全部時間','All times'),()=>{at=null;sync()}),slider=el(timeline,'input'),stamp=el(timeline,'output');
-  slider.type='range';slider.min=0;slider.step='.02';slider.setAttribute('aria-label',T('試次內時間','Time in trial'));slider.oninput=()=>{at=+slider.value;sync()};
+  const legend=el(left,'div','','cLabels');
+  el(right,'h3',T('單一試次時間軸','One trial'));
+  const strip=el(right,'canvas');strip.id='cebraTrial';strip.setAttribute('aria-label',T('試次時間軸，點選或拖曳可跳到該時刻','Trial timeline. Click or drag to jump to a moment'));
+  const timeline=el(right,'div','','cBar'),play=act(timeline,'',()=>{if(playing){halt();sync();return}run()},'hot');play.id='cebraPlay';
+  const pace=el(timeline,'select');[.25,.5,1,2].forEach(v=>pace.append(new Option(v+'×',v)));pace.value=speed;pace.setAttribute('aria-label',T('播放速度','Playback speed'));pace.onchange=()=>{speed=+pace.value};
+  const all=act(timeline,T('全部時間','All times'),()=>{halt();at=null;sync()}),slider=el(timeline,'input'),stamp=el(timeline,'output');stamp.id='cebraStamp';
+  slider.type='range';slider.min=0;slider.step='.02';slider.setAttribute('aria-label',T('試次內時間','Time in trial'));slider.oninput=()=>{halt();at=+slider.value;sync()};
+  // Real time at 1×. All trials play together and loop at the end of the embedded interval.
+  const show=()=>{slider.value=at??0;stamp.textContent=at===null?'':(meta.from+at-schedule().origin).toFixed(2)+' s'};
+  function run(){
+   if(!result)return;if(at===null||at>=result.maxTime)at=0;let last=null;
+   const step=now=>{
+    if(!playing||!result||!pop.open||!canvas.isConnected){halt();return}
+    if(last!==null){at+=Math.min(.25,(now-last)/1000)*speed;if(at>result.maxTime)at%=result.maxTime}
+    last=now;show();paint();tick();playing=requestAnimationFrame(step);
+   };
+   playing=requestAnimationFrame(step);sync();
+  }
+  let held=false;const seek=e=>{
+   if(!result)return;const [from,to]=interval(),{t}=Trial.scale(strip.clientWidth,Trial.extent(schedule(),from,to));
+   halt();at=Math.max(0,Math.min(result.maxTime,t(e.clientX-strip.getBoundingClientRect().left)-meta.from));sync();
+  };
+  strip.onpointerdown=e=>{held=true;strip.setPointerCapture(e.pointerId);seek(e)};strip.onpointermove=e=>{if(held)seek(e)};
+  strip.onpointerup=strip.onpointercancel=strip.onlostpointercapture=()=>{held=false};
+  const caption=el(right,'p','','cSmall');
+  if(cfg.scope==='events'){
+   const setup=el(right,'div','','cForm'),l=el(setup,'label',T('試次流程','Trial phases')),n=el(l,'select');n.id='cebraPlan';
+   [['recorded',T('依記錄中的事件','From recorded events')],['iv2a',T('BCI IV-2a 協定','BCI IV-2a protocol')],['own',T('自訂','Custom')]].forEach(([v,t])=>n.append(new Option(t,v)));
+   n.value=plan;n.onchange=()=>{plan=n.value;halt();render()};
+   if(plan==='own')[['start',T('試次開始','Trial start')],['cue',T('提示結束','Cue off')],['end',T('想像結束','Imagery end')],['rest',T('休息結束','Break end')]].forEach(([k,t])=>{
+    const f=el(setup,'label',t),q=el(f,'input');q.type='number';q.step='.05';q.value=own[k];q.onchange=()=>{own[k]=q.value===''?NaN:+q.value;sync()}});
+   const s=schedule();
+   if(s.phases.length)act(setup,T('分析整個試次','Analyze whole trial'),()=>{const e=Trial.extent(schedule(),cfg.from,cfg.to);cfg.from=+e[0].toFixed(2);cfg.to=+e[1].toFixed(2);message=T('已改為整個試次，請重新訓練。','Interval set to the whole trial. Train again.');render()}).id='cebraWhole';
+  }
   el(right,'h3',T('訓練損失','Training loss'));const plot=el(right,'canvas');plot.id='cebraLoss';plot.setAttribute('aria-label','InfoNCE');
   el(right,'p',T('青線為 InfoNCE。橘色虛線是沒學到時間結構時的水準。','Teal: InfoNCE. Orange dashes: level with no temporal structure learned.'),'cSmall');
   const report=el(right,'div','','cReport');
@@ -235,22 +282,24 @@ function createCebraUI({state,saveCSV,pause,load,button}){
    const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;
    e.preventDefault();view={yaw:view.yaw+d[0],pitch:Math.max(-1.5,Math.min(1.5,view.pitch+d[1]))};paint();
   };
-  paint=()=>sphere(canvas);chart=()=>curve(plot);
+  paint=()=>sphere(canvas);tick=()=>course(strip);chart=()=>{curve(plot);tick()};
   sync=(light=false)=>{
    if(!pop.open&&!pop.isConnected)return;
    status.textContent=message;go.textContent=running?T('停止','Stop'):T('開始訓練','Train');
    if(light){if(!pop.open)return;chart();paint();return}
    form.querySelectorAll('select,input').forEach(n=>n.disabled=running);
-   csv.disabled=png.disabled=slider.disabled=all.disabled=!result;
+   csv.disabled=png.disabled=slider.disabled=all.disabled=play.disabled=!result;play.textContent=playing?T('暫停','Pause'):T('播放','Play');
+   const s=schedule();caption.textContent=(s.beep!=null?T('橫軸為試次開始後的秒數。','Seconds from trial start. '):cfg.scope==='events'?T('橫軸為事件後的秒數。','Seconds from the event. '):T('橫軸為時間窗開始後的秒數。','Seconds from the window start. '))+T('青色底為已嵌入的區間，所有試次對齊後同時播放。','Teal marks the embedded interval. All trials are aligned and play together.')+
+    (cfg.scope!=='events'?'':plan==='own'&&!s.phases.length?T(' 流程時間無效，請依序填寫。',' Invalid phase times. Enter them in order.'):plan==='recorded'&&!s.phases.length?T(' 記錄中沒有可用的階段，請選協定或自訂。',' The recording has no usable phases. Choose a protocol or custom times.'):plan==='iv2a'?T(' 流程為資料集公布的設計，不是從這份記錄測得。',' Phases follow the published design and are not measured from this recording.'):plan==='own'&&record.trial?T(' 合成範例的設定流程。',' Phases set for the synthetic demo.'):'');
    if(result)result.maxTime=result.time.reduce((a,b)=>Math.max(a,b),.001);
    const modes=[...(meta?.classes.length>1?[['label',T('依事件類別','By event class')]]:[]),['time',T('依試次內時間','By time in trial')],...(meta?.starts.length>1?[['trial',T('依試次順序','By trial order')]]:[])];
    mode.replaceChildren(...modes.map(([v,t])=>new Option(t,v)));if(!modes.some(m=>m[0]===color))color=modes[0][0];mode.value=color;
    mode.disabled=!result;mode.onchange=()=>{color=mode.value;sync()};
    legend.replaceChildren();
    if(result&&color==='label')meta.classes.forEach((name,i)=>{
-    const b=act(legend,'● '+name,()=>{hidden.has(name)?hidden.delete(name):hidden.add(name);sync()});b.style.color=palette[i%palette.length];b.setAttribute('aria-pressed',String(!hidden.has(name)));
+    const b=act(legend,arrow(name)+' '+name,()=>{hidden.has(name)?hidden.delete(name):hidden.add(name);sync()});b.style.color=palette[i%palette.length];b.setAttribute('aria-pressed',String(!hidden.has(name)));
    });else if(result)el(legend,'span',color==='time'?T('紫 → 黃：試次開始 → 結束','Purple → yellow: trial start → end'):T('紫 → 黃：最早 → 最晚的試次','Purple → yellow: first → last trial'));
-   if(result){slider.max=result.maxTime;slider.value=at??0;stamp.textContent=at===null?'':(meta.from+at).toFixed(2)+' s ± 0.1'}
+   if(result){slider.max=result.maxTime;show()}else stamp.textContent='';
    report.replaceChildren();
    if(result){
     const r=result,m=meta,row=(a,b)=>{const p=el(report,'div');el(p,'span',a);el(p,'b',b)};
@@ -272,7 +321,7 @@ function createCebraUI({state,saveCSV,pause,load,button}){
   };
   sync();
  }
- pop.addEventListener('close',()=>{if(running)stop(T('已停止','Stopped'))});
+ pop.addEventListener('close',()=>{halt();if(running)stop(T('已停止','Stopped'))});
  window.addEventListener('resize',()=>{if(pop.open){paint();chart()}});
  new MutationObserver(()=>{if(pop.open){if(!running)message='';render();}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  function prepare(settings,s){const own=cfg;cfg=settings;try{return collect(s)}finally{cfg=own}}
