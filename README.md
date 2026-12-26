@@ -449,10 +449,10 @@ NeuroAtlas Lite 的程式碼以 [BSD 3-Clause](LICENSE) 授權釋出，著作權
 
 下列內容來自第三方資料，不在此授權範圍內，請依原始來源的條款使用：
 
-- `docs/vision-reference.js`（也內含於 `docs/NeuroAtlas-Lite.html`）：[THINGS-EEG2](https://doi.org/10.1016/j.neuroimage.2022.119754) 的平均值與 [CLIP ViT-B/32](https://huggingface.co/Xenova/clip-vit-base-patch32) 的嵌入，出處見 [V62.md](V62.md)。
+- `docs/vision-reference.js`（也內含於 `docs/NeuroAtlas-Lite.html`）：由 [THINGS-EEG2](https://osf.io/3jk45/)（[Gifford 等人，2022](https://doi.org/10.1016/j.neuroimage.2022.119754)）算出的 10 人平均波形與統計，原資料採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再散布時請保留出處。另含 200 張 THINGS 測試圖兩兩之間的距離，由 [CLIP ViT-B/32](https://huggingface.co/Xenova/clip-vit-base-patch32) 的輸出算出。檔案不含 THINGS 圖片、CLIP 嵌入或模型權重。[THINGS 圖片](https://osf.io/jum2f/)只供研究與教育用途，未經著作權人同意不得再散布，請向原始來源取得。做法見 [V62.md](V62.md)。
 - `research/` 內由公開資料算出的結果檔，來源列在各資料夾的 `Sources.csv` 或 `sources.csv`。
 
 The NeuroAtlas Lite code is released under the [BSD 3-Clause License](LICENSE), copyright Chi-Sheng Chen. The following come from third-party data, are not covered by it, and keep the terms of their sources:
 
-- `docs/vision-reference.js`, also embedded in `docs/NeuroAtlas-Lite.html`: averages derived from THINGS-EEG2 and embeddings from CLIP ViT-B/32. See [V62.md](V62.md).
+- `docs/vision-reference.js`, also embedded in `docs/NeuroAtlas-Lite.html`: ten-person averages and statistics computed from [THINGS-EEG2](https://osf.io/3jk45/) ([Gifford et al., 2022](https://doi.org/10.1016/j.neuroimage.2022.119754)), which is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this credit when you share the file. It also holds pairwise distances between the 200 THINGS test images, computed from [CLIP ViT-B/32](https://huggingface.co/Xenova/clip-vit-base-patch32) outputs. It contains no THINGS images, CLIP embeddings or model weights. The [THINGS images](https://osf.io/jum2f/) are for research and education only and may not be redistributed without their owners' consent, so get them from the source. Methods are in [V62.md](V62.md).
 - Result files under `research/` computed from public datasets, with sources listed in the `Sources.csv` or `sources.csv` files.
