@@ -442,3 +442,17 @@ For research and teaching only. Do not use the viewer to diagnose conditions or 
 ### Build and verify
 
 From `main`, run `node tools/offline.mjs` and `node --test tests/*.test.js` with Node.js 22 or newer. No packages are required. The tests cover file formats, spectral calculations, filters, language selection, translated errors, offline reproducibility and the release file list. Publish only the verified contents of `docs/` to the root of the `gh-pages` branch, retaining `.nojekyll`.
+
+## 授權 / License
+
+NeuroAtlas Lite 的程式碼以 [BSD 3-Clause](LICENSE) 授權釋出，著作權人為 Chi-Sheng Chen。可以使用、修改、再散布，包括商業用途，但須保留著作權聲明與授權全文，也不能用作者的名字替衍生產品背書。
+
+下列內容來自第三方資料，不在此授權範圍內，請依原始來源的條款使用：
+
+- `docs/vision-reference.js`（也內含於 `docs/NeuroAtlas-Lite.html`）：[THINGS-EEG2](https://doi.org/10.1016/j.neuroimage.2022.119754) 的平均值與 [CLIP ViT-B/32](https://huggingface.co/Xenova/clip-vit-base-patch32) 的嵌入，出處見 [V62.md](V62.md)。
+- `research/` 內由公開資料算出的結果檔，來源列在各資料夾的 `Sources.csv` 或 `sources.csv`。
+
+The NeuroAtlas Lite code is released under the [BSD 3-Clause License](LICENSE), copyright Chi-Sheng Chen. The following come from third-party data, are not covered by it, and keep the terms of their sources:
+
+- `docs/vision-reference.js`, also embedded in `docs/NeuroAtlas-Lite.html`: averages derived from THINGS-EEG2 and embeddings from CLIP ViT-B/32. See [V62.md](V62.md).
+- Result files under `research/` computed from public datasets, with sources listed in the `Sources.csv` or `sources.csv` files.
